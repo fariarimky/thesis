@@ -31,7 +31,7 @@ def train(rank, world_size):
     dataset = SpeechDataset("/home/users0/haquefa/data/cv/train/noisy",
                             "/home/users0/haquefa/data/cv/train/clean")
     sampler = DistributedSampler(dataset, num_replicas=world_size, rank=rank, shuffle=True)
-    dataloader = DataLoader(dataset, batch_size=8, sampler=sampler)
+    dataloader = DataLoader(dataset, batch_size=1024, sampler=sampler, num_workers=32)
 
     generator = UNetGenerator().to(device)
     discriminator = Discriminator().to(device)
@@ -55,8 +55,8 @@ def train(rank, world_size):
             clean_features = extract_features(clean_audio, device=device)
 
             # Print shape for debugging
-            print(f"Noisy features shape before discriminator: {noisy_features.shape}")
-            print(f"Clean features shape before discriminator: {clean_features.shape}")
+            # print(f"Noisy features shape before discriminator: {noisy_features.shape}")
+            # print(f"Clean features shape before discriminator: {clean_features.shape}")
 
             # Ensure correct shape for discriminator (B, C, H, W)
             if noisy_features.dim() > 4:
@@ -64,8 +64,8 @@ def train(rank, world_size):
             if clean_features.dim() > 4:
                 clean_features = clean_features.squeeze(1)
 
-            print(f"Noisy features shape after adjustment: {noisy_features.shape}")
-            print(f"Clean features shape after adjustment: {clean_features.shape}")
+            # print(f"Noisy features shape after adjustment: {noisy_features.shape}")
+            # print(f"Clean features shape after adjustment: {clean_features.shape}")
 
             # Train Discriminator
             optimizer_D.zero_grad()
@@ -89,8 +89,8 @@ def train(rank, world_size):
             print(f"Epoch {epoch + 1}/{num_epochs} | D Loss: {d_loss.item():.4f} | G Loss: {g_loss.item():.4f}")
 
     if rank == 0:
-        torch.save(generator.module.state_dict(), "models/gan/generator_ddp.pth")
-        torch.save(discriminator.module.state_dict(), "models/gan/discriminator_ddp.pth")
+        torch.save(generator.module.state_dict(), "/home/users0/haquefa/thesis/models/gan/generator_ddp.pth")
+        torch.save(discriminator.module.state_dict(), "/home/users0/haquefa/thesis/models/gan/discriminator_ddp.pth")
 
     cleanup()
 
