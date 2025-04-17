@@ -1,3 +1,8 @@
+# Changes:
+# - batch_size = 256
+# - num_epochs = 100
+# - Added: pin_memory=True, persistent_workers=True
+
 import os
 import torch
 import torch.optim as optim
@@ -31,7 +36,14 @@ def train(rank, world_size):
     dataset = SpeechDataset("/home/users0/haquefa/data/cv/train/noisy",
                             "/home/users0/haquefa/data/cv/train/clean")
     sampler = DistributedSampler(dataset, num_replicas=world_size, rank=rank, shuffle=True)
-    dataloader = DataLoader(dataset, batch_size=1024, sampler=sampler, num_workers=32)
+    dataloader = DataLoader(
+        dataset,
+        batch_size=256,
+        sampler=sampler,
+        num_workers=32,
+        pin_memory=True,
+        persistent_workers=True
+    )
 
     generator = UNetGenerator().to(device)
     discriminator = Discriminator().to(device)
@@ -43,12 +55,12 @@ def train(rank, world_size):
     optimizer_G = optim.Adam(generator.parameters(), lr=2e-4)
     optimizer_D = optim.Adam(discriminator.parameters(), lr=2e-4)
 
-    num_epochs = 50
+    num_epochs = 100
     for epoch in range(num_epochs):
         sampler.set_epoch(epoch)
         for noisy_audio, clean_audio in dataloader:
-            noisy_audio = noisy_audio.to(device)
-            clean_audio = clean_audio.to(device)
+            noisy_audio = noisy_audio.to(device, non_blocking=True)
+            clean_audio = clean_audio.to(device, non_blocking=True)
 
             # In train_ddp.py, modify the feature handling before passing to the discriminator:
             noisy_features = extract_features(noisy_audio, device=device)
