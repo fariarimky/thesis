@@ -3,6 +3,7 @@ import torchaudio
 import os
 from torch.utils.data import Dataset
 import torchaudio.transforms as T
+import torch.nn.functional as F
 
 class SpeechDataset(Dataset):
     def __init__(self, noisy_dir, clean_dir, target_sample_rate=16000, max_length=16000 * 5):
@@ -28,7 +29,8 @@ class SpeechDataset(Dataset):
 
     def __getitem__(self, idx):
         noisy_filename = self.noisy_files[idx]
-        clean_filename = noisy_filename.replace("_noisy.wav", ".wav")  # Adjust if needed
+        clean_filename = noisy_filename
+        #clean_filename = noisy_filename.replace("_noisy.wav", ".wav")  # Adjust if needed
 
         noisy_path = os.path.join(self.noisy_dir, noisy_filename)
         clean_path = os.path.join(self.clean_dir, clean_filename)
@@ -48,3 +50,38 @@ class SpeechDataset(Dataset):
         clean_waveform = self.pad_or_truncate(clean_waveform)
 
         return noisy_waveform, clean_waveform
+
+
+class PrecomputedMelDataset(torch.utils.data.Dataset):
+    def __init__(self, noisy_dir, clean_dir, max_length=512):
+        self.noisy_files = sorted([f for f in os.listdir(noisy_dir) if f.endswith('.pt')])
+        self.clean_dir = clean_dir
+        self.noisy_dir = noisy_dir
+        self.max_length = max_length
+
+    def __len__(self):
+        return len(self.noisy_files)
+
+    @staticmethod
+    def pad_or_truncate(tensor, max_length):
+        # Input: [80, T] or [1, 80, T]
+        if tensor.dim() == 3:
+            tensor = tensor.squeeze(0)
+
+        n_mels, length = tensor.shape
+        if length > max_length:
+            tensor = tensor[:, :max_length]
+        elif length < max_length:
+            pad_amount = max_length - length
+            tensor = F.pad(tensor, (0, pad_amount), mode='constant', value=0)
+        return tensor  # [80, T]
+
+    def __getitem__(self, idx):
+        noisy = torch.load(os.path.join(self.noisy_dir, self.noisy_files[idx]))  # [80, T]
+        clean = torch.load(os.path.join(self.clean_dir, self.noisy_files[idx]))
+
+        noisy = self.pad_or_truncate(noisy, self.max_length)
+        clean = self.pad_or_truncate(clean, self.max_length)
+
+        # Add channel dimension and transpose to [1, T, 80]
+        return noisy.T.unsqueeze(0), clean.T.unsqueeze(0)

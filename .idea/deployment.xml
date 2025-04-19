@@ -2,10 +2,24 @@
 <project version="4">
   <component name="PublishConfigData" autoUpload="Always" serverName="haquefa@nandu.ims.uni-stuttgart.de:22 password" remoteFilesAllowedToDisappearOnAutoupload="false">
     <serverData>
+      <paths name="haquefa@kiwi.ims.uni-stuttgart.de:22">
+        <serverdata>
+          <mappings>
+            <mapping deploy="/tmp/pycharm_project_186" local="$PROJECT_DIR$" />
+          </mappings>
+        </serverdata>
+      </paths>
       <paths name="haquefa@nandu.ims.uni-stuttgart.de:22 password">
         <serverdata>
           <mappings>
             <mapping deploy="/tmp/pycharm_project_756" local="$PROJECT_DIR$" />
+          </mappings>
+        </serverdata>
+      </paths>
+      <paths name="haquefa@strauss.ims.uni-stuttgart.de:22">
+        <serverdata>
+          <mappings>
+            <mapping deploy="/tmp/pycharm_project_424" local="$PROJECT_DIR$" />
           </mappings>
         </serverdata>
       </paths>

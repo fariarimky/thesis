@@ -5,6 +5,7 @@ import torch
 import torchaudio
 import librosa
 import transformers
+import tempfile
 
 def print_hi(name):
     print(f'Hi, {name}')  # Press Strg+F8 to toggle the breakpoint.
@@ -13,6 +14,7 @@ def print_hi(name):
     print("Torchaudio Version:", torchaudio.__version__)
     print("Librosa Version:", librosa.__version__)
     print("Transformers Version:", transformers.__version__)
+    print("Temd dir: ",tempfile.gettempdir())
     if torch.cuda.is_available():
         print("CUDA is available:",torch.cuda.is_available())
         num_gpus = torch.cuda.device_count()

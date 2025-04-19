@@ -28,11 +28,11 @@ def create_symlinks_parallel(src_dir, dst_dir, file_list, max_workers=32):
 
 def main():
     random.seed(42)
-    base_data_dir = "/home/users0/haquefa/data/cv/train"
-    link_base_dir = "/home/users0/haquefa/thesis/data"
+    base_data_dir = "/home/users0/haquefa/data/cv/wav"
+    link_base_dir = "/home/users0/haquefa/data/cv/links"
 
     clean_dir = os.path.join(base_data_dir, "clean")
-    noisy_dir = os.path.join(base_data_dir, "noisy")
+    noisy_dir = os.path.join(base_data_dir, "noisy_esc50")
 
     all_files = [f for f in os.listdir(clean_dir) if f.endswith(".wav")]
     random.shuffle(all_files)

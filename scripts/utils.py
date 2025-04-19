@@ -15,10 +15,20 @@ def save_audio(waveform, save_path, sr=16000):
 def extract_features(waveform, device='cuda'):
     mel_transform = torchaudio.transforms.MelSpectrogram(
         sample_rate=16000,
-        n_fft=400,
+        n_fft=512,  # Increased from 400
         hop_length=160,
-        n_mels=128
+        n_mels=64,  # Reduced from 128
+        power=1.0
     ).to(device)
 
-    features = mel_transform(waveform.to(device))  # (B, n_mels, T)
-    return features.unsqueeze(1)  # Add channel dim => (B, 1, n_mels, T)
+    # Ensure proper input shape [B, 1, T]
+    if waveform.dim() == 2:
+        waveform = waveform.unsqueeze(1)
+
+    # Compute features [B, 1, M, T]
+    features = mel_transform(waveform)
+
+    # Debug shapes
+    #print(f"Features shape: {features.shape}")  # Should be [B,1,64,T]
+
+    return features
