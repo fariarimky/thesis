@@ -172,3 +172,5 @@ torchaudio~=2.1.0
 torch==2.1.0
 torchvision==0.16.0
 ffmpeg-python==0.2.0
+pesq>=0.0.3
+pystoi>=0.3.3

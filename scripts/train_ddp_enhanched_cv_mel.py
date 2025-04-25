@@ -7,7 +7,7 @@ from torch.utils.data import DataLoader, Subset
 from torch.utils.data.distributed import DistributedSampler
 from model_enhanced import UNetGenerator, Discriminator
 from dataset import PrecomputedMelDataset
-from utils import extract_features
+from utils import extract_features, print_system_time
 from torch.cuda.amp import GradScaler, autocast
 from sklearn.model_selection import KFold
 import torch.nn.functional as F
@@ -91,7 +91,7 @@ def run_cross_validation(world_size, num_folds=10):
     plt.legend()
     plt.grid(True)
     plt.tight_layout()
-    plt.savefig("/path/to/save/cv_results.png")
+    plt.savefig("/home/users0/haquefa/data/cv/cv_results.png")
     plt.close()
 
     print("\n✅ Results saved to /home/users0/haquefa/data/cv/cv_results.csv and /home/users0/haquefa/data/cv/cv_results.png")
@@ -107,7 +107,7 @@ def train_fold(rank, world_size, dataset, train_idx, val_idx, fold_idx, fold_res
     torch.cuda.empty_cache()
     # Hyperparameters
     batch_size = 512
-    num_epochs = 100
+    num_epochs = 10
     lr_G = 3e-5
     lr_D = 1e-4
     l1_lambda = 150
@@ -134,7 +134,7 @@ def train_fold(rank, world_size, dataset, train_idx, val_idx, fold_idx, fold_res
 
     train_loader = DataLoader(
         train_subset, batch_size=batch_size, sampler=train_sampler,
-        num_workers=32, pin_memory=True, persistent_workers=True, timeout=120
+        num_workers=16, pin_memory=True, persistent_workers=True, timeout=120
     )
     val_loader = DataLoader(
         val_subset, batch_size=batch_size, sampler=val_sampler,
@@ -264,6 +264,7 @@ def train_fold(rank, world_size, dataset, train_idx, val_idx, fold_idx, fold_res
 
 
 if __name__ == "__main__":
+    print_system_time()
     # Clear cache before anything else
     torch.cuda.empty_cache()
     # Step 1: Check available GPUs

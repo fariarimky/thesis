@@ -1,0 +1,123 @@
+/home/users0/haquefa/venv_310/bin/python3.10 /tmp/pycharm_project_756/scripts/train_ddp_enhanched_cv_mel.py TMPDIR=~/tmp torchrun --nproc_per_node=2
+Current system time: 2025-04-22 15:44:36
+
+Starting Fold 1/10
+Fold 1 | Epoch 1 | Val Loss: 0.3817
+Fold 1 | Epoch 2 | Val Loss: 0.3771
+Fold 1 | Epoch 3 | Val Loss: 0.3727
+Fold 1 | Epoch 4 | Val Loss: 0.3721
+Fold 1 | Epoch 5 | Val Loss: 0.3720
+Fold 1 | Epoch 6 | Val Loss: 0.3720
+Fold 1 | Epoch 7 | Val Loss: 0.3721
+Fold 1 | Epoch 8 | Val Loss: 0.3721
+Fold 1 | Epoch 9 | Val Loss: 0.3721
+Fold 1 | Epoch 10 | Val Loss: 0.3720
+
+Starting Fold 2/10
+Fold 2 | Epoch 1 | Val Loss: 0.3918
+Fold 2 | Epoch 2 | Val Loss: 0.3850
+Fold 2 | Epoch 3 | Val Loss: 0.3767
+Fold 2 | Epoch 4 | Val Loss: 0.3767
+Fold 2 | Epoch 5 | Val Loss: 0.3767
+Fold 2 | Epoch 6 | Val Loss: 0.3767
+Fold 2 | Epoch 7 | Val Loss: 0.3767
+Fold 2 | Epoch 8 | Val Loss: 0.3767
+Fold 2 | Epoch 9 | Val Loss: 0.3767
+Fold 2 | Epoch 10 | Val Loss: 0.3767
+
+Starting Fold 3/10
+Fold 3 | Epoch 1 | Val Loss: 0.3897
+Fold 3 | Epoch 2 | Val Loss: 0.3836
+Fold 3 | Epoch 3 | Val Loss: 0.3758
+Fold 3 | Epoch 4 | Val Loss: 0.3750
+Fold 3 | Epoch 5 | Val Loss: 0.3750
+Fold 3 | Epoch 6 | Val Loss: 0.3752
+Fold 3 | Epoch 7 | Val Loss: 0.3750
+Fold 3 | Epoch 8 | Val Loss: 0.3751
+Fold 3 | Epoch 9 | Val Loss: 0.3750
+Fold 3 | Epoch 10 | Val Loss: 0.3752
+
+Starting Fold 4/10
+Fold 4 | Epoch 1 | Val Loss: 0.3830
+Fold 4 | Epoch 2 | Val Loss: 0.3796
+Fold 4 | Epoch 3 | Val Loss: 0.3753
+Fold 4 | Epoch 4 | Val Loss: 0.3739
+Fold 4 | Epoch 5 | Val Loss: 0.3739
+Fold 4 | Epoch 6 | Val Loss: 0.3739
+Fold 4 | Epoch 7 | Val Loss: 0.3741
+Fold 4 | Epoch 8 | Val Loss: 0.3743
+Fold 4 | Epoch 9 | Val Loss: 0.3739
+Fold 4 | Epoch 10 | Val Loss: 0.3739
+
+Starting Fold 5/10
+Fold 5 | Epoch 1 | Val Loss: 0.3860
+Fold 5 | Epoch 2 | Val Loss: 0.3774
+Fold 5 | Epoch 3 | Val Loss: 0.3740
+Fold 5 | Epoch 4 | Val Loss: 0.3740
+Fold 5 | Epoch 5 | Val Loss: 0.3740
+Fold 5 | Epoch 6 | Val Loss: 0.3740
+Fold 5 | Epoch 7 | Val Loss: 0.3740
+Fold 5 | Epoch 8 | Val Loss: 0.3744
+Fold 5 | Epoch 9 | Val Loss: 0.3740
+Fold 5 | Epoch 10 | Val Loss: 0.3740
+
+Starting Fold 6/10
+Fold 6 | Epoch 1 | Val Loss: 0.3858
+Fold 6 | Epoch 2 | Val Loss: 0.3772
+Fold 6 | Epoch 3 | Val Loss: 0.3740
+Fold 6 | Epoch 4 | Val Loss: 0.3740
+Fold 6 | Epoch 5 | Val Loss: 0.3741
+Fold 6 | Epoch 6 | Val Loss: 0.3740
+Fold 6 | Epoch 7 | Val Loss: 0.3740
+Fold 6 | Epoch 8 | Val Loss: 0.3740
+Fold 6 | Epoch 9 | Val Loss: 0.3741
+Fold 6 | Epoch 10 | Val Loss: 0.3741
+
+Starting Fold 7/10
+Fold 7 | Epoch 1 | Val Loss: 0.3813
+Fold 7 | Epoch 2 | Val Loss: 0.3795
+Fold 7 | Epoch 3 | Val Loss: 0.3774
+Fold 7 | Epoch 4 | Val Loss: 0.3761
+Fold 7 | Epoch 5 | Val Loss: 0.3757
+Fold 7 | Epoch 6 | Val Loss: 0.3757
+Fold 7 | Epoch 7 | Val Loss: 0.3757
+Fold 7 | Epoch 8 | Val Loss: 0.3764
+Fold 7 | Epoch 9 | Val Loss: 0.3757
+Fold 7 | Epoch 10 | Val Loss: 0.3757
+
+Starting Fold 8/10
+Fold 8 | Epoch 1 | Val Loss: 0.3852
+Fold 8 | Epoch 2 | Val Loss: 0.3802
+Fold 8 | Epoch 3 | Val Loss: 0.3755
+Fold 8 | Epoch 4 | Val Loss: 0.3754
+Fold 8 | Epoch 5 | Val Loss: 0.3754
+Fold 8 | Epoch 6 | Val Loss: 0.3754
+Fold 8 | Epoch 7 | Val Loss: 0.3754
+Fold 8 | Epoch 8 | Val Loss: 0.3755
+Fold 8 | Epoch 9 | Val Loss: 0.3762
+Fold 8 | Epoch 10 | Val Loss: 0.3759
+
+Starting Fold 9/10
+Fold 9 | Epoch 1 | Val Loss: 0.3869
+Fold 9 | Epoch 2 | Val Loss: 0.3843
+Fold 9 | Epoch 3 | Val Loss: 0.3794
+Fold 9 | Epoch 4 | Val Loss: 0.3756
+Fold 9 | Epoch 5 | Val Loss: 0.3756
+Fold 9 | Epoch 6 | Val Loss: 0.3756
+Fold 9 | Epoch 7 | Val Loss: 0.3756
+Fold 9 | Epoch 8 | Val Loss: 0.3758
+Fold 9 | Epoch 9 | Val Loss: 0.3756
+Fold 9 | Epoch 10 | Val Loss: 0.3756
+
+Starting Fold 10/10
+Fold 10 | Epoch 1 | Val Loss: 0.3881
+Fold 10 | Epoch 2 | Val Loss: 0.3792
+Fold 10 | Epoch 3 | Val Loss: 0.3746
+Fold 10 | Epoch 4 | Val Loss: 0.3746
+Fold 10 | Epoch 5 | Val Loss: 0.3746
+Fold 10 | Epoch 6 | Val Loss: 0.3746
+Fold 10 | Epoch 7 | Val Loss: 0.3748
+Fold 10 | Epoch 8 | Val Loss: 0.3746
+Fold 10 | Epoch 9 | Val Loss: 0.3765
+Fold 10 | Epoch 10 | Val Loss: 0.3746
+

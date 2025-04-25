@@ -1,6 +1,7 @@
 import torch
 import torchaudio
 import torchaudio.transforms as T
+import time
 
 def load_audio(file_path, target_sr=16000):
     waveform, sr = torchaudio.load(file_path)
@@ -11,6 +12,10 @@ def load_audio(file_path, target_sr=16000):
 def save_audio(waveform, save_path, sr=16000):
     torchaudio.save(save_path, waveform, sr)
 
+def print_system_time():
+    """Prints the current system time."""
+    current_time = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime())
+    print("Current system time:", current_time)
 
 def extract_features(waveform, device='cuda'):
     mel_transform = torchaudio.transforms.MelSpectrogram(
