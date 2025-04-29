@@ -120,4 +120,25 @@ Fold 10 | Epoch 7 | Val Loss: 0.3748
 Fold 10 | Epoch 8 | Val Loss: 0.3746
 Fold 10 | Epoch 9 | Val Loss: 0.3765
 Fold 10 | Epoch 10 | Val Loss: 0.3746
+************************************************************************************************************
+/home/users0/haquefa/venv_310/bin/python3.10 /tmp/pycharm_project_756/scripts/evaluation_3.py
+/usr/bin/xauth: (stdin):2:  key contains odd number of or non-hex characters
+Found 2 GPUs
 
+Evaluating fold 1 model...
+Rank 0: 100%|███████████████████████████████| 361/361 [4:52:02<00:00, 48.54s/it]
+Fold 1 results:
+  PESQ: nan ± nan
+  STOI: nan ± nan
+  Samples: 0
+
+Evaluating fold 2 model...
+Rank 0: 100%|███████████████████████████████| 361/361 [4:48:58<00:00, 48.03s/it]
+Fold 2 results:
+  PESQ: nan ± nan
+  STOI: nan ± nan
+  Samples: 0
+
+Evaluating fold 3 model...
+Rank 0:  37%|██████████▊                  | 134/361 [1:46:41<3:15:59, 51.81s/it]
+*************************************************************************************************************

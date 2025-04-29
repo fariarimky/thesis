@@ -9,11 +9,11 @@ from torch.utils.data import DataLoader
 import numpy as np
 from pesq import pesq
 from pystoi import stoi
-from tqdm import tqdm
 import time
 import json
 import warnings
 from datetime import timedelta
+import soundfile as sf
 
 from model_enhanced import UNetGenerator
 from scripts.dataset import SpeechDataset
@@ -92,20 +92,40 @@ def evaluate_fold(rank, world_size, fold_num):
                     noisy = noisy.to(rank, non_blocking=True)
                     clean = clean.to(rank, non_blocking=True)
 
+                    # Debug: Check input shapes and values
+                    print(f"Rank {rank}: Batch {batch_idx} - noisy shape: {noisy.shape}, clean shape: {clean.shape}")
+                    print(f"Rank {rank}: Noisy range: [{noisy.min().item():.3f}, {noisy.max().item():.3f}]")
+                    print(f"Rank {rank}: Clean range: [{clean.min().item():.3f}, {clean.max().item():.3f}]")
+
                     # Process batch
                     fake = model(noisy.unsqueeze(1)).squeeze(1)
+                    print(f"Rank {rank}: Fake audio range: [{fake.min().item():.3f}, {fake.max().item():.3f}]")
 
                     # Calculate metrics
                     for i in range(fake.shape[0]):
                         fake_audio = fake[i].cpu().numpy()
                         clean_audio = clean[i].cpu().numpy()
 
+                        # Debug: Check audio lengths
+                        print(f"Rank {rank}: Sample {i} - fake len: {len(fake_audio)}, clean len: {len(clean_audio)}")
+
                         if len(fake_audio) < MIN_DURATION * SAMPLE_RATE:
+                            print(f"Rank {rank}: Sample too short, skipping")
                             continue
 
                         try:
+                            # Debug: Save intermediate audio for inspection
+                            os.makedirs(f"{OUTPUT_DIR}/debug", exist_ok=True)
+                            sf.write(f"{OUTPUT_DIR}/debug/rank_{rank}_fold_{fold_num}_sample_{i}_clean.wav",
+                                     clean_audio, SAMPLE_RATE)
+                            sf.write(f"{OUTPUT_DIR}/debug/rank_{rank}_fold_{fold_num}_sample_{i}_fake.wav", fake_audio,
+                                     SAMPLE_RATE)
+
                             pesq_val = pesq(SAMPLE_RATE, clean_audio, fake_audio, 'wb')
                             stoi_val = stoi(clean_audio, fake_audio, SAMPLE_RATE)
+
+                            print(f"Rank {rank}: Sample {i} - PESQ: {pesq_val:.3f}, STOI: {stoi_val:.3f}")
+
                             metrics['pesq'].append(pesq_val)
                             metrics['stoi'].append(stoi_val)
                             metrics['count'] += 1

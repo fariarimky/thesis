@@ -41,8 +41,8 @@ def train(rank, world_size):
     device = torch.device(f'cuda:{rank}')
 
     # Hyperparameters
-    batch_size = 768  # Reduced from 768 for stability
-    num_epochs = 100
+    batch_size = 512  # Reduced from 768 for stability
+    num_epochs = 20
     lr_G = 3e-5
     lr_D = 1e-4
     l1_lambda = 150
