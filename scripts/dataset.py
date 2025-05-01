@@ -5,6 +5,65 @@ from torch.utils.data import Dataset
 import torchaudio.transforms as T
 import torch.nn.functional as F
 
+class WaveformDataset(Dataset):
+    def __init__(self, noisy_dir, clean_dir, max_length, sample_rate=16000):
+        self.noisy_dir = noisy_dir
+        self.clean_dir = clean_dir
+        self.max_length = max_length
+        self.sample_rate = sample_rate
+        self.files = [f for f in os.listdir(noisy_dir) if f.endswith('.wav')]
+        print(f"[Dataset Init] Found {len(self.files)} WAV files.")
+
+        # Verify first few files
+        for f in self.files[:5]:
+            noisy_path = os.path.realpath(os.path.join(noisy_dir, f))
+            print(f"[Dataset Init] Checking file: {noisy_path}")
+            if not os.path.exists(noisy_path):
+                raise FileNotFoundError(f"File not found: {noisy_path}")
+
+    def __len__(self):
+        return len(self.files)
+
+    def pad_or_truncate(self, waveform):
+        if waveform.size(1) > self.max_length:
+            return waveform[:, :self.max_length]
+        pad_size = self.max_length - waveform.size(1)
+        return torch.nn.functional.pad(waveform, (0, pad_size))
+
+    def __getitem__(self, idx):
+        filename = self.files[idx]
+        try:
+            print(f"[Dataset __getitem__] Loading {filename}")
+            noisy_path = os.path.realpath(os.path.join(self.noisy_dir, filename))
+            clean_path = os.path.realpath(os.path.join(self.clean_dir, filename))
+
+            noisy_waveform, sr_n = torchaudio.load(noisy_path)
+            clean_waveform, sr_c = torchaudio.load(clean_path)
+
+            # Resample if needed
+            if sr_n != self.sample_rate:
+                noisy_waveform = torchaudio.functional.resample(noisy_waveform, sr_n, self.sample_rate)
+            if sr_c != self.sample_rate:
+                clean_waveform = torchaudio.functional.resample(clean_waveform, sr_c, self.sample_rate)
+
+            # Process waveforms
+            noisy_waveform = self.pad_or_truncate(noisy_waveform)
+            clean_waveform = self.pad_or_truncate(clean_waveform)
+
+            # Normalize
+            noisy_max = torch.max(torch.abs(noisy_waveform))
+            clean_max = torch.max(torch.abs(clean_waveform))
+
+            noisy_waveform = noisy_waveform / (noisy_max + 1e-7)
+            clean_waveform = clean_waveform / (clean_max + 1e-7)
+
+            return noisy_waveform, clean_waveform
+
+        except Exception as e:
+            print(f"Error loading {filename}: {str(e)}")
+            # Return silent audio
+            return torch.zeros(1, self.max_length), torch.zeros(1, self.max_length)
+
 class SpeechDataset(Dataset):
     def __init__(self, noisy_dir, clean_dir, target_sample_rate=16000, max_length=16000 * 5):
         self.noisy_dir = noisy_dir
