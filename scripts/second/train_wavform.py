@@ -1,4 +1,9 @@
 import os
+os.environ["CUDA_DEVICE_ORDER"] = "PCI_BUS_ID"  # Ensure consistent device ordering
+os.environ["CUDA_VISIBLE_DEVICES"] = "0"  # This must come BEFORE torch imports
+# IMPORTANT: Set this BEFORE torch imports
+os.environ["OMP_NUM_THREADS"] = "1"  # Critical for multiprocessing
+os.environ["MKL_NUM_THREADS"] = "1"
 import torch
 import torch.nn as nn
 import torch.optim as optim
@@ -9,27 +14,37 @@ import numpy as np
 from tqdm import tqdm
 import matplotlib.pyplot as plt
 from datetime import datetime
+from torch.cuda import device_count, set_device
+import torch.multiprocessing as mp
+
+# Force single GPU usage
+set_device(0)  # Explicitly set before any CUDA operations
+torch.backends.cudnn.enabled = True
+torch.backends.cudnn.benchmark = True
+mp.set_start_method('spawn', force=True)  # Essential for CUDA + multiprocessing
+print(f"PyTorch sees {device_count()} GPU(s)")
+print(f"Using GPU: {torch.cuda.get_device_name(0)}")
 
 # Configuration
 CONFIG = {
     "noisy_dir": "/home/users0/haquefa/data/cv/links/train/noisy",
     "clean_dir": "/home/users0/haquefa/data/cv/links/train/clean",
     "sample_rate": 16000,
-    "batch_size": 32,
-    "num_epochs": 50,
+    "batch_size": 128,
+    "num_epochs": 10,
     "lr": 1e-4,
-    "device": "cuda" if torch.cuda.is_available() else "cpu",
+    "device": "cuda:0" if torch.cuda.is_available() else "cpu",
     "model_save_dir": "/home/users0/haquefa/thesis/models/waveform",
     "results_dir": "/home/users0/haquefa/data/cv/waveform_results",
-    "max_length": 16000 * 5  # 5 seconds
+    "max_length": 16000 * 5,  # 5 seconds
+    "num_workers": 16,  # For your 64-core system
+    "debug_mode": True  # Added for troubleshooting
 }
 
 
-# Simple U-Net for waveform processing
 class WaveformUNet(nn.Module):
     def __init__(self):
         super().__init__()
-
         # Encoder
         self.encoder = nn.Sequential(
             nn.Conv1d(1, 64, kernel_size=15, stride=2, padding=7),
@@ -64,14 +79,30 @@ class WaveformUNet(nn.Module):
         return x
 
 
-# Dataset class
 class WaveformDataset(Dataset):
     def __init__(self, noisy_dir, clean_dir, max_length, sample_rate=16000):
+        if CONFIG["debug_mode"]:
+            print("\n[DEBUG] Initializing dataset...")
+
         self.noisy_dir = noisy_dir
         self.clean_dir = clean_dir
         self.max_length = max_length
         self.sample_rate = sample_rate
+
+        # Verify directories
+        if not os.path.exists(noisy_dir):
+            raise FileNotFoundError(f"Noisy directory not found: {noisy_dir}")
+        if not os.path.exists(clean_dir):
+            raise FileNotFoundError(f"Clean directory not found: {clean_dir}")
+
+        # List files
         self.files = [f for f in os.listdir(noisy_dir) if f.endswith('.wav')]
+        if CONFIG["debug_mode"]:
+            print(f"Found {len(self.files)} files in noisy directory")
+            if len(self.files) > 0:
+                print(f"First file: {self.files[0]}")
+            else:
+                print("Warning: No WAV files found!")
 
     def __len__(self):
         return len(self.files)
@@ -84,83 +115,128 @@ class WaveformDataset(Dataset):
 
     def __getitem__(self, idx):
         filename = self.files[idx]
+        if CONFIG["debug_mode"] and idx < 3:  # Only print first few samples
+            print(f"\n[DEBUG] Loading {filename} (index {idx})")
 
-        # Load noisy audio
-        noisy_path = os.path.join(self.noisy_dir, filename)
-        noisy_waveform, sr = torchaudio.load(noisy_path)
-        if sr != self.sample_rate:
-            noisy_waveform = torchaudio.functional.resample(noisy_waveform, sr, self.sample_rate)
-        noisy_waveform = self.pad_or_truncate(noisy_waveform)
+        try:
+            # Load through symlinks
+            noisy_path = os.path.join(self.noisy_dir, filename)
+            clean_path = os.path.join(self.clean_dir, filename)
 
-        # Load clean audio
-        clean_path = os.path.join(self.clean_dir, filename)
-        clean_waveform, sr = torchaudio.load(clean_path)
-        if sr != self.sample_rate:
-            clean_waveform = torchaudio.functional.resample(clean_waveform, sr, self.sample_rate)
-        clean_waveform = self.pad_or_truncate(clean_waveform)
+            noisy_waveform, sr_n = torchaudio.load(noisy_path)
+            clean_waveform, sr_c = torchaudio.load(clean_path)
 
-        # Corrected normalization
-        noisy_waveform = noisy_waveform / (torch.max(torch.abs(noisy_waveform)) + 1e-7)
-        clean_waveform = clean_waveform / (torch.max(torch.abs(clean_waveform)) + 1e-7)
+            # Resample if needed
+            if sr_n != self.sample_rate:
+                noisy_waveform = torchaudio.functional.resample(noisy_waveform, sr_n, self.sample_rate)
+            if sr_c != self.sample_rate:
+                clean_waveform = torchaudio.functional.resample(clean_waveform, sr_c, self.sample_rate)
 
-        return noisy_waveform, clean_waveform
+            # Process waveforms
+            noisy_waveform = self.pad_or_truncate(noisy_waveform)
+            clean_waveform = self.pad_or_truncate(clean_waveform)
+
+            # Normalize with stability checks
+            noisy_max = torch.max(torch.abs(noisy_waveform))
+            clean_max = torch.max(torch.abs(clean_waveform))
+
+            if noisy_max < 1e-5:  # Nearly silent
+                noisy_waveform = torch.randn_like(noisy_waveform) * 1e-3
+            else:
+                noisy_waveform = noisy_waveform / (noisy_max + 1e-7)
+
+            if clean_max < 1e-5:
+                clean_waveform = torch.randn_like(clean_waveform) * 1e-3
+            else:
+                clean_waveform = clean_waveform / (clean_max + 1e-7)
+
+            return noisy_waveform, clean_waveform
+
+        except Exception as e:
+            print(f"\n[ERROR] Failed to load {filename}: {str(e)}")
+            # Return silent audio with correct shape
+            dummy = torch.zeros(1, self.max_length)
+            return dummy, dummy
 
 
-# Training function
 def train():
+    # System checks
+    print("\n=== System Check ===")
+    print(f"PyTorch version: {torch.__version__}")
+    print(f"CUDA available: {torch.cuda.is_available()}")
+    print(f"Device count: {torch.cuda.device_count()}")
+    print(f"Using device: {torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CPU'}")
+    torch.cuda.empty_cache()
+
     # Create directories
     os.makedirs(CONFIG["model_save_dir"], exist_ok=True)
     os.makedirs(CONFIG["results_dir"], exist_ok=True)
 
-    # Initialize
-    device = torch.device(CONFIG["device"])
+    # Initialize model
+    device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
     model = WaveformUNet().to(device)
     optimizer = optim.Adam(model.parameters(), lr=CONFIG["lr"])
     criterion = nn.L1Loss()
     scaler = GradScaler()
 
-    # Dataset and loader
-    dataset = WaveformDataset(
-        CONFIG["noisy_dir"],
-        CONFIG["clean_dir"],
-        CONFIG["max_length"],
-        CONFIG["sample_rate"]
-    )
+    # Dataset initialization
+    print("\n=== Dataset Initialization ===")
+    try:
+        dataset = WaveformDataset(
+            CONFIG["noisy_dir"],
+            CONFIG["clean_dir"],
+            CONFIG["max_length"],
+            CONFIG["sample_rate"]
+        )
+        print(f"Dataset initialized with {len(dataset)} samples")
 
-    # Split into train and validation
+        # Test single sample
+        test_sample = dataset[0]
+        print(f"Test sample shapes - noisy: {test_sample[0].shape}, clean: {test_sample[1].shape}")
+    except Exception as e:
+        print(f"\n[CRITICAL ERROR] Dataset failed: {str(e)}")
+        return
+
+    # Split dataset
     train_size = int(0.9 * len(dataset))
     val_size = len(dataset) - train_size
     train_dataset, val_dataset = torch.utils.data.random_split(dataset, [train_size, val_size])
 
-    train_loader = DataLoader(
-        train_dataset,
-        batch_size=CONFIG["batch_size"],
-        shuffle=True,
-        num_workers=4,
-        pin_memory=True
-    )
+    # DataLoader settings
+    loader_settings = {
+        "batch_size": CONFIG["batch_size"],
+        "num_workers": CONFIG["num_workers"],
+        "pin_memory": True,
+        "persistent_workers": CONFIG["num_workers"] > 0,
+        "multiprocessing_context": 'spawn'
+    }
 
-    val_loader = DataLoader(
-        val_dataset,
-        batch_size=CONFIG["batch_size"],
-        shuffle=False,
-        num_workers=4,
-        pin_memory=True
-    )
+    # Initialize DataLoaders
+    try:
+        train_loader = DataLoader(train_dataset, shuffle=True, **loader_settings)
+        val_loader = DataLoader(val_dataset, shuffle=False, **loader_settings)
+
+        # Test batch loading
+        test_batch = next(iter(train_loader))
+        print(f"\nFirst training batch - noisy: {test_batch[0].shape}, clean: {test_batch[1].shape}")
+    except Exception as e:
+        print(f"\n[CRITICAL ERROR] DataLoader failed: {str(e)}")
+        return
 
     # Training loop
     train_losses = []
     val_losses = []
     best_val_loss = float('inf')
 
+    print("\n=== Starting Training ===")
     for epoch in range(CONFIG["num_epochs"]):
         model.train()
         epoch_train_loss = 0.0
 
         # Training
         for noisy, clean in tqdm(train_loader, desc=f"Epoch {epoch + 1}/{CONFIG['num_epochs']}"):
-            noisy = noisy.to(device)
-            clean = clean.to(device)
+            noisy = noisy.to(device, non_blocking=True)
+            clean = clean.to(device, non_blocking=True)
 
             optimizer.zero_grad()
 
@@ -182,8 +258,8 @@ def train():
         epoch_val_loss = 0.0
         with torch.no_grad():
             for noisy, clean in val_loader:
-                noisy = noisy.to(device)
-                clean = clean.to(device)
+                noisy = noisy.to(device, non_blocking=True)
+                clean = clean.to(device, non_blocking=True)
 
                 enhanced = model(noisy)
                 loss = criterion(enhanced, clean)
@@ -200,7 +276,7 @@ def train():
 
         print(f"Epoch {epoch + 1} - Train Loss: {avg_train_loss:.4f}, Val Loss: {avg_val_loss:.4f}")
 
-    # Save training results
+    # Save results
     results = {
         "train_losses": train_losses,
         "val_losses": val_losses,
@@ -208,7 +284,6 @@ def train():
         "config": CONFIG,
         "timestamp": datetime.now().isoformat()
     }
-
     torch.save(results, os.path.join(CONFIG["results_dir"], "training_results.pt"))
 
     # Plot losses
@@ -223,7 +298,7 @@ def train():
     plt.savefig(os.path.join(CONFIG["results_dir"], "loss_plot.png"))
     plt.close()
 
-    print("Training complete!")
+    print("\nTraining complete!")
 
 
 if __name__ == "__main__":
