@@ -11,7 +11,7 @@ from dataset import PrecomputedMelDataset
 from torch.utils.data import DataLoader
 import pandas as pd
 
-from scripts.utils import print_system_time
+from scripts.common.utils import print_system_time
 
 
 def load_model(model_path, device):

@@ -4,7 +4,7 @@ import torch.optim as optim
 from torch.utils.data import DataLoader
 from dataset import SpeechDataset
 from model import UNetGenerator, Discriminator
-from utils import extract_features
+from scripts.common.utils import extract_features
 
 # Hyperparameters
 EPOCHS = 50
