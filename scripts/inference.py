@@ -3,7 +3,7 @@ import torchaudio
 import torchaudio.transforms as T
 from model import UNetGenerator
 from transformers import Wav2Vec2ForCTC, Wav2Vec2Processor
-from utils import extract_features
+from scripts.common.utils import extract_features
 import librosa
 
 # Load Pretrained Models

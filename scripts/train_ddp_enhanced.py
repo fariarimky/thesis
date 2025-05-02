@@ -8,7 +8,7 @@ from torch.utils.data import DataLoader
 from torch.utils.data.distributed import DistributedSampler
 from model_enhanced import UNetGenerator, Discriminator
 from dataset import WaveformDataset
-from utils import extract_features
+from scripts.common.utils import extract_features
 from torch.cuda.amp import GradScaler, autocast
 
 # Configuration

@@ -12,12 +12,12 @@ class WaveformDataset(Dataset):
         self.max_length = max_length
         self.sample_rate = sample_rate
         self.files = [f for f in os.listdir(noisy_dir) if f.endswith('.wav')]
-        print(f"[Dataset Init] Found {len(self.files)} WAV files.")
+        #print(f"[Dataset Init] Found {len(self.files)} WAV files.")
 
         # Verify first few files
         for f in self.files[:5]:
             noisy_path = os.path.realpath(os.path.join(noisy_dir, f))
-            print(f"[Dataset Init] Checking file: {noisy_path}")
+            #print(f"[Dataset Init] Checking file: {noisy_path}")
             if not os.path.exists(noisy_path):
                 raise FileNotFoundError(f"File not found: {noisy_path}")
 
@@ -33,7 +33,7 @@ class WaveformDataset(Dataset):
     def __getitem__(self, idx):
         filename = self.files[idx]
         try:
-            print(f"[Dataset __getitem__] Loading {filename}")
+            #print(f"[Dataset __getitem__] Loading {filename}")
             noisy_path = os.path.realpath(os.path.join(self.noisy_dir, filename))
             clean_path = os.path.realpath(os.path.join(self.clean_dir, filename))
 

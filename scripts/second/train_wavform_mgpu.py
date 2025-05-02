@@ -1,6 +1,6 @@
 import os
 
-from scripts.utils import print_system_time
+from scripts.common.utils import print_system_time
 
 os.environ["CUDA_DEVICE_ORDER"] = "PCI_BUS_ID"
 os.environ["CUDA_VISIBLE_DEVICES"] = "0,1"  # Make both GPUs visible
@@ -13,12 +13,10 @@ import torch.optim as optim
 from torch.utils.data import Dataset, DataLoader
 import torchaudio
 from torch.cuda.amp import GradScaler, autocast
-import numpy as np
 from tqdm import tqdm
 import matplotlib.pyplot as plt
 from datetime import datetime
 import psutil
-import time
 
 # Configuration
 CONFIG = {

@@ -14,7 +14,7 @@ import matplotlib.pyplot as plt
 import torch.nn.functional as F
 from scripts.dataset import PrecomputedMelDataset
 from scripts.model_enhanced import UNetGenerator
-from scripts.utils import print_system_time
+from scripts.common.utils import print_system_time
 import gc
 
 
