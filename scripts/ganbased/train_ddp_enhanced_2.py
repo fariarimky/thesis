@@ -13,7 +13,7 @@ from scripts.model_enhanced import UNetGenerator, Discriminator
 from scripts.common.utils import print_system_time
 
 # Force usage of GPUs 4 to 8
-os.environ["CUDA_VISIBLE_DEVICES"] = "4,5,6,7,8"
+os.environ["CUDA_VISIBLE_DEVICES"] = "0,1,2,3,4,5,6,7,8"
 
 CONFIG = {
     "noisy_dir": "/home/users0/haquefa/data/cv/links/train/noisy",
@@ -161,7 +161,8 @@ def train(rank, world_size):
             print(f"[Rank {rank}] Epoch {epoch} complete | Avg Validation L1 Loss: {val_loss:.6f}")
             if val_loss < best_val_loss:
                 best_val_loss = val_loss
-                torch.save(generator.module.state_dict(), f"/home/users0/haquefa/thesis/models/gan/best_generator_epoch_{epoch}.pth")
+                torch.save(generator.module.state_dict(), f"/home/users0/haquefa/thesis/models/gan/0205/best_generator_epoch_{epoch}.pth")
+                torch.save(discriminator.module.state_dict(), f"/home/users0/haquefa/thesis/models/gan/0205/best_discriminator_epoch_{epoch}.pth")
                 print(f"[Rank {rank}] ✅ New best model saved.")
 
     print(f"[Rank {rank}] Training complete. Cleaning up...")
@@ -170,5 +171,5 @@ def train(rank, world_size):
 
 if __name__ == "__main__":
     print_system_time()
-    world_size = 5  # GPUs 4 to 8
+    world_size = 9  # GPUs 4 to 8
     torch.multiprocessing.spawn(train, args=(world_size,), nprocs=world_size, join=True)
