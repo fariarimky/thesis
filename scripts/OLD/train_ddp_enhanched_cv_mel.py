@@ -5,8 +5,8 @@ import torch.distributed as dist
 from torch.nn.parallel import DistributedDataParallel as DDP
 from torch.utils.data import DataLoader, Subset
 from torch.utils.data.distributed import DistributedSampler
-from model_enhanced import UNetGenerator, Discriminator
-from dataset import PrecomputedMelDataset
+from scripts.model_enhanced import UNetGenerator, Discriminator
+from scripts.dataset import PrecomputedMelDataset
 from scripts.common.utils import print_system_time
 from torch.cuda.amp import GradScaler, autocast
 from sklearn.model_selection import KFold
