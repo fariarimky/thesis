@@ -3,29 +3,12 @@ import torch
 import torchaudio
 from torch.multiprocessing import Process
 from tqdm import tqdm
+
+from scripts.ganbased.train_ddp_enhanced_3 import extract_features
 from scripts.model_enhanced import UNetGenerator
 
 # Use GPUs 0–8 (ensure it's consistent)
 os.environ["CUDA_VISIBLE_DEVICES"] = "2,3,4,5,6,7,8"
-
-def extract_features(waveform, device):
-    # Ensure 2D shape: [1, T]
-    if waveform.dim() == 1:
-        waveform = waveform.unsqueeze(0)  # [T] → [1, T]
-    elif waveform.dim() == 2 and waveform.size(0) > 1:
-        waveform = waveform.mean(dim=0, keepdim=True)  # stereo → mono
-
-    mel_transform = torchaudio.transforms.MelSpectrogram(
-        sample_rate=16000,
-        n_fft=512,
-        hop_length=160,
-        n_mels=64,
-        power=1.0
-    ).to(device)
-
-    return torch.log(mel_transform(waveform.to(device)) + 1e-7)
-
-
 
 def mel_to_waveform_griffin_lim(mel_spec, device):
     spec = torch.exp(mel_spec) - 1e-7
