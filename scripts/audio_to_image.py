@@ -65,7 +65,7 @@ def compare_audio_spectrograms(clean_wav, noisy_wav, enhanced_wav, save_path):
         plt.show()
 
 if __name__ == "__main__":
-    filename = "common_voice_en_111447"
+    filename = "common_voice_en_29717"
     # Replace with the actual paths to your audio files
     clean_audio_file = f'/home/users0/haquefa/data/cv/links/test/clean/{filename}.wav'
     noisy_audio_file = f'/home/users0/haquefa/data/cv/links/test/noisy/{filename}.wav'
