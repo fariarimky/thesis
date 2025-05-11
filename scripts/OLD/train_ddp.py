@@ -12,7 +12,7 @@ from torch.nn.parallel import DistributedDataParallel as DDP
 from torch.utils.data import DataLoader
 from torch.utils.data.distributed import DistributedSampler
 from model import UNetGenerator, Discriminator
-from dataset import SpeechDataset
+from scripts.dataset import SpeechDataset
 from scripts.common.utils import extract_features
 
 

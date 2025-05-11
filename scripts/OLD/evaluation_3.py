@@ -16,7 +16,7 @@ import warnings
 from datetime import datetime
 import torch.multiprocessing as mp
 
-from model_enhanced import UNetGenerator
+from scripts.model_enhanced import UNetGenerator
 
 # Suppress warnings
 warnings.filterwarnings("ignore")

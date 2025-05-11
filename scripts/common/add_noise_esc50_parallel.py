@@ -54,7 +54,7 @@ def add_esc50_noise_to_file(clean_path):
         noise_file = random.choice(ESC_NOISE_FILES)
         noise_waveform = load_and_resample(noise_file)
 
-        snr_db = random.uniform(0, 10)
+        snr_db = random.uniform(5, 15)
         noisy_waveform = mix_noise(clean_waveform, noise_waveform, snr_db)
 
         torchaudio.save(noisy_path, noisy_waveform.cpu(), SAMPLE_RATE)

@@ -6,8 +6,8 @@ import librosa
 from tqdm import tqdm
 from pesq import pesq
 from pystoi import stoi
-from model_enhanced import UNetGenerator
-from dataset import PrecomputedMelDataset
+from scripts.model_enhanced import UNetGenerator
+from scripts.dataset import PrecomputedMelDataset
 from torch.utils.data import DataLoader
 import pandas as pd
 

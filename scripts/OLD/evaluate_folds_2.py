@@ -14,8 +14,8 @@ from pystoi import stoi
 from tqdm import tqdm
 import time
 import json
-from model_enhanced import UNetGenerator
-from dataset import PrecomputedMelDataset
+from scripts.model_enhanced import UNetGenerator
+from scripts.dataset import PrecomputedMelDataset
 import warnings
 
 # Suppress warnings

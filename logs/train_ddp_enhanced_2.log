@@ -1,0 +1,1126 @@
+/home/users0/haquefa/venv_310/bin/python3.10 /tmp/pycharm_project_424/scripts/ganbased/train_ddp_enhanced_2.py
+Current system time: 2025-05-02 14:36:27
+[Rank 8] Starting training on GPU 8 with world size 9
+Rank 8: Initializing NCCL...
+[Rank 0] Starting training on GPU 0 with world size 9
+Rank 0: Initializing NCCL...
+[Rank 4] Starting training on GPU 4 with world size 9
+Rank 4: Initializing NCCL...
+[Rank 6] Starting training on GPU 6 with world size 9
+Rank 6: Initializing NCCL...
+[Rank 5] Starting training on GPU 5 with world size 9
+Rank 5: Initializing NCCL...
+[Rank 1] Starting training on GPU 1 with world size 9
+Rank 1: Initializing NCCL...
+[Rank 7] Starting training on GPU 7 with world size 9
+Rank 7: Initializing NCCL...
+[Rank 3] Starting training on GPU 3 with world size 9[Rank 2] Starting training on GPU 2 with world size 9
+
+Rank 2: Initializing NCCL...Rank 3: Initializing NCCL...
+
+Rank 4: NCCL initialized
+Rank 6: NCCL initialized
+Rank 5: NCCL initialized
+Rank 1: NCCL initialized
+Rank 7: NCCL initialized
+Rank 3: NCCL initialized
+Rank 2: NCCL initialized
+[Rank 4] Initializing models on cuda:4
+[Rank 6] Initializing models on cuda:6
+Rank 8: NCCL initialized
+Rank 0: NCCL initialized
+[Rank 5] Initializing models on cuda:5
+[Rank 7] Initializing models on cuda:7
+[Rank 1] Initializing models on cuda:1
+[Rank 2] Initializing models on cuda:2
+[Rank 3] Initializing models on cuda:3
+[Rank 0] Initializing models on cuda:0
+[Rank 8] Initializing models on cuda:8
+[Rank 3] Loading dataset from /home/users0/haquefa/data/cv/links/train/noisy and /home/users0/haquefa/data/cv/links/train/clean
+[Rank 5] Loading dataset from /home/users0/haquefa/data/cv/links/train/noisy and /home/users0/haquefa/data/cv/links/train/clean
+[Rank 0] Loading dataset from /home/users0/haquefa/data/cv/links/train/noisy and /home/users0/haquefa/data/cv/links/train/clean
+[Rank 7] Loading dataset from /home/users0/haquefa/data/cv/links/train/noisy and /home/users0/haquefa/data/cv/links/train/clean
+[Rank 1] Loading dataset from /home/users0/haquefa/data/cv/links/train/noisy and /home/users0/haquefa/data/cv/links/train/clean
+[Rank 6] Loading dataset from /home/users0/haquefa/data/cv/links/train/noisy and /home/users0/haquefa/data/cv/links/train/clean
+[Rank 2] Loading dataset from /home/users0/haquefa/data/cv/links/train/noisy and /home/users0/haquefa/data/cv/links/train/clean
+[Rank 8] Loading dataset from /home/users0/haquefa/data/cv/links/train/noisy and /home/users0/haquefa/data/cv/links/train/clean
+[Rank 4] Loading dataset from /home/users0/haquefa/data/cv/links/train/noisy and /home/users0/haquefa/data/cv/links/train/clean
+[Rank 3] Starting training loop
+Current system time: 2025-05-02 14:36:46
+[Rank 3] Epoch 0 started
+[Rank 5] Starting training loop
+Current system time: 2025-05-02 14:36:46
+[Rank 5] Epoch 0 started
+[Rank 6] Starting training loop
+Current system time: 2025-05-02 14:36:49
+[Rank 6] Epoch 0 started
+[Rank 0] Starting training loop
+Current system time: 2025-05-02 14:36:49
+[Rank 0] Epoch 0 started
+[Rank 8] Starting training loop
+Current system time: 2025-05-02 14:36:49
+[Rank 8] Epoch 0 started
+[Rank 1] Starting training loop
+Current system time: 2025-05-02 14:36:49
+[Rank 1] Epoch 0 started
+[Rank 4] Starting training loop
+Current system time: 2025-05-02 14:36:49
+[Rank 4] Epoch 0 started
+[Rank 2] Starting training loop
+Current system time: 2025-05-02 14:36:49
+[Rank 2] Epoch 0 started
+[Rank 7] Starting training loop
+Current system time: 2025-05-02 14:36:49
+[Rank 7] Epoch 0 started
+[Rank 0] Epoch 0 | Batch 0/325 | D Loss: 0.7036 | G Loss: 339.1097
+[Rank 0] Epoch 0 | Batch 10/325 | D Loss: 0.6834 | G Loss: 302.3910
+[Rank 0] Epoch 0 | Batch 20/325 | D Loss: 0.6332 | G Loss: 258.0939
+[Rank 0] Epoch 0 | Batch 30/325 | D Loss: 0.5661 | G Loss: 256.5643
+[Rank 0] Epoch 0 | Batch 40/325 | D Loss: 0.4914 | G Loss: 255.5140
+[Rank 0] Epoch 0 | Batch 50/325 | D Loss: 0.4122 | G Loss: 247.7529
+[Rank 0] Epoch 0 | Batch 60/325 | D Loss: 0.3344 | G Loss: 249.4339
+[Rank 0] Epoch 0 | Batch 70/325 | D Loss: 0.2618 | G Loss: 249.8024
+[Rank 0] Epoch 0 | Batch 80/325 | D Loss: 0.2101 | G Loss: 253.4960
+[Rank 0] Epoch 0 | Batch 90/325 | D Loss: 0.1651 | G Loss: 248.5574
+[Rank 0] Epoch 0 | Batch 100/325 | D Loss: 0.1296 | G Loss: 244.5483
+[Rank 0] Epoch 0 | Batch 110/325 | D Loss: 0.1033 | G Loss: 245.1289
+[Rank 0] Epoch 0 | Batch 120/325 | D Loss: 0.0872 | G Loss: 234.2509
+[Rank 0] Epoch 0 | Batch 130/325 | D Loss: 0.0701 | G Loss: 244.4807
+[Rank 0] Epoch 0 | Batch 140/325 | D Loss: 0.0603 | G Loss: 236.9548
+[Rank 0] Epoch 0 | Batch 150/325 | D Loss: 0.0513 | G Loss: 240.3448
+[Rank 0] Epoch 0 | Batch 160/325 | D Loss: 0.0438 | G Loss: 235.1510
+[Rank 0] Epoch 0 | Batch 170/325 | D Loss: 0.0384 | G Loss: 232.2939
+[Rank 0] Epoch 0 | Batch 180/325 | D Loss: 0.0334 | G Loss: 230.5813
+[Rank 0] Epoch 0 | Batch 190/325 | D Loss: 0.0296 | G Loss: 239.1767
+[Rank 0] Epoch 0 | Batch 200/325 | D Loss: 0.0267 | G Loss: 234.1226
+[Rank 0] Epoch 0 | Batch 210/325 | D Loss: 0.0236 | G Loss: 239.0338
+[Rank 0] Epoch 0 | Batch 220/325 | D Loss: 0.0208 | G Loss: 237.5493
+[Rank 0] Epoch 0 | Batch 230/325 | D Loss: 0.0194 | G Loss: 228.4398
+[Rank 0] Epoch 0 | Batch 240/325 | D Loss: 0.0181 | G Loss: 233.4373
+[Rank 0] Epoch 0 | Batch 250/325 | D Loss: 0.0159 | G Loss: 231.4033
+[Rank 0] Epoch 0 | Batch 260/325 | D Loss: 0.0151 | G Loss: 234.0659
+[Rank 0] Epoch 0 | Batch 270/325 | D Loss: 0.0133 | G Loss: 229.8695
+[Rank 0] Epoch 0 | Batch 280/325 | D Loss: 0.0123 | G Loss: 225.1819
+[Rank 0] Epoch 0 | Batch 290/325 | D Loss: 0.0115 | G Loss: 224.9012
+[Rank 0] Epoch 0 | Batch 300/325 | D Loss: 0.0112 | G Loss: 220.9343
+[Rank 0] Epoch 0 | Batch 310/325 | D Loss: 0.0098 | G Loss: 231.1263
+[Rank 0] Epoch 0 | Batch 320/325 | D Loss: 0.0093 | G Loss: 225.8625
+[Rank 0] Epoch 0 complete | Avg Validation L1 Loss: 10.410881
+[Rank 0] ✅ New best model saved.
+Current system time: 2025-05-02 14:45:04
+[Rank 0] Epoch 1 started
+Current system time: 2025-05-02 14:45:11
+[Rank 2] Epoch 1 started
+Current system time: 2025-05-02 14:45:12
+[Rank 8] Epoch 1 started
+Current system time: 2025-05-02 14:45:12
+[Rank 1] Epoch 1 started
+Current system time: 2025-05-02 14:45:13
+[Rank 3] Epoch 1 started
+Current system time: 2025-05-02 14:45:13
+[Rank 6] Epoch 1 started
+Current system time: 2025-05-02 14:45:13
+[Rank 7] Epoch 1 started
+Current system time: 2025-05-02 14:45:13
+[Rank 5] Epoch 1 started
+Current system time: 2025-05-02 14:45:17
+[Rank 4] Epoch 1 started
+[Rank 0] Epoch 1 | Batch 0/325 | D Loss: 0.0088 | G Loss: 223.4519
+[Rank 0] Epoch 1 | Batch 10/325 | D Loss: 0.0083 | G Loss: 223.8920
+[Rank 0] Epoch 1 | Batch 20/325 | D Loss: 0.0080 | G Loss: 218.4121
+[Rank 0] Epoch 1 | Batch 30/325 | D Loss: 0.0073 | G Loss: 224.9483
+[Rank 0] Epoch 1 | Batch 40/325 | D Loss: 0.0078 | G Loss: 222.4146
+[Rank 0] Epoch 1 | Batch 50/325 | D Loss: 0.0065 | G Loss: 222.9674
+[Rank 0] Epoch 1 | Batch 60/325 | D Loss: 0.0062 | G Loss: 219.9431
+[Rank 0] Epoch 1 | Batch 70/325 | D Loss: 0.0058 | G Loss: 217.8454
+[Rank 0] Epoch 1 | Batch 80/325 | D Loss: 0.0055 | G Loss: 219.4525
+[Rank 0] Epoch 1 | Batch 90/325 | D Loss: 0.0053 | G Loss: 223.6998
+[Rank 0] Epoch 1 | Batch 100/325 | D Loss: 0.0050 | G Loss: 220.6734
+[Rank 0] Epoch 1 | Batch 110/325 | D Loss: 0.0048 | G Loss: 224.1100
+[Rank 0] Epoch 1 | Batch 120/325 | D Loss: 0.0046 | G Loss: 215.9544
+[Rank 0] Epoch 1 | Batch 130/325 | D Loss: 0.0043 | G Loss: 218.6089
+[Rank 0] Epoch 1 | Batch 140/325 | D Loss: 0.0041 | G Loss: 212.5016
+[Rank 0] Epoch 1 | Batch 150/325 | D Loss: 0.0039 | G Loss: 209.3528
+[Rank 0] Epoch 1 | Batch 160/325 | D Loss: 0.0037 | G Loss: 217.5988
+[Rank 0] Epoch 1 | Batch 170/325 | D Loss: 0.0036 | G Loss: 207.9249
+[Rank 0] Epoch 1 | Batch 180/325 | D Loss: 0.0034 | G Loss: 215.7026
+[Rank 0] Epoch 1 | Batch 190/325 | D Loss: 0.0033 | G Loss: 217.0094
+[Rank 0] Epoch 1 | Batch 200/325 | D Loss: 0.0032 | G Loss: 214.7822
+[Rank 0] Epoch 1 | Batch 210/325 | D Loss: 0.0030 | G Loss: 212.3194
+[Rank 0] Epoch 1 | Batch 220/325 | D Loss: 0.0029 | G Loss: 213.1690
+[Rank 0] Epoch 1 | Batch 230/325 | D Loss: 0.0028 | G Loss: 208.4938
+[Rank 0] Epoch 1 | Batch 240/325 | D Loss: 0.0026 | G Loss: 209.1961
+[Rank 0] Epoch 1 | Batch 250/325 | D Loss: 0.0026 | G Loss: 217.3243
+[Rank 0] Epoch 1 | Batch 260/325 | D Loss: 0.0025 | G Loss: 213.2142
+[Rank 0] Epoch 1 | Batch 270/325 | D Loss: 0.0024 | G Loss: 209.8413
+[Rank 0] Epoch 1 | Batch 280/325 | D Loss: 0.0023 | G Loss: 213.6722
+[Rank 0] Epoch 1 | Batch 290/325 | D Loss: 0.0023 | G Loss: 208.3327
+[Rank 0] Epoch 1 | Batch 300/325 | D Loss: 0.0021 | G Loss: 212.4503
+[Rank 0] Epoch 1 | Batch 310/325 | D Loss: 0.0021 | G Loss: 217.9443
+[Rank 0] Epoch 1 | Batch 320/325 | D Loss: 0.0021 | G Loss: 210.8397
+Current system time: 2025-05-02 14:52:56
+[Rank 4] Epoch 2 started
+Current system time: 2025-05-02 14:52:56
+[Rank 2] Epoch 2 started
+Current system time: 2025-05-02 14:52:56
+[Rank 1] Epoch 2 started
+[Rank 0] Epoch 1 complete | Avg Validation L1 Loss: 9.599011
+Current system time: 2025-05-02 14:52:56
+[Rank 8] Epoch 2 started
+Current system time: 2025-05-02 14:52:56
+[Rank 6] Epoch 2 started
+Current system time: 2025-05-02 14:52:57
+[Rank 3] Epoch 2 started
+Current system time: 2025-05-02 14:52:57
+[Rank 5] Epoch 2 started
+Current system time: 2025-05-02 14:52:57
+[Rank 7] Epoch 2 started
+[Rank 0] ✅ New best model saved.
+Current system time: 2025-05-02 14:52:58
+[Rank 0] Epoch 2 started
+[Rank 0] Epoch 2 | Batch 0/325 | D Loss: 0.0020 | G Loss: 207.4970
+[Rank 0] Epoch 2 | Batch 10/325 | D Loss: 0.0019 | G Loss: 212.6169
+[Rank 0] Epoch 2 | Batch 20/325 | D Loss: 0.0019 | G Loss: 216.0577
+[Rank 0] Epoch 2 | Batch 30/325 | D Loss: 0.0018 | G Loss: 205.1188
+[Rank 0] Epoch 2 | Batch 40/325 | D Loss: 0.0017 | G Loss: 206.0064
+[Rank 0] Epoch 2 | Batch 50/325 | D Loss: 0.0017 | G Loss: 211.3465
+[Rank 0] Epoch 2 | Batch 60/325 | D Loss: 0.0016 | G Loss: 208.4840
+[Rank 0] Epoch 2 | Batch 70/325 | D Loss: 0.0016 | G Loss: 206.6434
+[Rank 0] Epoch 2 | Batch 80/325 | D Loss: 0.0016 | G Loss: 199.2162
+[Rank 0] Epoch 2 | Batch 90/325 | D Loss: 0.0015 | G Loss: 208.6928
+[Rank 0] Epoch 2 | Batch 100/325 | D Loss: 0.0015 | G Loss: 204.1838
+[Rank 0] Epoch 2 | Batch 110/325 | D Loss: 0.0015 | G Loss: 198.0981
+[Rank 0] Epoch 2 | Batch 120/325 | D Loss: 0.0014 | G Loss: 200.2703
+[Rank 0] Epoch 2 | Batch 130/325 | D Loss: 0.0014 | G Loss: 197.3646
+[Rank 0] Epoch 2 | Batch 140/325 | D Loss: 0.0013 | G Loss: 206.3984
+[Rank 0] Epoch 2 | Batch 150/325 | D Loss: 0.0013 | G Loss: 205.9773
+[Rank 0] Epoch 2 | Batch 160/325 | D Loss: 0.0012 | G Loss: 203.9491
+[Rank 0] Epoch 2 | Batch 170/325 | D Loss: 0.0012 | G Loss: 206.3547
+[Rank 0] Epoch 2 | Batch 180/325 | D Loss: 0.0012 | G Loss: 210.4671
+[Rank 0] Epoch 2 | Batch 190/325 | D Loss: 0.0011 | G Loss: 206.9747
+[Rank 0] Epoch 2 | Batch 200/325 | D Loss: 0.0011 | G Loss: 206.1440
+[Rank 0] Epoch 2 | Batch 210/325 | D Loss: 0.0011 | G Loss: 212.2554
+[Rank 0] Epoch 2 | Batch 220/325 | D Loss: 0.0011 | G Loss: 214.6580
+[Rank 0] Epoch 2 | Batch 230/325 | D Loss: 0.0010 | G Loss: 204.4010
+[Rank 0] Epoch 2 | Batch 240/325 | D Loss: 0.0010 | G Loss: 208.3866
+[Rank 0] Epoch 2 | Batch 250/325 | D Loss: 0.0010 | G Loss: 203.9250
+[Rank 0] Epoch 2 | Batch 260/325 | D Loss: 0.0010 | G Loss: 201.8494
+[Rank 0] Epoch 2 | Batch 270/325 | D Loss: 0.0009 | G Loss: 199.9507
+[Rank 0] Epoch 2 | Batch 280/325 | D Loss: 0.0010 | G Loss: 195.3545
+[Rank 0] Epoch 2 | Batch 290/325 | D Loss: 0.0009 | G Loss: 200.8244
+[Rank 0] Epoch 2 | Batch 300/325 | D Loss: 0.0009 | G Loss: 199.6202
+[Rank 0] Epoch 2 | Batch 310/325 | D Loss: 0.0009 | G Loss: 206.1678
+[Rank 0] Epoch 2 | Batch 320/325 | D Loss: 0.0008 | G Loss: 202.6451
+Current system time: 2025-05-02 15:00:38
+[Rank 1] Epoch 3 started
+Current system time: 2025-05-02 15:00:39
+[Rank 2] Epoch 3 started
+Current system time: 2025-05-02 15:00:39
+[Rank 4] Epoch 3 started
+Current system time: 2025-05-02 15:00:39
+[Rank 3] Epoch 3 started
+Current system time: 2025-05-02 15:00:39
+[Rank 7] Epoch 3 started
+Current system time: 2025-05-02 15:00:39
+[Rank 5] Epoch 3 started
+Current system time: 2025-05-02 15:00:39
+[Rank 8] Epoch 3 started
+[Rank 0] Epoch 2 complete | Avg Validation L1 Loss: 9.279054
+Current system time: 2025-05-02 15:00:39
+[Rank 6] Epoch 3 started
+[Rank 0] ✅ New best model saved.
+Current system time: 2025-05-02 15:00:42
+[Rank 0] Epoch 3 started
+[Rank 0] Epoch 3 | Batch 0/325 | D Loss: 0.0008 | G Loss: 206.8932
+[Rank 0] Epoch 3 | Batch 10/325 | D Loss: 0.0008 | G Loss: 203.9688
+[Rank 0] Epoch 3 | Batch 20/325 | D Loss: 0.0008 | G Loss: 205.8461
+[Rank 0] Epoch 3 | Batch 30/325 | D Loss: 0.0008 | G Loss: 198.8652
+[Rank 0] Epoch 3 | Batch 40/325 | D Loss: 0.0008 | G Loss: 207.5638
+[Rank 0] Epoch 3 | Batch 50/325 | D Loss: 0.0008 | G Loss: 211.0671
+[Rank 0] Epoch 3 | Batch 60/325 | D Loss: 0.0007 | G Loss: 209.4791
+[Rank 0] Epoch 3 | Batch 70/325 | D Loss: 0.0007 | G Loss: 197.8687
+[Rank 0] Epoch 3 | Batch 80/325 | D Loss: 0.0007 | G Loss: 207.1798
+[Rank 0] Epoch 3 | Batch 90/325 | D Loss: 0.0007 | G Loss: 198.2132
+[Rank 0] Epoch 3 | Batch 100/325 | D Loss: 0.0007 | G Loss: 202.7052
+[Rank 0] Epoch 3 | Batch 110/325 | D Loss: 0.0007 | G Loss: 197.9499
+[Rank 0] Epoch 3 | Batch 120/325 | D Loss: 0.0006 | G Loss: 204.9273
+[Rank 0] Epoch 3 | Batch 130/325 | D Loss: 0.0006 | G Loss: 205.7674
+[Rank 0] Epoch 3 | Batch 140/325 | D Loss: 0.0006 | G Loss: 203.2774
+[Rank 0] Epoch 3 | Batch 150/325 | D Loss: 0.0006 | G Loss: 210.7506
+[Rank 0] Epoch 3 | Batch 160/325 | D Loss: 0.0006 | G Loss: 197.8714
+[Rank 0] Epoch 3 | Batch 170/325 | D Loss: 0.0006 | G Loss: 200.2936
+[Rank 0] Epoch 3 | Batch 180/325 | D Loss: 0.0006 | G Loss: 207.0619
+[Rank 0] Epoch 3 | Batch 190/325 | D Loss: 0.0006 | G Loss: 199.1726
+[Rank 0] Epoch 3 | Batch 200/325 | D Loss: 0.0006 | G Loss: 200.3501
+[Rank 0] Epoch 3 | Batch 210/325 | D Loss: 0.0005 | G Loss: 197.5405
+[Rank 0] Epoch 3 | Batch 220/325 | D Loss: 0.0005 | G Loss: 198.7824
+[Rank 0] Epoch 3 | Batch 230/325 | D Loss: 0.0005 | G Loss: 197.0159
+[Rank 0] Epoch 3 | Batch 240/325 | D Loss: 0.0005 | G Loss: 200.8189
+[Rank 0] Epoch 3 | Batch 250/325 | D Loss: 0.0005 | G Loss: 197.2116
+[Rank 0] Epoch 3 | Batch 260/325 | D Loss: 0.0005 | G Loss: 207.0333
+[Rank 0] Epoch 3 | Batch 270/325 | D Loss: 0.0005 | G Loss: 198.7825
+[Rank 0] Epoch 3 | Batch 280/325 | D Loss: 0.0005 | G Loss: 201.6616
+[Rank 0] Epoch 3 | Batch 290/325 | D Loss: 0.0005 | G Loss: 195.5951
+[Rank 0] Epoch 3 | Batch 300/325 | D Loss: 0.0005 | G Loss: 201.4104
+[Rank 0] Epoch 3 | Batch 310/325 | D Loss: 0.0005 | G Loss: 198.3178
+[Rank 0] Epoch 3 | Batch 320/325 | D Loss: 0.0005 | G Loss: 200.9844
+Current system time: 2025-05-02 15:08:18
+[Rank 4] Epoch 4 started
+Current system time: 2025-05-02 15:08:18
+[Rank 1] Epoch 4 started
+Current system time: 2025-05-02 15:08:18
+[Rank 2] Epoch 4 started
+Current system time: 2025-05-02 15:08:18
+[Rank 5] Epoch 4 started
+Current system time: 2025-05-02 15:08:19
+[Rank 6] Epoch 4 started
+Current system time: 2025-05-02 15:08:19
+[Rank 8] Epoch 4 started
+[Rank 0] Epoch 3 complete | Avg Validation L1 Loss: 9.147005
+Current system time: 2025-05-02 15:08:19
+[Rank 3] Epoch 4 started
+Current system time: 2025-05-02 15:08:19
+[Rank 7] Epoch 4 started
+[Rank 0] ✅ New best model saved.
+Current system time: 2025-05-02 15:08:21
+[Rank 0] Epoch 4 started
+[Rank 0] Epoch 4 | Batch 0/325 | D Loss: 0.0005 | G Loss: 199.1436
+[Rank 0] Epoch 4 | Batch 10/325 | D Loss: 0.0004 | G Loss: 204.6385
+[Rank 0] Epoch 4 | Batch 20/325 | D Loss: 0.0004 | G Loss: 206.3618
+[Rank 0] Epoch 4 | Batch 30/325 | D Loss: 0.0004 | G Loss: 202.0414
+[Rank 0] Epoch 4 | Batch 40/325 | D Loss: 0.0004 | G Loss: 206.1638
+[Rank 0] Epoch 4 | Batch 50/325 | D Loss: 0.0004 | G Loss: 198.4131
+[Rank 0] Epoch 4 | Batch 60/325 | D Loss: 0.0004 | G Loss: 205.3841
+[Rank 0] Epoch 4 | Batch 70/325 | D Loss: 0.0004 | G Loss: 203.5045
+[Rank 0] Epoch 4 | Batch 80/325 | D Loss: 0.0004 | G Loss: 199.4934
+[Rank 0] Epoch 4 | Batch 90/325 | D Loss: 0.0004 | G Loss: 209.5766
+[Rank 0] Epoch 4 | Batch 100/325 | D Loss: 0.0004 | G Loss: 202.3580
+[Rank 0] Epoch 4 | Batch 110/325 | D Loss: 0.0004 | G Loss: 207.9122
+[Rank 0] Epoch 4 | Batch 120/325 | D Loss: 0.0004 | G Loss: 195.1969
+[Rank 0] Epoch 4 | Batch 130/325 | D Loss: 0.0004 | G Loss: 196.6038
+[Rank 0] Epoch 4 | Batch 140/325 | D Loss: 0.0004 | G Loss: 195.6449
+[Rank 0] Epoch 4 | Batch 150/325 | D Loss: 0.0004 | G Loss: 207.9809
+[Rank 0] Epoch 4 | Batch 160/325 | D Loss: 0.0004 | G Loss: 204.3480
+[Rank 0] Epoch 4 | Batch 170/325 | D Loss: 0.0003 | G Loss: 193.8057
+[Rank 0] Epoch 4 | Batch 180/325 | D Loss: 0.0003 | G Loss: 198.9113
+[Rank 0] Epoch 4 | Batch 190/325 | D Loss: 0.0003 | G Loss: 208.0013
+[Rank 0] Epoch 4 | Batch 200/325 | D Loss: 0.0003 | G Loss: 200.4986
+[Rank 0] Epoch 4 | Batch 210/325 | D Loss: 0.0003 | G Loss: 201.2545
+[Rank 0] Epoch 4 | Batch 220/325 | D Loss: 0.0003 | G Loss: 203.5353
+[Rank 0] Epoch 4 | Batch 230/325 | D Loss: 0.0003 | G Loss: 203.9606
+[Rank 0] Epoch 4 | Batch 240/325 | D Loss: 0.0003 | G Loss: 199.9435
+[Rank 0] Epoch 4 | Batch 250/325 | D Loss: 0.0003 | G Loss: 202.1288
+[Rank 0] Epoch 4 | Batch 260/325 | D Loss: 0.0003 | G Loss: 191.8684
+[Rank 0] Epoch 4 | Batch 270/325 | D Loss: 0.0003 | G Loss: 192.0042
+[Rank 0] Epoch 4 | Batch 280/325 | D Loss: 0.0003 | G Loss: 207.9721
+[Rank 0] Epoch 4 | Batch 290/325 | D Loss: 0.0003 | G Loss: 196.6306
+[Rank 0] Epoch 4 | Batch 300/325 | D Loss: 0.0003 | G Loss: 199.7265
+[Rank 0] Epoch 4 | Batch 310/325 | D Loss: 0.0003 | G Loss: 196.6524
+[Rank 0] Epoch 4 | Batch 320/325 | D Loss: 0.0003 | G Loss: 199.4429
+Current system time: 2025-05-02 15:16:00
+[Rank 5] Epoch 5 started
+Current system time: 2025-05-02 15:16:01
+[Rank 4] Epoch 5 started
+Current system time: 2025-05-02 15:16:01
+[Rank 3] Epoch 5 started
+Current system time: 2025-05-02 15:16:01
+[Rank 1] Epoch 5 started
+Current system time: 2025-05-02 15:16:01
+[Rank 7] Epoch 5 started
+[Rank 0] Epoch 4 complete | Avg Validation L1 Loss: 9.083150
+Current system time: 2025-05-02 15:16:01
+[Rank 8] Epoch 5 started
+Current system time: 2025-05-02 15:16:01
+[Rank 6] Epoch 5 started
+Current system time: 2025-05-02 15:16:02
+[Rank 2] Epoch 5 started
+[Rank 0] ✅ New best model saved.
+Current system time: 2025-05-02 15:16:04
+[Rank 0] Epoch 5 started
+[Rank 0] Epoch 5 | Batch 0/325 | D Loss: 0.0003 | G Loss: 201.5385
+[Rank 0] Epoch 5 | Batch 10/325 | D Loss: 0.0003 | G Loss: 204.3967
+[Rank 0] Epoch 5 | Batch 20/325 | D Loss: 0.0003 | G Loss: 206.0736
+[Rank 0] Epoch 5 | Batch 30/325 | D Loss: 0.0003 | G Loss: 200.1058
+[Rank 0] Epoch 5 | Batch 40/325 | D Loss: 0.0003 | G Loss: 198.4152
+[Rank 0] Epoch 5 | Batch 50/325 | D Loss: 0.0003 | G Loss: 198.4258
+[Rank 0] Epoch 5 | Batch 60/325 | D Loss: 0.0003 | G Loss: 200.4127
+[Rank 0] Epoch 5 | Batch 70/325 | D Loss: 0.0003 | G Loss: 202.5575
+[Rank 0] Epoch 5 | Batch 80/325 | D Loss: 0.0002 | G Loss: 205.7337
+[Rank 0] Epoch 5 | Batch 90/325 | D Loss: 0.0002 | G Loss: 205.8354
+[Rank 0] Epoch 5 | Batch 100/325 | D Loss: 0.0002 | G Loss: 199.3514
+[Rank 0] Epoch 5 | Batch 110/325 | D Loss: 0.0002 | G Loss: 201.6366
+[Rank 0] Epoch 5 | Batch 120/325 | D Loss: 0.0002 | G Loss: 195.5588
+[Rank 0] Epoch 5 | Batch 130/325 | D Loss: 0.0002 | G Loss: 187.2219
+[Rank 0] Epoch 5 | Batch 140/325 | D Loss: 0.0002 | G Loss: 196.7070
+[Rank 0] Epoch 5 | Batch 150/325 | D Loss: 0.0002 | G Loss: 193.0678
+[Rank 0] Epoch 5 | Batch 160/325 | D Loss: 0.0002 | G Loss: 202.7872
+[Rank 0] Epoch 5 | Batch 170/325 | D Loss: 0.0002 | G Loss: 206.0023
+[Rank 0] Epoch 5 | Batch 180/325 | D Loss: 0.0002 | G Loss: 197.2701
+[Rank 0] Epoch 5 | Batch 190/325 | D Loss: 0.0002 | G Loss: 203.7955
+[Rank 0] Epoch 5 | Batch 200/325 | D Loss: 0.0002 | G Loss: 194.1324
+[Rank 0] Epoch 5 | Batch 210/325 | D Loss: 0.0002 | G Loss: 197.4182
+[Rank 0] Epoch 5 | Batch 220/325 | D Loss: 0.0002 | G Loss: 198.9423
+[Rank 0] Epoch 5 | Batch 230/325 | D Loss: 0.0002 | G Loss: 202.1985
+[Rank 0] Epoch 5 | Batch 240/325 | D Loss: 0.0002 | G Loss: 199.1559
+[Rank 0] Epoch 5 | Batch 250/325 | D Loss: 0.0002 | G Loss: 203.8061
+[Rank 0] Epoch 5 | Batch 260/325 | D Loss: 0.0002 | G Loss: 199.7704
+[Rank 0] Epoch 5 | Batch 270/325 | D Loss: 0.0002 | G Loss: 205.3317
+[Rank 0] Epoch 5 | Batch 280/325 | D Loss: 0.0002 | G Loss: 202.6772
+[Rank 0] Epoch 5 | Batch 290/325 | D Loss: 0.0002 | G Loss: 200.7709
+[Rank 0] Epoch 5 | Batch 300/325 | D Loss: 0.0002 | G Loss: 192.0760
+[Rank 0] Epoch 5 | Batch 310/325 | D Loss: 0.0002 | G Loss: 191.5955
+[Rank 0] Epoch 5 | Batch 320/325 | D Loss: 0.0002 | G Loss: 196.2708
+Current system time: 2025-05-02 15:23:44
+[Rank 4] Epoch 6 started
+Current system time: 2025-05-02 15:23:44
+[Rank 1] Epoch 6 started
+Current system time: 2025-05-02 15:23:45
+[Rank 6] Epoch 6 started
+Current system time: 2025-05-02 15:23:45
+[Rank 2] Epoch 6 started
+Current system time: 2025-05-02 15:23:45
+[Rank 5] Epoch 6 started
+[Rank 0] Epoch 5 complete | Avg Validation L1 Loss: 9.046600
+Current system time: 2025-05-02 15:23:45
+[Rank 7] Epoch 6 started
+Current system time: 2025-05-02 15:23:45
+[Rank 3] Epoch 6 started
+Current system time: 2025-05-02 15:23:45
+[Rank 8] Epoch 6 started
+[Rank 0] ✅ New best model saved.
+Current system time: 2025-05-02 15:23:48
+[Rank 0] Epoch 6 started
+[Rank 0] Epoch 6 | Batch 0/325 | D Loss: 0.0002 | G Loss: 197.7303
+[Rank 0] Epoch 6 | Batch 10/325 | D Loss: 0.0002 | G Loss: 202.4277
+[Rank 0] Epoch 6 | Batch 20/325 | D Loss: 0.0002 | G Loss: 209.9446
+[Rank 0] Epoch 6 | Batch 30/325 | D Loss: 0.0002 | G Loss: 193.5267
+[Rank 0] Epoch 6 | Batch 40/325 | D Loss: 0.0002 | G Loss: 198.7504
+[Rank 0] Epoch 6 | Batch 50/325 | D Loss: 0.0002 | G Loss: 199.1881
+[Rank 0] Epoch 6 | Batch 60/325 | D Loss: 0.0002 | G Loss: 195.9181
+[Rank 0] Epoch 6 | Batch 70/325 | D Loss: 0.0002 | G Loss: 193.3835
+[Rank 0] Epoch 6 | Batch 80/325 | D Loss: 0.0002 | G Loss: 198.0789
+[Rank 0] Epoch 6 | Batch 90/325 | D Loss: 0.0002 | G Loss: 198.1426
+[Rank 0] Epoch 6 | Batch 100/325 | D Loss: 0.0002 | G Loss: 203.5060
+[Rank 0] Epoch 6 | Batch 110/325 | D Loss: 0.0002 | G Loss: 202.7251
+[Rank 0] Epoch 6 | Batch 120/325 | D Loss: 0.0002 | G Loss: 199.2715
+[Rank 0] Epoch 6 | Batch 130/325 | D Loss: 0.0002 | G Loss: 200.9525
+[Rank 0] Epoch 6 | Batch 140/325 | D Loss: 0.0002 | G Loss: 194.3257
+[Rank 0] Epoch 6 | Batch 150/325 | D Loss: 0.0002 | G Loss: 206.1080
+[Rank 0] Epoch 6 | Batch 160/325 | D Loss: 0.0002 | G Loss: 198.9117
+[Rank 0] Epoch 6 | Batch 170/325 | D Loss: 0.0002 | G Loss: 196.0378
+[Rank 0] Epoch 6 | Batch 180/325 | D Loss: 0.0001 | G Loss: 196.5706
+[Rank 0] Epoch 6 | Batch 190/325 | D Loss: 0.0002 | G Loss: 207.8353
+[Rank 0] Epoch 6 | Batch 200/325 | D Loss: 0.0001 | G Loss: 200.2130
+[Rank 0] Epoch 6 | Batch 210/325 | D Loss: 0.0001 | G Loss: 202.8680
+[Rank 0] Epoch 6 | Batch 220/325 | D Loss: 0.0001 | G Loss: 198.9674
+[Rank 0] Epoch 6 | Batch 230/325 | D Loss: 0.0001 | G Loss: 193.4742
+[Rank 0] Epoch 6 | Batch 240/325 | D Loss: 0.0001 | G Loss: 204.1308
+[Rank 0] Epoch 6 | Batch 250/325 | D Loss: 0.0001 | G Loss: 191.6908
+[Rank 0] Epoch 6 | Batch 260/325 | D Loss: 0.0001 | G Loss: 201.5989
+[Rank 0] Epoch 6 | Batch 270/325 | D Loss: 0.0001 | G Loss: 198.9790
+[Rank 0] Epoch 6 | Batch 280/325 | D Loss: 0.0001 | G Loss: 198.4102
+[Rank 0] Epoch 6 | Batch 290/325 | D Loss: 0.0001 | G Loss: 207.4105
+[Rank 0] Epoch 6 | Batch 300/325 | D Loss: 0.0001 | G Loss: 194.2208
+[Rank 0] Epoch 6 | Batch 310/325 | D Loss: 0.0001 | G Loss: 201.5537
+[Rank 0] Epoch 6 | Batch 320/325 | D Loss: 0.0001 | G Loss: 194.0952
+Current system time: 2025-05-02 15:31:29
+[Rank 1] Epoch 7 started
+Current system time: 2025-05-02 15:31:29
+[Rank 5] Epoch 7 started
+[Rank 0] Epoch 6 complete | Avg Validation L1 Loss: 9.025141
+Current system time: 2025-05-02 15:31:30
+[Rank 6] Epoch 7 started
+Current system time: 2025-05-02 15:31:30
+[Rank 7] Epoch 7 started
+Current system time: 2025-05-02 15:31:30
+[Rank 4] Epoch 7 started
+Current system time: 2025-05-02 15:31:30
+[Rank 3] Epoch 7 started
+Current system time: 2025-05-02 15:31:30
+[Rank 8] Epoch 7 started
+Current system time: 2025-05-02 15:31:30
+[Rank 2] Epoch 7 started
+[Rank 0] ✅ New best model saved.
+Current system time: 2025-05-02 15:31:32
+[Rank 0] Epoch 7 started
+[Rank 0] Epoch 7 | Batch 0/325 | D Loss: 0.0001 | G Loss: 201.5596
+[Rank 0] Epoch 7 | Batch 10/325 | D Loss: 0.0001 | G Loss: 193.7799
+[Rank 0] Epoch 7 | Batch 20/325 | D Loss: 0.0001 | G Loss: 194.6394
+[Rank 0] Epoch 7 | Batch 30/325 | D Loss: 0.0001 | G Loss: 205.3635
+[Rank 0] Epoch 7 | Batch 40/325 | D Loss: 0.0001 | G Loss: 197.6602
+[Rank 0] Epoch 7 | Batch 50/325 | D Loss: 0.0001 | G Loss: 200.1953
+[Rank 0] Epoch 7 | Batch 60/325 | D Loss: 0.0001 | G Loss: 203.7546
+[Rank 0] Epoch 7 | Batch 70/325 | D Loss: 0.0001 | G Loss: 199.0236
+[Rank 0] Epoch 7 | Batch 80/325 | D Loss: 0.0001 | G Loss: 204.8510
+[Rank 0] Epoch 7 | Batch 90/325 | D Loss: 0.0001 | G Loss: 199.2442
+[Rank 0] Epoch 7 | Batch 100/325 | D Loss: 0.0001 | G Loss: 195.4377
+[Rank 0] Epoch 7 | Batch 110/325 | D Loss: 0.0001 | G Loss: 200.7981
+[Rank 0] Epoch 7 | Batch 120/325 | D Loss: 0.0001 | G Loss: 196.6710
+[Rank 0] Epoch 7 | Batch 130/325 | D Loss: 0.0001 | G Loss: 205.6559
+[Rank 0] Epoch 7 | Batch 140/325 | D Loss: 0.0001 | G Loss: 202.8979
+[Rank 0] Epoch 7 | Batch 150/325 | D Loss: 0.0001 | G Loss: 195.6992
+[Rank 0] Epoch 7 | Batch 160/325 | D Loss: 0.0001 | G Loss: 201.4497
+[Rank 0] Epoch 7 | Batch 170/325 | D Loss: 0.0001 | G Loss: 195.3716
+[Rank 0] Epoch 7 | Batch 180/325 | D Loss: 0.0001 | G Loss: 201.7951
+[Rank 0] Epoch 7 | Batch 190/325 | D Loss: 0.0001 | G Loss: 195.2230
+[Rank 0] Epoch 7 | Batch 200/325 | D Loss: 0.0001 | G Loss: 191.9607
+[Rank 0] Epoch 7 | Batch 210/325 | D Loss: 0.0001 | G Loss: 204.1458
+[Rank 0] Epoch 7 | Batch 220/325 | D Loss: 0.0001 | G Loss: 198.8876
+[Rank 0] Epoch 7 | Batch 230/325 | D Loss: 0.0001 | G Loss: 196.3906
+[Rank 0] Epoch 7 | Batch 240/325 | D Loss: 0.0001 | G Loss: 207.7784
+[Rank 0] Epoch 7 | Batch 250/325 | D Loss: 0.0001 | G Loss: 202.8669
+[Rank 0] Epoch 7 | Batch 260/325 | D Loss: 0.0001 | G Loss: 195.9793
+[Rank 0] Epoch 7 | Batch 270/325 | D Loss: 0.0001 | G Loss: 201.4408
+[Rank 0] Epoch 7 | Batch 280/325 | D Loss: 0.0001 | G Loss: 195.6253
+[Rank 0] Epoch 7 | Batch 290/325 | D Loss: 0.0001 | G Loss: 203.0956
+[Rank 0] Epoch 7 | Batch 300/325 | D Loss: 0.0001 | G Loss: 194.3500
+[Rank 0] Epoch 7 | Batch 310/325 | D Loss: 0.0001 | G Loss: 201.0414
+[Rank 0] Epoch 7 | Batch 320/325 | D Loss: 0.0001 | G Loss: 194.7220
+[Rank 0] Epoch 7 complete | Avg Validation L1 Loss: 9.009742
+Current system time: 2025-05-02 15:39:09
+[Rank 1] Epoch 8 started
+Current system time: 2025-05-02 15:39:09
+[Rank 4] Epoch 8 started
+Current system time: 2025-05-02 15:39:09
+[Rank 5] Epoch 8 started
+Current system time: 2025-05-02 15:39:10
+[Rank 3] Epoch 8 started
+Current system time: 2025-05-02 15:39:10
+[Rank 8] Epoch 8 started
+Current system time: 2025-05-02 15:39:10
+[Rank 6] Epoch 8 started
+Current system time: 2025-05-02 15:39:10
+[Rank 2] Epoch 8 started
+Current system time: 2025-05-02 15:39:10
+[Rank 7] Epoch 8 started
+[Rank 0] ✅ New best model saved.
+Current system time: 2025-05-02 15:39:11
+[Rank 0] Epoch 8 started
+[Rank 0] Epoch 8 | Batch 0/325 | D Loss: 0.0001 | G Loss: 200.1753
+[Rank 0] Epoch 8 | Batch 10/325 | D Loss: 0.0001 | G Loss: 199.5985
+[Rank 0] Epoch 8 | Batch 20/325 | D Loss: 0.0001 | G Loss: 204.4832
+[Rank 0] Epoch 8 | Batch 30/325 | D Loss: 0.0001 | G Loss: 202.9738
+[Rank 0] Epoch 8 | Batch 40/325 | D Loss: 0.0001 | G Loss: 201.3924
+[Rank 0] Epoch 8 | Batch 50/325 | D Loss: 0.0001 | G Loss: 198.9003
+[Rank 0] Epoch 8 | Batch 60/325 | D Loss: 0.0001 | G Loss: 202.5511
+[Rank 0] Epoch 8 | Batch 70/325 | D Loss: 0.0001 | G Loss: 196.9848
+[Rank 0] Epoch 8 | Batch 80/325 | D Loss: 0.0001 | G Loss: 204.2912
+[Rank 0] Epoch 8 | Batch 90/325 | D Loss: 0.0001 | G Loss: 205.1493
+[Rank 0] Epoch 8 | Batch 100/325 | D Loss: 0.0001 | G Loss: 201.0305
+[Rank 0] Epoch 8 | Batch 110/325 | D Loss: 0.0001 | G Loss: 203.7334
+[Rank 0] Epoch 8 | Batch 120/325 | D Loss: 0.0001 | G Loss: 202.2175
+[Rank 0] Epoch 8 | Batch 130/325 | D Loss: 0.0001 | G Loss: 192.0497
+[Rank 0] Epoch 8 | Batch 140/325 | D Loss: 0.0001 | G Loss: 200.1202
+[Rank 0] Epoch 8 | Batch 150/325 | D Loss: 0.0001 | G Loss: 199.5640
+[Rank 0] Epoch 8 | Batch 160/325 | D Loss: 0.0001 | G Loss: 198.1018
+[Rank 0] Epoch 8 | Batch 170/325 | D Loss: 0.0001 | G Loss: 201.7046
+[Rank 0] Epoch 8 | Batch 180/325 | D Loss: 0.0001 | G Loss: 196.2840
+[Rank 0] Epoch 8 | Batch 190/325 | D Loss: 0.0001 | G Loss: 202.6386
+[Rank 0] Epoch 8 | Batch 200/325 | D Loss: 0.0001 | G Loss: 205.1948
+[Rank 0] Epoch 8 | Batch 210/325 | D Loss: 0.0001 | G Loss: 203.6705
+[Rank 0] Epoch 8 | Batch 220/325 | D Loss: 0.0001 | G Loss: 194.5671
+[Rank 0] Epoch 8 | Batch 230/325 | D Loss: 0.0001 | G Loss: 200.8475
+[Rank 0] Epoch 8 | Batch 240/325 | D Loss: 0.0001 | G Loss: 190.4435
+[Rank 0] Epoch 8 | Batch 250/325 | D Loss: 0.0001 | G Loss: 195.1481
+[Rank 0] Epoch 8 | Batch 260/325 | D Loss: 0.0001 | G Loss: 198.4553
+[Rank 0] Epoch 8 | Batch 270/325 | D Loss: 0.0001 | G Loss: 199.2574
+[Rank 0] Epoch 8 | Batch 280/325 | D Loss: 0.0001 | G Loss: 197.0793
+[Rank 0] Epoch 8 | Batch 290/325 | D Loss: 0.0001 | G Loss: 201.8164
+[Rank 0] Epoch 8 | Batch 300/325 | D Loss: 0.0001 | G Loss: 200.5327
+[Rank 0] Epoch 8 | Batch 310/325 | D Loss: 0.0001 | G Loss: 200.5268
+[Rank 0] Epoch 8 | Batch 320/325 | D Loss: 0.0001 | G Loss: 205.0723
+Current system time: 2025-05-02 15:46:45
+[Rank 5] Epoch 9 started
+Current system time: 2025-05-02 15:46:45
+[Rank 1] Epoch 9 started
+Current system time: 2025-05-02 15:46:45
+[Rank 3] Epoch 9 started
+Current system time: 2025-05-02 15:46:46
+[Rank 7] Epoch 9 started
+[Rank 0] Epoch 8 complete | Avg Validation L1 Loss: 8.997671
+Current system time: 2025-05-02 15:46:46
+[Rank 2] Epoch 9 started
+Current system time: 2025-05-02 15:46:46
+[Rank 8] Epoch 9 started
+Current system time: 2025-05-02 15:46:46
+[Rank 6] Epoch 9 started
+Current system time: 2025-05-02 15:46:46
+[Rank 4] Epoch 9 started
+[Rank 0] ✅ New best model saved.
+Current system time: 2025-05-02 15:46:49
+[Rank 0] Epoch 9 started
+[Rank 0] Epoch 9 | Batch 0/325 | D Loss: 0.0001 | G Loss: 198.5730
+[Rank 0] Epoch 9 | Batch 10/325 | D Loss: 0.0001 | G Loss: 197.0117
+[Rank 0] Epoch 9 | Batch 20/325 | D Loss: 0.0001 | G Loss: 200.3058
+[Rank 0] Epoch 9 | Batch 30/325 | D Loss: 0.0001 | G Loss: 197.2075
+[Rank 0] Epoch 9 | Batch 40/325 | D Loss: 0.0001 | G Loss: 193.2274
+[Rank 0] Epoch 9 | Batch 50/325 | D Loss: 0.0001 | G Loss: 195.3707
+[Rank 0] Epoch 9 | Batch 60/325 | D Loss: 0.0001 | G Loss: 193.6152
+[Rank 0] Epoch 9 | Batch 70/325 | D Loss: 0.0001 | G Loss: 192.1730
+[Rank 0] Epoch 9 | Batch 80/325 | D Loss: 0.0001 | G Loss: 198.1522
+[Rank 0] Epoch 9 | Batch 90/325 | D Loss: 0.0001 | G Loss: 200.6200
+[Rank 0] Epoch 9 | Batch 100/325 | D Loss: 0.0001 | G Loss: 200.7336
+[Rank 0] Epoch 9 | Batch 110/325 | D Loss: 0.0001 | G Loss: 198.9283
+[Rank 0] Epoch 9 | Batch 120/325 | D Loss: 0.0001 | G Loss: 199.8140
+[Rank 0] Epoch 9 | Batch 130/325 | D Loss: 0.0001 | G Loss: 188.7683
+[Rank 0] Epoch 9 | Batch 140/325 | D Loss: 0.0001 | G Loss: 196.4104
+[Rank 0] Epoch 9 | Batch 150/325 | D Loss: 0.0001 | G Loss: 196.2323
+[Rank 0] Epoch 9 | Batch 160/325 | D Loss: 0.0001 | G Loss: 199.6365
+[Rank 0] Epoch 9 | Batch 170/325 | D Loss: 0.0001 | G Loss: 197.2725
+[Rank 0] Epoch 9 | Batch 180/325 | D Loss: 0.0001 | G Loss: 210.0737
+[Rank 0] Epoch 9 | Batch 190/325 | D Loss: 0.0001 | G Loss: 204.0656
+[Rank 0] Epoch 9 | Batch 200/325 | D Loss: 0.0001 | G Loss: 194.3255
+[Rank 0] Epoch 9 | Batch 210/325 | D Loss: 0.0001 | G Loss: 197.3558
+[Rank 0] Epoch 9 | Batch 220/325 | D Loss: 0.0001 | G Loss: 198.1730
+[Rank 0] Epoch 9 | Batch 230/325 | D Loss: 0.0001 | G Loss: 196.6680
+[Rank 0] Epoch 9 | Batch 240/325 | D Loss: 0.0001 | G Loss: 200.2349
+[Rank 0] Epoch 9 | Batch 250/325 | D Loss: 0.0001 | G Loss: 203.6256
+[Rank 0] Epoch 9 | Batch 260/325 | D Loss: 0.0001 | G Loss: 200.2681
+[Rank 0] Epoch 9 | Batch 270/325 | D Loss: 0.0001 | G Loss: 199.8531
+[Rank 0] Epoch 9 | Batch 280/325 | D Loss: 0.0001 | G Loss: 201.5222
+[Rank 0] Epoch 9 | Batch 290/325 | D Loss: 0.0001 | G Loss: 203.3889
+[Rank 0] Epoch 9 | Batch 300/325 | D Loss: 0.0001 | G Loss: 200.7065
+[Rank 0] Epoch 9 | Batch 310/325 | D Loss: 0.0001 | G Loss: 197.1837
+[Rank 0] Epoch 9 | Batch 320/325 | D Loss: 0.0001 | G Loss: 197.3915
+Current system time: 2025-05-02 15:54:23
+[Rank 1] Epoch 10 started
+[Rank 0] Epoch 9 complete | Avg Validation L1 Loss: 8.989646
+Current system time: 2025-05-02 15:54:24
+[Rank 4] Epoch 10 started
+Current system time: 2025-05-02 15:54:24
+[Rank 7] Epoch 10 started
+Current system time: 2025-05-02 15:54:24
+[Rank 2] Epoch 10 started
+Current system time: 2025-05-02 15:54:24
+[Rank 5] Epoch 10 started
+Current system time: 2025-05-02 15:54:24
+[Rank 8] Epoch 10 started
+Current system time: 2025-05-02 15:54:24
+[Rank 6] Epoch 10 started
+Current system time: 2025-05-02 15:54:24
+[Rank 3] Epoch 10 started
+[Rank 0] ✅ New best model saved.
+Current system time: 2025-05-02 15:54:26
+[Rank 0] Epoch 10 started
+[Rank 0] Epoch 10 | Batch 0/325 | D Loss: 0.0001 | G Loss: 198.7058
+[Rank 0] Epoch 10 | Batch 10/325 | D Loss: 0.0001 | G Loss: 201.8960
+[Rank 0] Epoch 10 | Batch 20/325 | D Loss: 0.0001 | G Loss: 202.2209
+[Rank 0] Epoch 10 | Batch 30/325 | D Loss: 0.0001 | G Loss: 202.9712
+[Rank 0] Epoch 10 | Batch 40/325 | D Loss: 0.0001 | G Loss: 201.8549
+[Rank 0] Epoch 10 | Batch 50/325 | D Loss: 0.0001 | G Loss: 201.0646
+[Rank 0] Epoch 10 | Batch 60/325 | D Loss: 0.0001 | G Loss: 194.9442
+[Rank 0] Epoch 10 | Batch 70/325 | D Loss: 0.0001 | G Loss: 195.8971
+[Rank 0] Epoch 10 | Batch 80/325 | D Loss: 0.0000 | G Loss: 196.7479
+[Rank 0] Epoch 10 | Batch 90/325 | D Loss: 0.0000 | G Loss: 199.4175
+[Rank 0] Epoch 10 | Batch 100/325 | D Loss: 0.0001 | G Loss: 202.1071
+[Rank 0] Epoch 10 | Batch 110/325 | D Loss: 0.0000 | G Loss: 196.1651
+[Rank 0] Epoch 10 | Batch 120/325 | D Loss: 0.0000 | G Loss: 202.6354
+[Rank 0] Epoch 10 | Batch 130/325 | D Loss: 0.0000 | G Loss: 190.7797
+[Rank 0] Epoch 10 | Batch 140/325 | D Loss: 0.0000 | G Loss: 198.8972
+[Rank 0] Epoch 10 | Batch 150/325 | D Loss: 0.0000 | G Loss: 205.8570
+[Rank 0] Epoch 10 | Batch 160/325 | D Loss: 0.0000 | G Loss: 196.5471
+[Rank 0] Epoch 10 | Batch 170/325 | D Loss: 0.0000 | G Loss: 198.8986
+[Rank 0] Epoch 10 | Batch 180/325 | D Loss: 0.0000 | G Loss: 195.3219
+[Rank 0] Epoch 10 | Batch 190/325 | D Loss: 0.0000 | G Loss: 196.9137
+[Rank 0] Epoch 10 | Batch 200/325 | D Loss: 0.0000 | G Loss: 197.8991
+[Rank 0] Epoch 10 | Batch 210/325 | D Loss: 0.0000 | G Loss: 198.1292
+[Rank 0] Epoch 10 | Batch 220/325 | D Loss: 0.0000 | G Loss: 189.6169
+[Rank 0] Epoch 10 | Batch 230/325 | D Loss: 0.0000 | G Loss: 204.2404
+[Rank 0] Epoch 10 | Batch 240/325 | D Loss: 0.0000 | G Loss: 199.7927
+[Rank 0] Epoch 10 | Batch 250/325 | D Loss: 0.0000 | G Loss: 203.5071
+[Rank 0] Epoch 10 | Batch 260/325 | D Loss: 0.0000 | G Loss: 198.3119
+[Rank 0] Epoch 10 | Batch 270/325 | D Loss: 0.0000 | G Loss: 197.2927
+[Rank 0] Epoch 10 | Batch 280/325 | D Loss: 0.0000 | G Loss: 192.9465
+[Rank 0] Epoch 10 | Batch 290/325 | D Loss: 0.0000 | G Loss: 201.4447
+[Rank 0] Epoch 10 | Batch 300/325 | D Loss: 0.0000 | G Loss: 202.3910
+[Rank 0] Epoch 10 | Batch 310/325 | D Loss: 0.0000 | G Loss: 197.6791
+[Rank 0] Epoch 10 | Batch 320/325 | D Loss: 0.0000 | G Loss: 197.6658
+Current system time: 2025-05-02 16:02:04
+[Rank 2] Epoch 11 started
+Current system time: 2025-05-02 16:02:05
+[Rank 4] Epoch 11 started
+Current system time: 2025-05-02 16:02:05
+[Rank 5] Epoch 11 started
+Current system time: 2025-05-02 16:02:05
+[Rank 1] Epoch 11 started
+Current system time: 2025-05-02 16:02:05
+[Rank 7] Epoch 11 started
+[Rank 0] Epoch 10 complete | Avg Validation L1 Loss: 8.984895
+Current system time: 2025-05-02 16:02:05
+[Rank 3] Epoch 11 started
+Current system time: 2025-05-02 16:02:05
+[Rank 6] Epoch 11 started
+Current system time: 2025-05-02 16:02:05
+[Rank 8] Epoch 11 started
+[Rank 0] ✅ New best model saved.
+Current system time: 2025-05-02 16:02:08
+[Rank 0] Epoch 11 started
+[Rank 0] Epoch 11 | Batch 0/325 | D Loss: 0.0000 | G Loss: 204.5800
+[Rank 0] Epoch 11 | Batch 10/325 | D Loss: 0.0000 | G Loss: 194.5283
+[Rank 0] Epoch 11 | Batch 20/325 | D Loss: 0.0000 | G Loss: 202.6673
+[Rank 0] Epoch 11 | Batch 30/325 | D Loss: 0.0000 | G Loss: 202.9286
+[Rank 0] Epoch 11 | Batch 40/325 | D Loss: 0.0000 | G Loss: 206.2383
+[Rank 0] Epoch 11 | Batch 50/325 | D Loss: 0.0000 | G Loss: 196.6572
+[Rank 0] Epoch 11 | Batch 60/325 | D Loss: 0.0000 | G Loss: 197.0942
+[Rank 0] Epoch 11 | Batch 70/325 | D Loss: 0.0000 | G Loss: 199.9355
+[Rank 0] Epoch 11 | Batch 80/325 | D Loss: 0.0000 | G Loss: 197.1899
+[Rank 0] Epoch 11 | Batch 90/325 | D Loss: 0.0000 | G Loss: 192.8307
+[Rank 0] Epoch 11 | Batch 100/325 | D Loss: 0.0000 | G Loss: 195.2269
+[Rank 0] Epoch 11 | Batch 110/325 | D Loss: 0.0000 | G Loss: 196.5533
+[Rank 0] Epoch 11 | Batch 120/325 | D Loss: 0.0000 | G Loss: 200.3224
+[Rank 0] Epoch 11 | Batch 130/325 | D Loss: 0.0000 | G Loss: 204.2861
+[Rank 0] Epoch 11 | Batch 140/325 | D Loss: 0.0000 | G Loss: 198.3270
+[Rank 0] Epoch 11 | Batch 150/325 | D Loss: 0.0000 | G Loss: 198.2112
+[Rank 0] Epoch 11 | Batch 160/325 | D Loss: 0.0000 | G Loss: 198.6491
+[Rank 0] Epoch 11 | Batch 170/325 | D Loss: 0.0000 | G Loss: 196.2943
+[Rank 0] Epoch 11 | Batch 180/325 | D Loss: 0.0000 | G Loss: 203.4042
+[Rank 0] Epoch 11 | Batch 190/325 | D Loss: 0.0000 | G Loss: 201.3061
+[Rank 0] Epoch 11 | Batch 200/325 | D Loss: 0.0000 | G Loss: 205.9014
+[Rank 0] Epoch 11 | Batch 210/325 | D Loss: 0.0000 | G Loss: 202.1570
+[Rank 0] Epoch 11 | Batch 220/325 | D Loss: 0.0000 | G Loss: 204.1735
+[Rank 0] Epoch 11 | Batch 230/325 | D Loss: 0.0000 | G Loss: 195.0053
+[Rank 0] Epoch 11 | Batch 240/325 | D Loss: 0.0000 | G Loss: 208.0287
+[Rank 0] Epoch 11 | Batch 250/325 | D Loss: 0.0000 | G Loss: 200.3331
+[Rank 0] Epoch 11 | Batch 260/325 | D Loss: 0.0000 | G Loss: 197.1095
+[Rank 0] Epoch 11 | Batch 270/325 | D Loss: 0.0000 | G Loss: 194.4107
+[Rank 0] Epoch 11 | Batch 280/325 | D Loss: 0.0000 | G Loss: 206.1551
+[Rank 0] Epoch 11 | Batch 290/325 | D Loss: 0.0000 | G Loss: 201.9019
+[Rank 0] Epoch 11 | Batch 300/325 | D Loss: 0.0000 | G Loss: 204.5185
+[Rank 0] Epoch 11 | Batch 310/325 | D Loss: 0.0000 | G Loss: 205.3207
+[Rank 0] Epoch 11 | Batch 320/325 | D Loss: 0.0000 | G Loss: 199.2731
+Current system time: 2025-05-02 16:09:46
+[Rank 4] Epoch 12 started
+Current system time: 2025-05-02 16:09:46
+[Rank 5] Epoch 12 started
+Current system time: 2025-05-02 16:09:46
+[Rank 1] Epoch 12 started
+Current system time: 2025-05-02 16:09:46
+[Rank 2] Epoch 12 started
+Current system time: 2025-05-02 16:09:46
+[Rank 7] Epoch 12 started
+Current system time: 2025-05-02 16:09:46
+[Rank 8] Epoch 12 started
+[Rank 0] Epoch 11 complete | Avg Validation L1 Loss: 8.979506
+Current system time: 2025-05-02 16:09:47
+[Rank 3] Epoch 12 started
+Current system time: 2025-05-02 16:09:47
+[Rank 6] Epoch 12 started
+[Rank 0] ✅ New best model saved.
+Current system time: 2025-05-02 16:09:49
+[Rank 0] Epoch 12 started
+[Rank 0] Epoch 12 | Batch 0/325 | D Loss: 0.0000 | G Loss: 204.1252
+[Rank 0] Epoch 12 | Batch 10/325 | D Loss: 0.0000 | G Loss: 203.8825
+[Rank 0] Epoch 12 | Batch 20/325 | D Loss: 0.0000 | G Loss: 199.1254
+[Rank 0] Epoch 12 | Batch 30/325 | D Loss: 0.0000 | G Loss: 200.7118
+[Rank 0] Epoch 12 | Batch 40/325 | D Loss: 0.0000 | G Loss: 189.5903
+[Rank 0] Epoch 12 | Batch 50/325 | D Loss: 0.0000 | G Loss: 197.8234
+[Rank 0] Epoch 12 | Batch 60/325 | D Loss: 0.0000 | G Loss: 197.9595
+[Rank 0] Epoch 12 | Batch 70/325 | D Loss: 0.0000 | G Loss: 202.1469
+[Rank 0] Epoch 12 | Batch 80/325 | D Loss: 0.0000 | G Loss: 202.4159
+[Rank 0] Epoch 12 | Batch 90/325 | D Loss: 0.0000 | G Loss: 194.7268
+[Rank 0] Epoch 12 | Batch 100/325 | D Loss: 0.0000 | G Loss: 193.5788
+[Rank 0] Epoch 12 | Batch 110/325 | D Loss: 0.0000 | G Loss: 192.9640
+[Rank 0] Epoch 12 | Batch 120/325 | D Loss: 0.0000 | G Loss: 200.8494
+[Rank 0] Epoch 12 | Batch 130/325 | D Loss: 0.0000 | G Loss: 200.2555
+[Rank 0] Epoch 12 | Batch 140/325 | D Loss: 0.0000 | G Loss: 201.2020
+[Rank 0] Epoch 12 | Batch 150/325 | D Loss: 0.0000 | G Loss: 199.9861
+[Rank 0] Epoch 12 | Batch 160/325 | D Loss: 0.0000 | G Loss: 204.7506
+[Rank 0] Epoch 12 | Batch 170/325 | D Loss: 0.0000 | G Loss: 202.7903
+[Rank 0] Epoch 12 | Batch 180/325 | D Loss: 0.0000 | G Loss: 201.0571
+[Rank 0] Epoch 12 | Batch 190/325 | D Loss: 0.0000 | G Loss: 198.8631
+[Rank 0] Epoch 12 | Batch 200/325 | D Loss: 0.0000 | G Loss: 203.0648
+[Rank 0] Epoch 12 | Batch 210/325 | D Loss: 0.0000 | G Loss: 200.8021
+[Rank 0] Epoch 12 | Batch 220/325 | D Loss: 0.0000 | G Loss: 205.9898
+[Rank 0] Epoch 12 | Batch 230/325 | D Loss: 0.0000 | G Loss: 200.9707
+[Rank 0] Epoch 12 | Batch 240/325 | D Loss: 0.0000 | G Loss: 201.2069
+[Rank 0] Epoch 12 | Batch 250/325 | D Loss: 0.0000 | G Loss: 199.7429
+[Rank 0] Epoch 12 | Batch 260/325 | D Loss: 0.0000 | G Loss: 199.5063
+[Rank 0] Epoch 12 | Batch 270/325 | D Loss: 0.0000 | G Loss: 197.3657
+[Rank 0] Epoch 12 | Batch 280/325 | D Loss: 0.0000 | G Loss: 204.2812
+[Rank 0] Epoch 12 | Batch 290/325 | D Loss: 0.0000 | G Loss: 209.4595
+[Rank 0] Epoch 12 | Batch 300/325 | D Loss: 0.0000 | G Loss: 195.4406
+[Rank 0] Epoch 12 | Batch 310/325 | D Loss: 0.0000 | G Loss: 201.8047
+[Rank 0] Epoch 12 | Batch 320/325 | D Loss: 0.0000 | G Loss: 202.0479
+Current system time: 2025-05-02 16:17:28
+[Rank 2] Epoch 13 started
+Current system time: 2025-05-02 16:17:29
+[Rank 5] Epoch 13 started
+Current system time: 2025-05-02 16:17:29
+[Rank 1] Epoch 13 started
+Current system time: 2025-05-02 16:17:29
+[Rank 4] Epoch 13 started
+[Rank 0] Epoch 12 complete | Avg Validation L1 Loss: 8.975171
+Current system time: 2025-05-02 16:17:29
+[Rank 7] Epoch 13 started
+Current system time: 2025-05-02 16:17:29
+[Rank 3] Epoch 13 started
+Current system time: 2025-05-02 16:17:29
+[Rank 6] Epoch 13 started
+Current system time: 2025-05-02 16:17:29
+[Rank 8] Epoch 13 started
+[Rank 0] ✅ New best model saved.
+Current system time: 2025-05-02 16:17:31
+[Rank 0] Epoch 13 started
+[Rank 0] Epoch 13 | Batch 0/325 | D Loss: 0.0000 | G Loss: 195.2580
+[Rank 0] Epoch 13 | Batch 10/325 | D Loss: 0.0000 | G Loss: 204.2952
+[Rank 0] Epoch 13 | Batch 20/325 | D Loss: 0.0000 | G Loss: 205.8722
+[Rank 0] Epoch 13 | Batch 30/325 | D Loss: 0.0000 | G Loss: 200.8006
+[Rank 0] Epoch 13 | Batch 40/325 | D Loss: 0.0000 | G Loss: 201.0044
+[Rank 0] Epoch 13 | Batch 50/325 | D Loss: 0.0000 | G Loss: 195.7620
+[Rank 0] Epoch 13 | Batch 60/325 | D Loss: 0.0000 | G Loss: 201.9666
+[Rank 0] Epoch 13 | Batch 70/325 | D Loss: 0.0000 | G Loss: 204.2910
+[Rank 0] Epoch 13 | Batch 80/325 | D Loss: 0.0000 | G Loss: 198.5949
+[Rank 0] Epoch 13 | Batch 90/325 | D Loss: 0.0000 | G Loss: 198.4485
+[Rank 0] Epoch 13 | Batch 100/325 | D Loss: 0.0000 | G Loss: 200.4459
+[Rank 0] Epoch 13 | Batch 110/325 | D Loss: 0.0000 | G Loss: 199.4421
+[Rank 0] Epoch 13 | Batch 120/325 | D Loss: 0.0000 | G Loss: 206.4360
+[Rank 0] Epoch 13 | Batch 130/325 | D Loss: 0.0000 | G Loss: 196.4006
+[Rank 0] Epoch 13 | Batch 140/325 | D Loss: 0.0000 | G Loss: 195.6206
+[Rank 0] Epoch 13 | Batch 150/325 | D Loss: 0.0000 | G Loss: 197.2109
+[Rank 0] Epoch 13 | Batch 160/325 | D Loss: 0.0000 | G Loss: 198.5806
+[Rank 0] Epoch 13 | Batch 170/325 | D Loss: 0.0000 | G Loss: 193.8839
+[Rank 0] Epoch 13 | Batch 180/325 | D Loss: 0.0000 | G Loss: 197.3071
+[Rank 0] Epoch 13 | Batch 190/325 | D Loss: 0.0000 | G Loss: 199.0271
+[Rank 0] Epoch 13 | Batch 200/325 | D Loss: 0.0000 | G Loss: 201.7174
+[Rank 0] Epoch 13 | Batch 210/325 | D Loss: 0.0000 | G Loss: 197.0460
+[Rank 0] Epoch 13 | Batch 220/325 | D Loss: 0.0000 | G Loss: 194.6066
+[Rank 0] Epoch 13 | Batch 230/325 | D Loss: 0.0000 | G Loss: 199.2381
+[Rank 0] Epoch 13 | Batch 240/325 | D Loss: 0.0000 | G Loss: 200.2922
+[Rank 0] Epoch 13 | Batch 250/325 | D Loss: 0.0000 | G Loss: 205.1162
+[Rank 0] Epoch 13 | Batch 260/325 | D Loss: 0.0000 | G Loss: 201.2401
+[Rank 0] Epoch 13 | Batch 270/325 | D Loss: 0.0000 | G Loss: 197.5770
+[Rank 0] Epoch 13 | Batch 280/325 | D Loss: 0.0000 | G Loss: 198.1833
+[Rank 0] Epoch 13 | Batch 290/325 | D Loss: 0.0000 | G Loss: 201.1534
+[Rank 0] Epoch 13 | Batch 300/325 | D Loss: 0.0000 | G Loss: 202.0905
+[Rank 0] Epoch 13 | Batch 310/325 | D Loss: 0.0000 | G Loss: 204.4847
+[Rank 0] Epoch 13 | Batch 320/325 | D Loss: 0.0000 | G Loss: 191.7787
+Current system time: 2025-05-02 16:25:08
+[Rank 2] Epoch 14 started
+Current system time: 2025-05-02 16:25:08
+[Rank 4] Epoch 14 started
+[Rank 0] Epoch 13 complete | Avg Validation L1 Loss: 8.973182
+Current system time: 2025-05-02 16:25:08
+[Rank 7] Epoch 14 started
+Current system time: 2025-05-02 16:25:08
+[Rank 3] Epoch 14 started
+Current system time: 2025-05-02 16:25:08
+[Rank 5] Epoch 14 started
+Current system time: 2025-05-02 16:25:08
+[Rank 1] Epoch 14 started
+Current system time: 2025-05-02 16:25:08
+[Rank 8] Epoch 14 started
+Current system time: 2025-05-02 16:25:09
+[Rank 6] Epoch 14 started
+[Rank 0] ✅ New best model saved.
+Current system time: 2025-05-02 16:25:11
+[Rank 0] Epoch 14 started
+[Rank 0] Epoch 14 | Batch 0/325 | D Loss: 0.0000 | G Loss: 198.1799
+[Rank 0] Epoch 14 | Batch 10/325 | D Loss: 0.0000 | G Loss: 199.4615
+[Rank 0] Epoch 14 | Batch 20/325 | D Loss: 0.0000 | G Loss: 196.3876
+[Rank 0] Epoch 14 | Batch 30/325 | D Loss: 0.0000 | G Loss: 200.1622
+[Rank 0] Epoch 14 | Batch 40/325 | D Loss: 0.0000 | G Loss: 204.1791
+[Rank 0] Epoch 14 | Batch 50/325 | D Loss: 0.0000 | G Loss: 204.1313
+[Rank 0] Epoch 14 | Batch 60/325 | D Loss: 0.0000 | G Loss: 204.8398
+[Rank 0] Epoch 14 | Batch 70/325 | D Loss: 0.0000 | G Loss: 200.9246
+[Rank 0] Epoch 14 | Batch 80/325 | D Loss: 0.0000 | G Loss: 202.1814
+[Rank 0] Epoch 14 | Batch 90/325 | D Loss: 0.0000 | G Loss: 194.4904
+[Rank 0] Epoch 14 | Batch 100/325 | D Loss: 0.0000 | G Loss: 197.2781
+[Rank 0] Epoch 14 | Batch 110/325 | D Loss: 0.0000 | G Loss: 210.7200
+[Rank 0] Epoch 14 | Batch 120/325 | D Loss: 0.0000 | G Loss: 202.1369
+[Rank 0] Epoch 14 | Batch 130/325 | D Loss: 0.0000 | G Loss: 202.9060
+[Rank 0] Epoch 14 | Batch 140/325 | D Loss: 0.0000 | G Loss: 204.8856
+[Rank 0] Epoch 14 | Batch 150/325 | D Loss: 0.0000 | G Loss: 198.8595
+[Rank 0] Epoch 14 | Batch 160/325 | D Loss: 0.0000 | G Loss: 201.9930
+[Rank 0] Epoch 14 | Batch 170/325 | D Loss: 0.0000 | G Loss: 190.0076
+[Rank 0] Epoch 14 | Batch 180/325 | D Loss: 0.0000 | G Loss: 201.1926
+[Rank 0] Epoch 14 | Batch 190/325 | D Loss: 0.0000 | G Loss: 200.4056
+[Rank 0] Epoch 14 | Batch 200/325 | D Loss: 0.0000 | G Loss: 199.7808
+[Rank 0] Epoch 14 | Batch 210/325 | D Loss: 0.0000 | G Loss: 198.7146
+[Rank 0] Epoch 14 | Batch 220/325 | D Loss: 0.0000 | G Loss: 199.0663
+[Rank 0] Epoch 14 | Batch 230/325 | D Loss: 0.0000 | G Loss: 195.7587
+[Rank 0] Epoch 14 | Batch 240/325 | D Loss: 0.0000 | G Loss: 202.8020
+[Rank 0] Epoch 14 | Batch 250/325 | D Loss: 0.0000 | G Loss: 199.9632
+[Rank 0] Epoch 14 | Batch 260/325 | D Loss: 0.0000 | G Loss: 199.1390
+[Rank 0] Epoch 14 | Batch 270/325 | D Loss: 0.0000 | G Loss: 202.7935
+[Rank 0] Epoch 14 | Batch 280/325 | D Loss: 0.0000 | G Loss: 203.4079
+[Rank 0] Epoch 14 | Batch 290/325 | D Loss: 0.0000 | G Loss: 209.2606
+[Rank 0] Epoch 14 | Batch 300/325 | D Loss: 0.0000 | G Loss: 197.8226
+[Rank 0] Epoch 14 | Batch 310/325 | D Loss: 0.0000 | G Loss: 200.8784
+[Rank 0] Epoch 14 | Batch 320/325 | D Loss: 0.0000 | G Loss: 197.2515
+Current system time: 2025-05-02 16:32:50
+[Rank 5] Epoch 15 started
+Current system time: 2025-05-02 16:32:50
+[Rank 1] Epoch 15 started
+Current system time: 2025-05-02 16:32:50
+[Rank 2] Epoch 15 started
+Current system time: 2025-05-02 16:32:50
+[Rank 4] Epoch 15 started
+[Rank 0] Epoch 14 complete | Avg Validation L1 Loss: 8.970965
+Current system time: 2025-05-02 16:32:50
+[Rank 3] Epoch 15 started
+Current system time: 2025-05-02 16:32:50
+[Rank 8] Epoch 15 started
+Current system time: 2025-05-02 16:32:50
+[Rank 7] Epoch 15 started
+Current system time: 2025-05-02 16:32:50
+[Rank 6] Epoch 15 started
+[Rank 0] ✅ New best model saved.
+Current system time: 2025-05-02 16:32:53
+[Rank 0] Epoch 15 started
+[Rank 0] Epoch 15 | Batch 0/325 | D Loss: 0.0000 | G Loss: 191.1784
+[Rank 0] Epoch 15 | Batch 10/325 | D Loss: 0.0000 | G Loss: 199.2584
+[Rank 0] Epoch 15 | Batch 20/325 | D Loss: 0.0000 | G Loss: 196.5406
+[Rank 0] Epoch 15 | Batch 30/325 | D Loss: 0.0000 | G Loss: 201.1192
+[Rank 0] Epoch 15 | Batch 40/325 | D Loss: 0.0000 | G Loss: 197.5969
+[Rank 0] Epoch 15 | Batch 50/325 | D Loss: 0.0000 | G Loss: 200.9780
+[Rank 0] Epoch 15 | Batch 60/325 | D Loss: 0.0000 | G Loss: 200.0801
+[Rank 0] Epoch 15 | Batch 70/325 | D Loss: 0.0000 | G Loss: 206.6294
+[Rank 0] Epoch 15 | Batch 80/325 | D Loss: 0.0000 | G Loss: 204.8907
+[Rank 0] Epoch 15 | Batch 90/325 | D Loss: 0.0000 | G Loss: 200.2945
+[Rank 0] Epoch 15 | Batch 100/325 | D Loss: 0.0000 | G Loss: 199.7758
+[Rank 0] Epoch 15 | Batch 110/325 | D Loss: 0.0000 | G Loss: 198.5908
+[Rank 0] Epoch 15 | Batch 120/325 | D Loss: 0.0000 | G Loss: 200.4635
+[Rank 0] Epoch 15 | Batch 130/325 | D Loss: 0.0000 | G Loss: 195.5269
+[Rank 0] Epoch 15 | Batch 140/325 | D Loss: 0.0000 | G Loss: 196.2125
+[Rank 0] Epoch 15 | Batch 150/325 | D Loss: 0.0000 | G Loss: 203.2694
+[Rank 0] Epoch 15 | Batch 160/325 | D Loss: 0.0000 | G Loss: 196.1049
+[Rank 0] Epoch 15 | Batch 170/325 | D Loss: 0.0000 | G Loss: 203.7622
+[Rank 0] Epoch 15 | Batch 180/325 | D Loss: 0.0000 | G Loss: 196.9619
+[Rank 0] Epoch 15 | Batch 190/325 | D Loss: 0.0000 | G Loss: 203.3028
+[Rank 0] Epoch 15 | Batch 200/325 | D Loss: 0.0000 | G Loss: 202.9182
+[Rank 0] Epoch 15 | Batch 210/325 | D Loss: 0.0000 | G Loss: 203.1991
+[Rank 0] Epoch 15 | Batch 220/325 | D Loss: 0.0000 | G Loss: 203.8803
+[Rank 0] Epoch 15 | Batch 230/325 | D Loss: 0.0000 | G Loss: 200.3698
+[Rank 0] Epoch 15 | Batch 240/325 | D Loss: 0.0000 | G Loss: 200.7580
+[Rank 0] Epoch 15 | Batch 250/325 | D Loss: 0.0000 | G Loss: 198.6451
+[Rank 0] Epoch 15 | Batch 260/325 | D Loss: 0.0000 | G Loss: 207.1658
+[Rank 0] Epoch 15 | Batch 270/325 | D Loss: 0.0000 | G Loss: 194.4903
+[Rank 0] Epoch 15 | Batch 280/325 | D Loss: 0.0000 | G Loss: 201.4646
+[Rank 0] Epoch 15 | Batch 290/325 | D Loss: 0.0000 | G Loss: 200.7860
+[Rank 0] Epoch 15 | Batch 300/325 | D Loss: 0.0000 | G Loss: 201.3460
+[Rank 0] Epoch 15 | Batch 310/325 | D Loss: 0.0000 | G Loss: 195.3240
+[Rank 0] Epoch 15 | Batch 320/325 | D Loss: 0.0000 | G Loss: 210.2452
+Current system time: 2025-05-02 16:40:29
+[Rank 7] Epoch 16 started
+Current system time: 2025-05-02 16:40:29
+[Rank 4] Epoch 16 started
+Current system time: 2025-05-02 16:40:29
+[Rank 1] Epoch 16 started
+Current system time: 2025-05-02 16:40:29
+[Rank 2] Epoch 16 started
+Current system time: 2025-05-02 16:40:29
+[Rank 5] Epoch 16 started
+Current system time: 2025-05-02 16:40:29
+[Rank 8] Epoch 16 started
+Current system time: 2025-05-02 16:40:29
+[Rank 3] Epoch 16 started
+[Rank 0] Epoch 15 complete | Avg Validation L1 Loss: 8.968193
+Current system time: 2025-05-02 16:40:30
+[Rank 6] Epoch 16 started
+[Rank 0] ✅ New best model saved.
+Current system time: 2025-05-02 16:40:32
+[Rank 0] Epoch 16 started
+[Rank 0] Epoch 16 | Batch 0/325 | D Loss: 0.0000 | G Loss: 198.7057
+[Rank 0] Epoch 16 | Batch 10/325 | D Loss: 0.0000 | G Loss: 196.8696
+[Rank 0] Epoch 16 | Batch 20/325 | D Loss: 0.0000 | G Loss: 205.4661
+[Rank 0] Epoch 16 | Batch 30/325 | D Loss: 0.0000 | G Loss: 199.7553
+[Rank 0] Epoch 16 | Batch 40/325 | D Loss: 0.0000 | G Loss: 191.4191
+[Rank 0] Epoch 16 | Batch 50/325 | D Loss: 0.0000 | G Loss: 198.7709
+[Rank 0] Epoch 16 | Batch 60/325 | D Loss: 0.0000 | G Loss: 198.2693
+[Rank 0] Epoch 16 | Batch 70/325 | D Loss: 0.0000 | G Loss: 207.7724
+[Rank 0] Epoch 16 | Batch 80/325 | D Loss: 0.0000 | G Loss: 200.2021
+[Rank 0] Epoch 16 | Batch 90/325 | D Loss: 0.0000 | G Loss: 200.9380
+[Rank 0] Epoch 16 | Batch 100/325 | D Loss: 0.0000 | G Loss: 203.5435
+[Rank 0] Epoch 16 | Batch 110/325 | D Loss: 0.0000 | G Loss: 204.9518
+[Rank 0] Epoch 16 | Batch 120/325 | D Loss: 0.0000 | G Loss: 193.7232
+[Rank 0] Epoch 16 | Batch 130/325 | D Loss: 0.0000 | G Loss: 202.5457
+[Rank 0] Epoch 16 | Batch 140/325 | D Loss: 0.0000 | G Loss: 203.1772
+[Rank 0] Epoch 16 | Batch 150/325 | D Loss: 0.0000 | G Loss: 200.9488
+[Rank 0] Epoch 16 | Batch 160/325 | D Loss: 0.0000 | G Loss: 202.7747
+[Rank 0] Epoch 16 | Batch 170/325 | D Loss: 0.0000 | G Loss: 194.1453
+[Rank 0] Epoch 16 | Batch 180/325 | D Loss: 0.0000 | G Loss: 197.5701
+[Rank 0] Epoch 16 | Batch 190/325 | D Loss: 0.0000 | G Loss: 201.2195
+[Rank 0] Epoch 16 | Batch 200/325 | D Loss: 0.0000 | G Loss: 198.3937
+[Rank 0] Epoch 16 | Batch 210/325 | D Loss: 0.0000 | G Loss: 200.5395
+[Rank 0] Epoch 16 | Batch 220/325 | D Loss: 0.0000 | G Loss: 204.4036
+[Rank 0] Epoch 16 | Batch 230/325 | D Loss: 0.0000 | G Loss: 196.2629
+[Rank 0] Epoch 16 | Batch 240/325 | D Loss: 0.0000 | G Loss: 200.2286
+[Rank 0] Epoch 16 | Batch 250/325 | D Loss: 0.0000 | G Loss: 206.0179
+[Rank 0] Epoch 16 | Batch 260/325 | D Loss: 0.0000 | G Loss: 204.6748
+[Rank 0] Epoch 16 | Batch 270/325 | D Loss: 0.0000 | G Loss: 192.5162
+[Rank 0] Epoch 16 | Batch 280/325 | D Loss: 0.0000 | G Loss: 208.7000
+[Rank 0] Epoch 16 | Batch 290/325 | D Loss: 0.0000 | G Loss: 199.1384
+[Rank 0] Epoch 16 | Batch 300/325 | D Loss: 0.0000 | G Loss: 198.5254
+[Rank 0] Epoch 16 | Batch 310/325 | D Loss: 0.0000 | G Loss: 197.2471
+[Rank 0] Epoch 16 | Batch 320/325 | D Loss: 0.0000 | G Loss: 200.5739
+Current system time: 2025-05-02 16:47:55
+[Rank 1] Epoch 17 started
+Current system time: 2025-05-02 16:47:55
+[Rank 7] Epoch 17 started
+Current system time: 2025-05-02 16:47:56
+[Rank 4] Epoch 17 started
+Current system time: 2025-05-02 16:47:56
+[Rank 2] Epoch 17 started
+Current system time: 2025-05-02 16:47:56
+[Rank 8] Epoch 17 started
+[Rank 0] Epoch 16 complete | Avg Validation L1 Loss: 8.966512
+Current system time: 2025-05-02 16:47:56
+[Rank 5] Epoch 17 started
+Current system time: 2025-05-02 16:47:56
+[Rank 3] Epoch 17 started
+Current system time: 2025-05-02 16:47:56
+[Rank 6] Epoch 17 started
+[Rank 0] ✅ New best model saved.
+Current system time: 2025-05-02 16:47:58
+[Rank 0] Epoch 17 started
+[Rank 0] Epoch 17 | Batch 0/325 | D Loss: 0.0000 | G Loss: 202.3417
+[Rank 0] Epoch 17 | Batch 10/325 | D Loss: 0.0000 | G Loss: 204.1104
+[Rank 0] Epoch 17 | Batch 20/325 | D Loss: 0.0000 | G Loss: 196.8029
+[Rank 0] Epoch 17 | Batch 30/325 | D Loss: 0.0000 | G Loss: 199.6913
+[Rank 0] Epoch 17 | Batch 40/325 | D Loss: 0.0000 | G Loss: 199.9109
+[Rank 0] Epoch 17 | Batch 50/325 | D Loss: 0.0000 | G Loss: 200.3610
+[Rank 0] Epoch 17 | Batch 60/325 | D Loss: 0.0000 | G Loss: 197.4043
+[Rank 0] Epoch 17 | Batch 70/325 | D Loss: 0.0000 | G Loss: 201.1577
+[Rank 0] Epoch 17 | Batch 80/325 | D Loss: 0.0000 | G Loss: 198.8529
+[Rank 0] Epoch 17 | Batch 90/325 | D Loss: 0.0000 | G Loss: 196.9994
+[Rank 0] Epoch 17 | Batch 100/325 | D Loss: 0.0000 | G Loss: 205.5789
+[Rank 0] Epoch 17 | Batch 110/325 | D Loss: 0.0000 | G Loss: 198.8951
+[Rank 0] Epoch 17 | Batch 120/325 | D Loss: 0.0000 | G Loss: 207.1311
+[Rank 0] Epoch 17 | Batch 130/325 | D Loss: 0.0000 | G Loss: 202.2976
+[Rank 0] Epoch 17 | Batch 140/325 | D Loss: 0.0000 | G Loss: 205.6850
+[Rank 0] Epoch 17 | Batch 150/325 | D Loss: 0.0000 | G Loss: 201.4095
+[Rank 0] Epoch 17 | Batch 160/325 | D Loss: 0.0000 | G Loss: 203.0405
+[Rank 0] Epoch 17 | Batch 170/325 | D Loss: 0.0000 | G Loss: 202.6404
+[Rank 0] Epoch 17 | Batch 180/325 | D Loss: 0.0000 | G Loss: 199.8534
+[Rank 0] Epoch 17 | Batch 190/325 | D Loss: 0.0000 | G Loss: 198.4700
+[Rank 0] Epoch 17 | Batch 200/325 | D Loss: 0.0000 | G Loss: 203.6035
+[Rank 0] Epoch 17 | Batch 210/325 | D Loss: 0.0000 | G Loss: 202.4299
+[Rank 0] Epoch 17 | Batch 220/325 | D Loss: 0.0000 | G Loss: 200.4890
+[Rank 0] Epoch 17 | Batch 230/325 | D Loss: 0.0000 | G Loss: 197.6585
+[Rank 0] Epoch 17 | Batch 240/325 | D Loss: 0.0000 | G Loss: 208.0600
+[Rank 0] Epoch 17 | Batch 250/325 | D Loss: 0.0000 | G Loss: 198.9507
+[Rank 0] Epoch 17 | Batch 260/325 | D Loss: 0.0000 | G Loss: 206.9195
+[Rank 0] Epoch 17 | Batch 270/325 | D Loss: 0.0000 | G Loss: 196.6748
+[Rank 0] Epoch 17 | Batch 280/325 | D Loss: 0.0000 | G Loss: 199.5456
+[Rank 0] Epoch 17 | Batch 290/325 | D Loss: 0.0000 | G Loss: 195.3245
+[Rank 0] Epoch 17 | Batch 300/325 | D Loss: 0.0000 | G Loss: 199.6119
+[Rank 0] Epoch 17 | Batch 310/325 | D Loss: 0.0000 | G Loss: 200.3043
+[Rank 0] Epoch 17 | Batch 320/325 | D Loss: 0.0000 | G Loss: 208.0347
+Current system time: 2025-05-02 16:55:28
+[Rank 5] Epoch 18 started
+Current system time: 2025-05-02 16:55:28
+[Rank 1] Epoch 18 started
+Current system time: 2025-05-02 16:55:28
+[Rank 3] Epoch 18 started
+Current system time: 2025-05-02 16:55:28
+[Rank 2] Epoch 18 started
+Current system time: 2025-05-02 16:55:29
+[Rank 4] Epoch 18 started
+Current system time: 2025-05-02 16:55:29
+[Rank 8] Epoch 18 started
+[Rank 0] Epoch 17 complete | Avg Validation L1 Loss: 8.964923
+Current system time: 2025-05-02 16:55:29
+[Rank 6] Epoch 18 started
+Current system time: 2025-05-02 16:55:29
+[Rank 7] Epoch 18 started
+[Rank 0] ✅ New best model saved.
+Current system time: 2025-05-02 16:55:31
+[Rank 0] Epoch 18 started
+[Rank 0] Epoch 18 | Batch 0/325 | D Loss: 0.0000 | G Loss: 197.9946
+[Rank 0] Epoch 18 | Batch 10/325 | D Loss: 0.0000 | G Loss: 202.5559
+[Rank 0] Epoch 18 | Batch 20/325 | D Loss: 0.0000 | G Loss: 205.1185
+[Rank 0] Epoch 18 | Batch 30/325 | D Loss: 0.0000 | G Loss: 197.2161
+[Rank 0] Epoch 18 | Batch 40/325 | D Loss: 0.0000 | G Loss: 206.3101
+[Rank 0] Epoch 18 | Batch 50/325 | D Loss: 0.0000 | G Loss: 204.3330
+[Rank 0] Epoch 18 | Batch 60/325 | D Loss: 0.0000 | G Loss: 208.8409
+[Rank 0] Epoch 18 | Batch 70/325 | D Loss: 0.0000 | G Loss: 198.0823
+[Rank 0] Epoch 18 | Batch 80/325 | D Loss: 0.0000 | G Loss: 201.7258
+[Rank 0] Epoch 18 | Batch 90/325 | D Loss: 0.0000 | G Loss: 209.1862
+[Rank 0] Epoch 18 | Batch 100/325 | D Loss: 0.0000 | G Loss: 193.7731
+[Rank 0] Epoch 18 | Batch 110/325 | D Loss: 0.0000 | G Loss: 201.4370
+[Rank 0] Epoch 18 | Batch 120/325 | D Loss: 0.0000 | G Loss: 198.5016
+[Rank 0] Epoch 18 | Batch 130/325 | D Loss: 0.0000 | G Loss: 202.3604
+[Rank 0] Epoch 18 | Batch 140/325 | D Loss: 0.0000 | G Loss: 197.9900
+[Rank 0] Epoch 18 | Batch 150/325 | D Loss: 0.0000 | G Loss: 203.1327
+[Rank 0] Epoch 18 | Batch 160/325 | D Loss: 0.0000 | G Loss: 195.9068
+[Rank 0] Epoch 18 | Batch 170/325 | D Loss: 0.0000 | G Loss: 200.1472
+[Rank 0] Epoch 18 | Batch 180/325 | D Loss: 0.0000 | G Loss: 200.9227
+[Rank 0] Epoch 18 | Batch 190/325 | D Loss: 0.0000 | G Loss: 201.3149
+[Rank 0] Epoch 18 | Batch 200/325 | D Loss: 0.0000 | G Loss: 203.1730
+[Rank 0] Epoch 18 | Batch 210/325 | D Loss: 0.0000 | G Loss: 205.4693
+[Rank 0] Epoch 18 | Batch 220/325 | D Loss: 0.0000 | G Loss: 193.1942
+[Rank 0] Epoch 18 | Batch 230/325 | D Loss: 0.0000 | G Loss: 199.7103
+[Rank 0] Epoch 18 | Batch 240/325 | D Loss: 0.0000 | G Loss: 201.4223
+[Rank 0] Epoch 18 | Batch 250/325 | D Loss: 0.0000 | G Loss: 201.7222
+[Rank 0] Epoch 18 | Batch 260/325 | D Loss: 0.0000 | G Loss: 198.3945
+[Rank 0] Epoch 18 | Batch 270/325 | D Loss: 0.0000 | G Loss: 202.1172
+[Rank 0] Epoch 18 | Batch 280/325 | D Loss: 0.0000 | G Loss: 204.8109
+[Rank 0] Epoch 18 | Batch 290/325 | D Loss: 0.0000 | G Loss: 197.2738
+[Rank 0] Epoch 18 | Batch 300/325 | D Loss: 0.0000 | G Loss: 196.0319
+[Rank 0] Epoch 18 | Batch 310/325 | D Loss: 0.0000 | G Loss: 202.5888
+[Rank 0] Epoch 18 | Batch 320/325 | D Loss: 0.0000 | G Loss: 203.4552
+Current system time: 2025-05-02 17:02:47
+[Rank 5] Epoch 19 started
+Current system time: 2025-05-02 17:02:48
+[Rank 2] Epoch 19 started
+Current system time: 2025-05-02 17:02:48
+[Rank 1] Epoch 19 started
+Current system time: 2025-05-02 17:02:48
+[Rank 3] Epoch 19 started
+[Rank 0] Epoch 18 complete | Avg Validation L1 Loss: 8.965703
+Current system time: 2025-05-02 17:02:48
+[Rank 0] Epoch 19 started
+Current system time: 2025-05-02 17:02:48
+[Rank 6] Epoch 19 started
+Current system time: 2025-05-02 17:02:48
+[Rank 7] Epoch 19 started
+Current system time: 2025-05-02 17:02:49
+[Rank 4] Epoch 19 started
+Current system time: 2025-05-02 17:02:49
+[Rank 8] Epoch 19 started
+[Rank 0] Epoch 19 | Batch 0/325 | D Loss: 0.0000 | G Loss: 198.1225
+[Rank 0] Epoch 19 | Batch 10/325 | D Loss: 0.0000 | G Loss: 200.6133
+[Rank 0] Epoch 19 | Batch 20/325 | D Loss: 0.0000 | G Loss: 202.7478
+[Rank 0] Epoch 19 | Batch 30/325 | D Loss: 0.0000 | G Loss: 202.7536
+[Rank 0] Epoch 19 | Batch 40/325 | D Loss: 0.0000 | G Loss: 195.3054
+[Rank 0] Epoch 19 | Batch 50/325 | D Loss: 0.0000 | G Loss: 205.0995
+[Rank 0] Epoch 19 | Batch 60/325 | D Loss: 0.0000 | G Loss: 198.8127
+[Rank 0] Epoch 19 | Batch 70/325 | D Loss: 0.0000 | G Loss: 200.0202
+[Rank 0] Epoch 19 | Batch 80/325 | D Loss: 0.0000 | G Loss: 195.4255
+[Rank 0] Epoch 19 | Batch 90/325 | D Loss: 0.0000 | G Loss: 206.8188
+[Rank 0] Epoch 19 | Batch 100/325 | D Loss: 0.0000 | G Loss: 205.1452
+[Rank 0] Epoch 19 | Batch 110/325 | D Loss: 0.0000 | G Loss: 203.8517
+[Rank 0] Epoch 19 | Batch 120/325 | D Loss: 0.0000 | G Loss: 198.8872
+[Rank 0] Epoch 19 | Batch 130/325 | D Loss: 0.0000 | G Loss: 204.6544
+[Rank 0] Epoch 19 | Batch 140/325 | D Loss: 0.0000 | G Loss: 204.7369
+[Rank 0] Epoch 19 | Batch 150/325 | D Loss: 0.0000 | G Loss: 200.5646
+[Rank 0] Epoch 19 | Batch 160/325 | D Loss: 0.0000 | G Loss: 199.0501
+[Rank 0] Epoch 19 | Batch 170/325 | D Loss: 0.0000 | G Loss: 206.3854
+[Rank 0] Epoch 19 | Batch 180/325 | D Loss: 0.0000 | G Loss: 207.3773
+[Rank 0] Epoch 19 | Batch 190/325 | D Loss: 0.0000 | G Loss: 199.2620
+[Rank 0] Epoch 19 | Batch 200/325 | D Loss: 0.0000 | G Loss: 206.1029
+[Rank 0] Epoch 19 | Batch 210/325 | D Loss: 0.0000 | G Loss: 194.6731
+[Rank 0] Epoch 19 | Batch 220/325 | D Loss: 0.0000 | G Loss: 197.7292
+[Rank 0] Epoch 19 | Batch 230/325 | D Loss: 0.0000 | G Loss: 199.9207
+[Rank 0] Epoch 19 | Batch 240/325 | D Loss: 0.0000 | G Loss: 196.6382
+[Rank 0] Epoch 19 | Batch 250/325 | D Loss: 0.0000 | G Loss: 200.5390
+[Rank 0] Epoch 19 | Batch 260/325 | D Loss: 0.0000 | G Loss: 204.5158
+[Rank 0] Epoch 19 | Batch 270/325 | D Loss: 0.0000 | G Loss: 200.5106
+[Rank 0] Epoch 19 | Batch 280/325 | D Loss: 0.0000 | G Loss: 201.9673
+[Rank 0] Epoch 19 | Batch 290/325 | D Loss: 0.0000 | G Loss: 204.3922
+[Rank 0] Epoch 19 | Batch 300/325 | D Loss: 0.0000 | G Loss: 193.0008
+[Rank 0] Epoch 19 | Batch 310/325 | D Loss: 0.0000 | G Loss: 202.4528
+[Rank 0] Epoch 19 | Batch 320/325 | D Loss: 0.0000 | G Loss: 199.2161
+[Rank 0] Epoch 19 complete | Avg Validation L1 Loss: 8.963783
+[Rank 4] Training complete. Cleaning up...
+[Rank 2] Training complete. Cleaning up...
+[Rank 1] Training complete. Cleaning up...
+[Rank 7] Training complete. Cleaning up...
+[Rank 8] Training complete. Cleaning up...
+[Rank 6] Training complete. Cleaning up...
+[Rank 5] Training complete. Cleaning up...
+[Rank 3] Training complete. Cleaning up...
+[Rank 0] ✅ New best model saved.
+[Rank 0] Training complete. Cleaning up...
+
+Process finished with exit code 0

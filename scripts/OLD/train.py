@@ -2,7 +2,7 @@ import torch
 import torch.nn as nn
 import torch.optim as optim
 from torch.utils.data import DataLoader
-from dataset import SpeechDataset
+from scripts.dataset import SpeechDataset
 from model import UNetGenerator, Discriminator
 from scripts.common.utils import extract_features
 

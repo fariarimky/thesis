@@ -3,7 +3,7 @@ import torch
 import librosa
 import soundfile as sf
 import numpy as np
-from model_enhanced import UNetGenerator
+from scripts.model_enhanced import UNetGenerator
 
 
 class AudioEnhancer:
