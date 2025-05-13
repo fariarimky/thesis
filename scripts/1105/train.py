@@ -1,4 +1,3 @@
-# train.py
 import os
 import random
 import logging
@@ -6,190 +5,192 @@ import torch
 import torch.nn as nn
 import torch.optim as optim
 import torch.distributed as dist
-from torch.utils.data import DataLoader, DistributedSampler
+from torch.nn.parallel import DistributedDataParallel as DDP
+from torch.utils.data import DataLoader, Subset, DistributedSampler
 from torch.cuda.amp import GradScaler, autocast
 import torchaudio
-
 from dataset import MelDataset
 from model import Generator, Discriminator
+from typing import Optional
 
-# ------------------- Configurable Parameters -------------------
-clean_dir = "/home/users0/haquefa/data/cv/mel/clean"
-noisy_dir = "/home/users0/haquefa/data/cv/mel/noisy"
-sample_rate = 16000
-epochs = 100
-batch_size = 8            # batch size per GPU
-learning_rate = 1e-4
-lambda_l1 = 100.0         # weight for L1 loss
-lambda_adv = 1.0          # weight for adversarial loss
-lambda_stft = 5.0         # weight for STFT magnitude loss
-use_stft_loss = True      # whether to include STFT loss
-fixed_length = None       # set to an integer (number of frames) for fixed-length spectrograms
-# ---------------------------------------------------------------
+os.environ["CUDA_VISIBLE_DEVICES"] = "0,1,2,3,4,5,6,7,8"
+# ========== CONFIG ==========
+CLEAN_DIR = "/home/users0/haquefa/data/cv/mel/clean"
+NOISY_DIR = "/home/users0/haquefa/data/cv/mel/noisy"
+BATCH_SIZE = 64
+EPOCHS = 100
+PATIENCE = 10
+LR = 1e-4
+FIXED_LENGTH = 256
+SAMPLE_RATE = 16000
+SAVE_DIR = "/home/users0/haquefa/data/cv/checkpoints"
+LAMBDA_L1 = 100.0
+LAMBDA_ADV = 1.0
+LAMBDA_STFT = 5.0
 
-# Initialize DistributedDataParallel (DDP)
-rank = int(os.environ.get("RANK", 0))
-world_size = int(os.environ.get("WORLD_SIZE", 1))
-local_rank = int(os.environ.get("LOCAL_RANK", 0))
-if world_size > 1:
-    dist.init_process_group(backend="nccl", init_method="env://")
-    torch.cuda.set_device(local_rank)
-device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+def setup(rank, world_size):
+    os.environ['MASTER_ADDR'] = 'localhost'
+    os.environ['MASTER_PORT'] = '12355'
+    dist.init_process_group("nccl", rank=rank, world_size=world_size)
 
-# Logging (only rank 0 prints)
-logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s: %(message)s")
-logger = logging.getLogger("train")
-if rank != 0:
-    logger.setLevel(logging.ERROR)
-
-# Reproducibility
-random.seed(42)
-torch.manual_seed(42)
-
-# Create dataset and split into train/test
-full_dataset = MelDataset(clean_dir, noisy_dir, fixed_length=fixed_length)
-dataset_size = len(full_dataset)
-indices = list(range(dataset_size))
-random.shuffle(indices)
-split_idx = int(0.1 * dataset_size)  # 10% for test
-test_indices = indices[:split_idx]
-train_indices = indices[split_idx:]
-train_dataset = torch.utils.data.Subset(full_dataset, train_indices)
-test_dataset = torch.utils.data.Subset(full_dataset, test_indices)
-# Save test file names for later inference/evaluation
-if rank == 0:
-    with open("test_files.txt", "w") as f:
-        for idx in test_indices:
-            f.write(full_dataset.file_list[idx] + "\n")
-
-# Data loaders
-if world_size > 1:
-    train_sampler = DistributedSampler(train_dataset, num_replicas=world_size, rank=rank, shuffle=True)
-    test_sampler = DistributedSampler(test_dataset, num_replicas=world_size, rank=rank, shuffle=False)
-else:
-    train_sampler = None
-    test_sampler = None
-train_loader = DataLoader(train_dataset, batch_size=batch_size, sampler=train_sampler,
-                          shuffle=(train_sampler is None), num_workers=4, pin_memory=True)
-test_loader = DataLoader(test_dataset, batch_size=batch_size, sampler=test_sampler,
-                         shuffle=False, num_workers=2, pin_memory=True)
-
-# Initialize models
-generator = Generator().to(device)
-discriminator = Discriminator().to(device)
-if world_size > 1:
-    generator = nn.parallel.DistributedDataParallel(generator, device_ids=[local_rank], output_device=local_rank)
-    discriminator = nn.parallel.DistributedDataParallel(discriminator, device_ids=[local_rank], output_device=local_rank)
-
-# Optimizers
-optimizer_G = optim.Adam(generator.parameters(), lr=learning_rate, betas=(0.5, 0.999))
-optimizer_D = optim.Adam(discriminator.parameters(), lr=learning_rate, betas=(0.5, 0.999))
-
-# Loss criteria
-criterion_adv = nn.BCEWithLogitsLoss().to(device)
-criterion_L1 = nn.L1Loss().to(device)
-
-# Prepare filter for STFT loss if used (pseudo-inverse mel filter)
-if use_stft_loss:
-    n_fft = 512
-    n_mels = 80
-    mel_fb = torchaudio.functional.create_fb_matrix(n_fft//2 + 1, f_min=0.0, f_max=sample_rate/2,
-                                                    n_mels=n_mels, sample_rate=sample_rate)
-    mel_pinv = torch.pinverse(mel_fb).to(device)  # pseudo-inverse of mel filter bank
-    eps = 1e-9
-
-scaler = GradScaler()
-best_val_l1 = float("inf")
-
-for epoch in range(1, epochs + 1):
-    if train_sampler:
-        train_sampler.set_epoch(epoch)
-    generator.train()
-    discriminator.train()
-    running_loss_G = 0.0
-    running_loss_D = 0.0
-    for noisy_mel, clean_mel in train_loader:
-        noisy_mel = noisy_mel.to(device, non_blocking=True)
-        clean_mel = clean_mel.to(device, non_blocking=True)
-        bs = noisy_mel.size(0)
-
-        # Train Discriminator
-        optimizer_D.zero_grad(set_to_none=True)
-        with autocast():
-            fake_mel = generator(noisy_mel)
-            real_logits = discriminator(clean_mel)
-            fake_logits = discriminator(fake_mel.detach())
-            loss_D_real = criterion_adv(real_logits, torch.ones_like(real_logits))
-            loss_D_fake = criterion_adv(fake_logits, torch.zeros_like(fake_logits))
-            loss_D = loss_D_real + loss_D_fake
-        scaler.scale(loss_D).backward()
-        scaler.step(optimizer_D)
-
-        # Train Generator
-        optimizer_G.zero_grad(set_to_none=True)
-        with autocast():
-            fake_mel = generator(noisy_mel)
-            fake_logits_G = discriminator(fake_mel)
-            adv_loss_G = criterion_adv(fake_logits_G, torch.ones_like(fake_logits_G))
-            l1_loss = criterion_L1(fake_mel, clean_mel)
-            stft_loss = 0.0
-            if use_stft_loss:
-                # Convert log-mel (dB) to linear power for spectral loss
-                clean_power = (10.0 ** (clean_mel.squeeze(1) / 10.0)).clamp(min=eps)   # [B, 80, T]
-                fake_power = (10.0 ** (fake_mel.squeeze(1) / 10.0)).clamp(min=eps)
-                # Compute average L1 loss on linear magnitude spectrograms
-                lin_loss = 0.0
-                for b in range(bs):
-                    lin_power_clean = torch.matmul(mel_pinv, clean_power[b])  # [n_freq, T]
-                    lin_power_fake = torch.matmul(mel_pinv, fake_power[b])
-                    lin_power_clean = lin_power_clean.clamp(min=0.0)
-                    lin_power_fake = lin_power_fake.clamp(min=0.0)
-                    lin_mag_clean = torch.sqrt(lin_power_clean + eps)
-                    lin_mag_fake = torch.sqrt(lin_power_fake + eps)
-                    lin_loss += torch.mean(torch.abs(lin_mag_fake - lin_mag_clean))
-                stft_loss = lin_loss / bs
-            loss_G = lambda_l1 * l1_loss + lambda_adv * adv_loss_G + lambda_stft * stft_loss
-        scaler.scale(loss_G).backward()
-        scaler.step(optimizer_G)
-        scaler.update()
-
-        running_loss_D += loss_D.item() * bs
-        running_loss_G += loss_G.item() * bs
-
-    # Compute average losses for the epoch
-    epoch_loss_D = running_loss_D / len(train_dataset)
-    epoch_loss_G = running_loss_G / len(train_dataset)
-
-    # Validation (only on rank 0)
-    if rank == 0:
-        generator.eval()
-        val_l1 = 0.0
-        with torch.no_grad():
-            for noisy_mel, clean_mel in test_loader:
-                noisy_mel = noisy_mel.to(device, non_blocking=True)
-                clean_mel = clean_mel.to(device, non_blocking=True)
-                enhanced_mel = generator(noisy_mel)
-                val_l1 += criterion_L1(enhanced_mel, clean_mel).item() * noisy_mel.size(0)
-        val_l1 = val_l1 / len(test_dataset)
-        logger.info(f"Epoch {epoch}: G_loss={epoch_loss_G:.4f}, D_loss={epoch_loss_D:.4f}, Val_L1={val_l1:.4f}")
-        # Save checkpoint for this epoch
-        os.makedirs("checkpoints", exist_ok=True)
-        gen_state = generator.module.state_dict() if hasattr(generator, "module") else generator.state_dict()
-        disc_state = discriminator.module.state_dict() if hasattr(discriminator, "module") else discriminator.state_dict()
-        torch.save({
-            "epoch": epoch,
-            "generator": gen_state,
-            "discriminator": disc_state,
-            "optimizer_G": optimizer_G.state_dict(),
-            "optimizer_D": optimizer_D.state_dict()
-        }, f"checkpoints/checkpoint_epoch_{epoch}.pth")
-        # Save best generator model
-        if val_l1 < best_val_l1:
-            best_val_l1 = val_l1
-            torch.save({"epoch": epoch, "generator": gen_state}, "checkpoints/best_generator.pth")
-    if world_size > 1:
-        dist.barrier()
-
-if world_size > 1:
+def cleanup():
     dist.destroy_process_group()
 
+def train_worker(rank, world_size):
+
+    torch.cuda.set_device(rank)
+    device = torch.device("cuda", rank)
+    setup(rank, world_size)
+
+
+    os.makedirs(SAVE_DIR, exist_ok=True)
+    logging.basicConfig(
+        level=logging.INFO,
+        format='[%(asctime)s] %(message)s',
+        handlers=[
+            logging.FileHandler(os.path.join(SAVE_DIR, f"train_rank{rank}.log")),
+            logging.StreamHandler()
+        ]
+    )
+
+    # ========== DATASET ==========
+    full_dataset = MelDataset(CLEAN_DIR, NOISY_DIR, fixed_length=FIXED_LENGTH)
+    total_size = len(full_dataset)
+    indices = list(range(total_size))
+    random.seed(42)
+    random.shuffle(indices)
+    val_split = int(0.1 * total_size)
+    test_split = int(0.2 * total_size)
+    val_indices = indices[:val_split]
+    test_indices = indices[val_split:test_split]
+    train_indices = indices[test_split:]
+
+    if rank == 0:
+        with open("test_files.txt", "w") as f:
+            for idx in test_indices:
+                f.write(full_dataset.file_list[idx] + "\n")
+
+    train_dataset = Subset(full_dataset, train_indices)
+    val_dataset = Subset(full_dataset, val_indices)
+    train_sampler = DistributedSampler(train_dataset, num_replicas=world_size, rank=rank)
+    val_sampler = DistributedSampler(val_dataset, num_replicas=world_size, rank=rank, shuffle=False)
+    train_loader = DataLoader(train_dataset, batch_size=BATCH_SIZE, sampler=train_sampler,
+                              shuffle=False, num_workers=16, persistent_workers=True)
+    val_loader = DataLoader(val_dataset, batch_size=BATCH_SIZE, sampler=val_sampler,
+                            shuffle=False, num_workers=8, persistent_workers=True)
+
+    # ========== MODEL ==========
+    generator = Generator().to(device)
+    discriminator = Discriminator().to(device)
+    generator = DDP(generator, device_ids=[rank])
+    discriminator = DDP(discriminator, device_ids=[rank])
+
+    optimizer_G = optim.Adam(generator.parameters(), lr=LR, betas=(0.5, 0.999))
+    optimizer_D = optim.Adam(discriminator.parameters(), lr=LR, betas=(0.5, 0.999))
+    criterion_L1 = nn.L1Loss()
+    criterion_adv = nn.BCEWithLogitsLoss()
+    scaler = GradScaler()
+
+    mel_spectrogram = torchaudio.transforms.MelSpectrogram(
+        sample_rate=SAMPLE_RATE,
+        n_fft=1024,
+        hop_length=256,
+        n_mels=80,
+        power=1.0
+    ).to(device)
+    mel_fb = mel_spectrogram.mel_scale.fb.to(device)
+    mel_pinv = torch.pinverse(mel_fb).to(device)
+    eps = 1e-9
+
+    best_val_loss = float("inf")
+    no_improve_epochs = 0
+
+    logging.info(f"🚀 Starting training | Rank: {rank} | World Size: {world_size} | Device: {device}")
+    logging.info(f"🔢 Total samples: {total_size} | Train: {len(train_dataset)} | Val: {len(val_dataset)}")
+
+    for epoch in range(1, EPOCHS + 1):
+        train_sampler.set_epoch(epoch)
+        generator.train(); discriminator.train()
+        total_G, total_D = 0.0, 0.0
+
+        for batch_idx, (noisy, clean) in enumerate(train_loader):
+            if batch_idx == 0 and rank == 0:
+                logging.info(f"📦 Input shape: {noisy.shape}, Target shape: {clean.shape}")
+            noisy, clean = noisy.to(device).unsqueeze(1), clean.to(device).unsqueeze(1)
+            bs = noisy.size(0)
+
+            # === Train Discriminator ===
+            optimizer_D.zero_grad()
+            with autocast():
+                fake = generator(noisy)
+                pred_real = discriminator(clean)
+                pred_fake = discriminator(fake.detach())
+                loss_D = criterion_adv(pred_real, torch.ones_like(pred_real)) + \
+                         criterion_adv(pred_fake, torch.zeros_like(pred_fake))
+            scaler.scale(loss_D).backward()
+            scaler.step(optimizer_D)
+
+            # === Train Generator ===
+            optimizer_G.zero_grad()
+            with autocast():
+                fake = generator(noisy)
+                pred = discriminator(fake)
+                l1_loss = criterion_L1(fake, clean)
+                adv_loss = criterion_adv(pred, torch.ones_like(pred))
+
+                def logmel_to_linear_db(mel_db):
+                    power = (10.0 ** (mel_db.squeeze(1) / 10.0)).clamp(min=eps)
+                    power = power.permute(0, 2, 1)
+                    lin_power = torch.matmul(power, mel_pinv)
+                    lin_mag = torch.sqrt(lin_power.clamp(min=0.0)).permute(0, 2, 1)
+                    return lin_mag
+
+                stft_loss = 0.0
+                for i in range(bs):
+                    lin_fake = logmel_to_linear_db(fake[i:i+1])
+                    lin_clean = logmel_to_linear_db(clean[i:i+1])
+                    stft_loss += torch.mean(torch.abs(lin_fake - lin_clean))
+                stft_loss /= bs
+
+                loss_G = LAMBDA_L1 * l1_loss + LAMBDA_ADV * adv_loss + LAMBDA_STFT * stft_loss
+
+            scaler.scale(loss_G).backward()
+            scaler.step(optimizer_G)
+            scaler.update()
+
+            total_D += loss_D.item() * bs
+            total_G += loss_G.item() * bs
+
+        generator.eval()
+        val_loss = 0.0
+        with torch.no_grad():
+            for noisy, clean in val_loader:
+                noisy, clean = noisy.to(device).unsqueeze(1), clean.to(device).unsqueeze(1)
+                fake = generator(noisy)
+                val_loss += criterion_L1(fake, clean).item() * noisy.size(0)
+        val_loss /= len(val_dataset)
+
+        if rank == 0:
+            logging.info(f"Epoch {epoch} | G: {total_G/len(train_dataset):.4f} | D: {total_D/len(train_dataset):.4f} | Val L1: {val_loss:.4f}")
+
+            if val_loss < best_val_loss:
+                best_val_loss = val_loss
+                no_improve_epochs = 0
+                torch.save(generator.module.state_dict(), os.path.join(SAVE_DIR, "best_generator.pth"))
+                logging.info("✅ Saved best model")
+            else:
+                no_improve_epochs += 1
+                logging.info(f"⚠️ No improvement for {no_improve_epochs} epoch(s)")
+                if no_improve_epochs >= PATIENCE:
+                    logging.info("⏹ Early stopping triggered")
+                    break
+
+    cleanup()
+
+if __name__ == '__main__':
+    from torch.multiprocessing import spawn
+    available_gpus = list(range(torch.cuda.device_count()))
+    world_size = len(available_gpus)
+    if world_size < 1:
+        raise RuntimeError("No available GPUs found.")
+    spawn(train_worker, args=(world_size,), nprocs=world_size, join=True)
