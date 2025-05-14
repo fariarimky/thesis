@@ -101,6 +101,7 @@ class Generator(nn.Module):
         u1 = torch.cat((u1, x0), dim=1)
         u1 = self.relu(self.conv1(u1))         # [B, base, 80, T]
         out = self.conv_out(u1)                # [B, 1, 80, T]
+        out = torch.clamp(out, min=-80.0, max=25.0) # Add the clamping here
         return out
 
 class Discriminator(nn.Module):

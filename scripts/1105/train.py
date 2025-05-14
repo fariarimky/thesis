@@ -17,31 +17,32 @@ os.environ["CUDA_VISIBLE_DEVICES"] = "0,1,2,3,4,5,6,7,8"
 # ========== CONFIG ==========
 CLEAN_DIR = "/home/users0/haquefa/data/cv/mel/clean"
 NOISY_DIR = "/home/users0/haquefa/data/cv/mel/noisy"
-BATCH_SIZE = 64
+BATCH_SIZE = 32
 EPOCHS = 100
 PATIENCE = 10
 LR = 1e-4
 FIXED_LENGTH = 256
 SAMPLE_RATE = 16000
 SAVE_DIR = "/home/users0/haquefa/data/cv/checkpoints"
-LAMBDA_L1 = 100.0
-LAMBDA_ADV = 1.0
+LAMBDA_L1 = 10.0  # Reduced from 100.0 to avoid exploding loss
+LAMBDA_ADV = 0.1
 LAMBDA_STFT = 5.0
+
 
 def setup(rank, world_size):
     os.environ['MASTER_ADDR'] = 'localhost'
     os.environ['MASTER_PORT'] = '12355'
     dist.init_process_group("nccl", rank=rank, world_size=world_size)
 
+
 def cleanup():
     dist.destroy_process_group()
 
-def train_worker(rank, world_size):
 
+def train_worker(rank, world_size):
     torch.cuda.set_device(rank)
     device = torch.device("cuda", rank)
     setup(rank, world_size)
-
 
     os.makedirs(SAVE_DIR, exist_ok=True)
     logging.basicConfig(
@@ -75,9 +76,9 @@ def train_worker(rank, world_size):
     train_sampler = DistributedSampler(train_dataset, num_replicas=world_size, rank=rank)
     val_sampler = DistributedSampler(val_dataset, num_replicas=world_size, rank=rank, shuffle=False)
     train_loader = DataLoader(train_dataset, batch_size=BATCH_SIZE, sampler=train_sampler,
-                              shuffle=False, num_workers=16, persistent_workers=True)
+                                                 shuffle=False, num_workers=16, persistent_workers=True)
     val_loader = DataLoader(val_dataset, batch_size=BATCH_SIZE, sampler=val_sampler,
-                            shuffle=False, num_workers=8, persistent_workers=True)
+                                               shuffle=False, num_workers=8, persistent_workers=True)
 
     # ========== MODEL ==========
     generator = Generator().to(device)
@@ -85,8 +86,8 @@ def train_worker(rank, world_size):
     generator = DDP(generator, device_ids=[rank])
     discriminator = DDP(discriminator, device_ids=[rank])
 
-    optimizer_G = optim.Adam(generator.parameters(), lr=LR, betas=(0.5, 0.999))
-    optimizer_D = optim.Adam(discriminator.parameters(), lr=LR, betas=(0.5, 0.999))
+    optimizer_G = optim.Adam(generator.parameters(), lr=LR * 0.125, betas=(0.5, 0.999)) # Further reduced Generator LR
+    optimizer_D = optim.Adam(discriminator.parameters(), lr=LR * 0.125, betas=(0.5, 0.999))
     criterion_L1 = nn.L1Loss()
     criterion_adv = nn.BCEWithLogitsLoss()
     scaler = GradScaler()
@@ -108,55 +109,78 @@ def train_worker(rank, world_size):
     logging.info(f"🚀 Starting training | Rank: {rank} | World Size: {world_size} | Device: {device}")
     logging.info(f"🔢 Total samples: {total_size} | Train: {len(train_dataset)} | Val: {len(val_dataset)}")
 
+    disc_steps = 1  # Update Discriminator every 1 Generator step
+    gen_steps = 2  # Update Generator every 2 Discriminator steps
+    disc_iter = 0
+    gen_iter = 0
+
     for epoch in range(1, EPOCHS + 1):
         train_sampler.set_epoch(epoch)
-        generator.train(); discriminator.train()
+        generator.train();
+        discriminator.train()
         total_G, total_D = 0.0, 0.0
 
         for batch_idx, (noisy, clean) in enumerate(train_loader):
             if batch_idx == 0 and rank == 0:
                 logging.info(f"📦 Input shape: {noisy.shape}, Target shape: {clean.shape}")
             noisy, clean = noisy.to(device).unsqueeze(1), clean.to(device).unsqueeze(1)
+            if torch.isnan(noisy).any() or torch.isnan(clean).any():
+                logging.error("NaN detected in input data!")
+                continue  # Skip this batch
             bs = noisy.size(0)
 
             # === Train Discriminator ===
-            optimizer_D.zero_grad()
-            with autocast():
-                fake = generator(noisy)
-                pred_real = discriminator(clean)
-                pred_fake = discriminator(fake.detach())
-                loss_D = criterion_adv(pred_real, torch.ones_like(pred_real)) + \
-                         criterion_adv(pred_fake, torch.zeros_like(pred_fake))
-            scaler.scale(loss_D).backward()
-            scaler.step(optimizer_D)
+            if batch_idx % (gen_steps // disc_steps or 1) == 0:  # Update D
+                optimizer_D.zero_grad()
+                with autocast():
+                    fake = generator(noisy)
+                    pred_real = discriminator(clean)
+                    pred_fake = discriminator(fake.detach())
+                    loss_D = criterion_adv(pred_real, torch.ones_like(pred_real)) + \
+                             criterion_adv(pred_fake, torch.zeros_like(pred_fake))
+                if torch.isnan(loss_D):
+                    logging.error("NaN detected in D loss")
+                    break
+                scaler.scale(loss_D).backward()
+                torch.nn.utils.clip_grad_norm_(discriminator.parameters(), 1.0)
+                scaler.step(optimizer_D)
+                disc_iter += 1
 
             # === Train Generator ===
-            optimizer_G.zero_grad()
-            with autocast():
-                fake = generator(noisy)
-                pred = discriminator(fake)
-                l1_loss = criterion_L1(fake, clean)
-                adv_loss = criterion_adv(pred, torch.ones_like(pred))
+            if batch_idx % (disc_steps // gen_steps or 1) == 0:  # Update G
+                optimizer_G.zero_grad()
+                with autocast():
+                    fake = generator(noisy)
+                    pred = discriminator(fake)
+                    l1_loss = criterion_L1(fake, clean)
+                    adv_loss = criterion_adv(pred, torch.ones_like(pred))
 
-                def logmel_to_linear_db(mel_db):
-                    power = (10.0 ** (mel_db.squeeze(1) / 10.0)).clamp(min=eps)
-                    power = power.permute(0, 2, 1)
-                    lin_power = torch.matmul(power, mel_pinv)
-                    lin_mag = torch.sqrt(lin_power.clamp(min=0.0)).permute(0, 2, 1)
-                    return lin_mag
+                    def logmel_to_linear_db(mel_db):
+                        mel_db = mel_db.clamp(min=-80.0, max=25.0)  # Use the wider clamping range
+                        power = (10.0 ** (mel_db.squeeze(1) / 10.0)).clamp(min=1e-5)
+                        power = power.permute(0, 2, 1)
+                        lin_power = torch.matmul(power, mel_pinv)
+                        lin_mag = torch.sqrt(torch.clamp(lin_power, min=1e-5)).permute(0, 2, 1)
+                        return lin_mag
 
-                stft_loss = 0.0
-                for i in range(bs):
-                    lin_fake = logmel_to_linear_db(fake[i:i+1])
-                    lin_clean = logmel_to_linear_db(clean[i:i+1])
-                    stft_loss += torch.mean(torch.abs(lin_fake - lin_clean))
-                stft_loss /= bs
+                    stft_loss = 0.0
+                    for i in range(bs):
+                        lin_fake = logmel_to_linear_db(fake[i:i + 1])
+                        lin_clean = logmel_to_linear_db(clean[i:i + 1])
+                        stft_loss += torch.mean(torch.abs(lin_fake - lin_clean))
+                    stft_loss /= bs
 
-                loss_G = LAMBDA_L1 * l1_loss + LAMBDA_ADV * adv_loss + LAMBDA_STFT * stft_loss
+                    loss_G = LAMBDA_L1 * l1_loss + LAMBDA_ADV * adv_loss + LAMBDA_STFT * stft_loss
 
-            scaler.scale(loss_G).backward()
-            scaler.step(optimizer_G)
-            scaler.update()
+                if torch.isnan(loss_G):
+                    logging.error("NaN detected in G loss")
+                    break
+
+                scaler.scale(loss_G).backward()
+                torch.nn.utils.clip_grad_norm_(generator.parameters(), 1.0) # Reduce Generator gradient clipping
+                scaler.step(optimizer_G)
+                scaler.update()
+                gen_iter += 1
 
             total_D += loss_D.item() * bs
             total_G += loss_G.item() * bs
@@ -171,7 +195,8 @@ def train_worker(rank, world_size):
         val_loss /= len(val_dataset)
 
         if rank == 0:
-            logging.info(f"Epoch {epoch} | G: {total_G/len(train_dataset):.4f} | D: {total_D/len(train_dataset):.4f} | Val L1: {val_loss:.4f}")
+            logging.info(
+                f"Epoch {epoch} | G: {total_G / len(train_dataset):.4f} | D: {total_D / len(train_dataset):.4f} | Val L1: {val_loss:.4f}")
 
             if val_loss < best_val_loss:
                 best_val_loss = val_loss
@@ -185,10 +210,29 @@ def train_worker(rank, world_size):
                     logging.info("⏹ Early stopping triggered")
                     break
 
+    if rank == 0:
+        logging.info("🔍 Evaluating on test set using best generator...")
+        test_dataset = Subset(full_dataset, test_indices)
+        test_loader = DataLoader(test_dataset, batch_size=BATCH_SIZE, shuffle=False, num_workers=8,
+                                              persistent_workers=True)
+        generator_test = Generator().to(device)
+        generator_test.load_state_dict(torch.load(os.path.join(SAVE_DIR, "best_generator.pth"), map_location=device))
+        generator_test.eval()
+        test_loss = 0.0
+        with torch.no_grad():
+            for noisy, clean in test_loader:
+                noisy, clean = noisy.to(device).unsqueeze(1), clean.to(device).unsqueeze(1)
+                fake = generator_test(noisy)
+                test_loss += criterion_L1(fake, clean).item() * noisy.size(0)
+        test_loss /= len(test_dataset)
+        logging.info(f"📊 Final Test L1 Loss: {test_loss:.4f}")
+
     cleanup()
+
 
 if __name__ == '__main__':
     from torch.multiprocessing import spawn
+
     available_gpus = list(range(torch.cuda.device_count()))
     world_size = len(available_gpus)
     if world_size < 1:
