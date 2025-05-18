@@ -3,5 +3,5 @@
   <component name="Black">
     <option name="sdkName" value="Python 3.9" />
   </component>
-  <component name="ProjectRootManager" version="2" project-jdk-name="Remote Python 3.10.16 (sftp://haquefa@strauss.ims.uni-stuttgart.de:22/home/users0/haquefa/venv_310/bin/python3.10)" project-jdk-type="Python SDK" />
+  <component name="ProjectRootManager" version="2" project-jdk-name="Remote Python 3.10.17 (sftp://haquefa@nandu.ims.uni-stuttgart.de:22/mount/studenten/projects/haquefa/faria/nandu/venv/bin/python)" project-jdk-type="Python SDK" />
 </project>

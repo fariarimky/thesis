@@ -6,8 +6,8 @@ import torch.nn.functional as F
 from torch.nn.parallel import DistributedDataParallel as DDP
 from torch.utils.data import DataLoader
 from torch.utils.data.distributed import DistributedSampler
-from model_enhanced import UNetGenerator, Discriminator
-from dataset import WaveformDataset
+from scripts.model_enhanced import UNetGenerator, Discriminator
+from scripts.dataset import WaveformDataset
 from scripts.common.utils import extract_features
 from torch.cuda.amp import GradScaler, autocast
 

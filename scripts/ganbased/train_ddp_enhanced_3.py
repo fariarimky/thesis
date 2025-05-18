@@ -1,4 +1,5 @@
 import os
+os.environ['TF_CPP_MIN_LOG_LEVEL'] = '3'
 import torch
 import torch.distributed as dist
 import torch.nn.functional as F
@@ -7,23 +8,23 @@ from torch.cuda.amp import GradScaler, autocast
 from torch.nn.parallel import DistributedDataParallel as DDP
 from torch.utils.data import DataLoader
 from torch.utils.data.distributed import DistributedSampler
-from torch.utils.tensorboard import SummaryWriter
+#from torch.utils.tensorboard import SummaryWriter
 
 from scripts.dataset import WaveformDataset
 from scripts.model_enhanced import UNetGenerator, Discriminator
 from scripts.common.utils import print_system_time
 
 # Force usage of GPUs 4 to 8
-os.environ["CUDA_VISIBLE_DEVICES"] = "2,3,4,5,6,7,8"
+os.environ["CUDA_VISIBLE_DEVICES"] = "4,5,6,7,8"
 
 CONFIG = {
-    "noisy_dir": "/home/users0/haquefa/data/cv/links/train/noisy",
-    "clean_dir": "/home/users0/haquefa/data/cv/links/train/clean",
+    "noisy_dir": "/home/users0/haquefa/data/LibriSpeech/links/train/noisy",
+    "clean_dir": "/home/users0/haquefa/data/LibriSpeech/links/train/clean",
     "sample_rate": 16000,
     "max_length": 16000 * 5,
-    "batch_size":512,
-    "log_dir": "/home/users0/haquefa/thesis/logs/0305",
-    "checkpoint_dir": "/home/users0/haquefa/thesis/models/checkpoints/0305",
+    "batch_size":32,
+    "log_dir": "/home/users0/haquefa/thesis/logs/0505",
+    "checkpoint_dir": "/home/users0/haquefa/thesis/models/checkpoints/0505",
     "resume": True
 }
 
@@ -75,7 +76,7 @@ def train(rank, world_size):
     device = torch.device(f"cuda:{rank}")
     torch.cuda.set_device(device)
 
-    writer = SummaryWriter(log_dir=os.path.join(CONFIG['log_dir'], f"rank{rank}")) if rank == 0 else None
+    #writer = SummaryWriter(log_dir=os.path.join(CONFIG['log_dir'], f"rank{rank}")) if rank == 0 else None
 
     generator = DDP(UNetGenerator().to(device), device_ids=[rank])
     discriminator = DDP(Discriminator().to(device), device_ids=[rank])
@@ -113,14 +114,14 @@ def train(rank, world_size):
     val_sampler = DistributedSampler(val_dataset, num_replicas=world_size, rank=rank, shuffle=False)
 
     train_loader = DataLoader(train_dataset, batch_size=CONFIG["batch_size"], sampler=train_sampler,
-                              num_workers=4, pin_memory=True, persistent_workers=True)
+                              num_workers=12, pin_memory=True, persistent_workers=True)
     val_loader = DataLoader(val_dataset, batch_size=CONFIG["batch_size"], sampler=val_sampler,
-                            num_workers=4, pin_memory=True, persistent_workers=True)
+                            num_workers=12, pin_memory=True, persistent_workers=True)
 
     best_val_loss = float('inf')
 
     print(f"[Rank {rank}] Starting training loop")
-    for epoch in range(start_epoch, 20):
+    for epoch in range(start_epoch, 50):
         print_system_time()
         if rank == 0:
             print(f"[Epoch {epoch}] Starting...")
@@ -164,8 +165,8 @@ def train(rank, world_size):
             if i % 10 == 0 and rank == 0:
                 print(f"[Rank {rank}] Epoch {epoch} | Batch {i}/{len(train_loader)} | "
                       f"D Loss: {d_loss.item():.4f} | G Loss: {g_loss.item():.4f}")
-                writer.add_scalar("Loss/D", d_loss.item(), epoch * len(train_loader) + i)
-                writer.add_scalar("Loss/G", g_loss.item(), epoch * len(train_loader) + i)
+                #writer.add_scalar("Loss/D", d_loss.item(), epoch * len(train_loader) + i)
+                #writer.add_scalar("Loss/G", g_loss.item(), epoch * len(train_loader) + i)
 
         # --- Validation ---
         generator.eval()
@@ -200,12 +201,12 @@ def train(rank, world_size):
             print(f"[Rank 0] 💾 Checkpoint saved at epoch {epoch}")
             if val_loss < best_val_loss:
                 best_val_loss = val_loss
-                torch.save(generator.module.state_dict(), f"/home/users0/haquefa/thesis/models/gan/0305/best_generator_epoch_{epoch}.pth")
-                torch.save(discriminator.module.state_dict(), f"/home/users0/haquefa/thesis/models/gan/0305/best_discriminator_epoch_{epoch}.pth")
+                torch.save(generator.module.state_dict(), f"/home/users0/haquefa/thesis/models/gan/0505/best_generator_epoch_{epoch}.pth")
+                torch.save(discriminator.module.state_dict(), f"/home/users0/haquefa/thesis/models/gan/0505/best_discriminator_epoch_{epoch}.pth")
                 print(f"[Rank {rank}] ✅ New best model saved.")
 
-    if writer:
-        writer.close()
+    #if writer:
+    #    writer.close()
     print(f"[Rank {rank}] Training complete. Cleaning up...")
     cleanup()
 

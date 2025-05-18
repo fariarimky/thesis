@@ -65,12 +65,12 @@ def compare_audio_spectrograms(clean_wav, noisy_wav, enhanced_wav, save_path):
         plt.show()
 
 if __name__ == "__main__":
-    filename = "common_voice_en_111447"
+    filename = "common_voice_en_29717"
     # Replace with the actual paths to your audio files
     clean_audio_file = f'/home/users0/haquefa/data/cv/links/test/clean/{filename}.wav'
     noisy_audio_file = f'/home/users0/haquefa/data/cv/links/test/noisy/{filename}.wav'
-    enhanced_audio_file = f'/home/users0/haquefa/data/cv/3/enhanced_wavs/{filename}.wav'
-    save_path = f"/home/users0/haquefa/thesis/image/{filename}.png"
+    enhanced_audio_file = f'/home/users0/haquefa/data/cv/wav/denoised/{filename}.wav'
+    save_path = f"/home/users0/haquefa/thesis/image/{filename}_x.png"
     compare_audio_spectrograms(clean_audio_file, noisy_audio_file, enhanced_audio_file, save_path)
 
 

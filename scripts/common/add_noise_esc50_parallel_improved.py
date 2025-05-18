@@ -3,9 +3,8 @@ import glob
 import random
 import torch
 import torchaudio
-import numpy as np
+import multiprocessing
 from multiprocessing import Pool, cpu_count
-from pathlib import Path
 
 # Config
 ESC50_DIR = "/home/users0/haquefa/data/ESC-50-master/audio"
@@ -13,99 +12,88 @@ CLEAN_DIR = "/home/users0/haquefa/data/cv/wav/clean"
 NOISY_DIR = "/home/users0/haquefa/data/cv/wav/noisy_esc50_controlled"
 SAMPLE_RATE = 16000
 SNR_RANGE = (5, 15)  # More reasonable SNR range
-MAX_LENGTH = 48000  # 3 seconds at 16kHz
+
 
 device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 
-# Load and preprocess ESC-50 noises
-ESC_NOISE_FILES = []
-for file in glob.glob(os.path.join(ESC50_DIR, "*.wav")):
-    try:
-        wav, sr = torchaudio.load(file)
-        if sr != SAMPLE_RATE:
-            wav = torchaudio.functional.resample(wav, sr, SAMPLE_RATE)
-        if wav.shape[0] > 1:
-            wav = wav.mean(dim=0, keepdim=True)
-        ESC_NOISE_FILES.append(wav)
-    except:
-        continue
-
-print(f"Loaded {len(ESC_NOISE_FILES)} noise samples")
+# Load all ESC-50 noise file paths (lazy loading)
+ESC_NOISE_PATHS = glob.glob(os.path.join(ESC50_DIR, "*.wav"))
 
 
-def normalize_waveform(waveform):
+def load_and_resample(filepath, target_sr=16000):
+    """Load and resample audio (GPU-accelerated)"""
+    waveform, sr = torchaudio.load(filepath)
+    waveform = waveform.to(device)
+    if sr != target_sr:
+        waveform = torchaudio.functional.resample(waveform, sr, target_sr)
+    return waveform
+
+
+def normalize(waveform):
+    """Peak normalization to [-1, 1] (GPU-compatible)"""
     return waveform / (waveform.abs().max() + 1e-7)
 
 
-def calculate_rms(waveform):
-    return torch.sqrt(torch.mean(waveform ** 2))
-
-
 def mix_at_snr(clean, noise, snr_db):
-    clean_rms = calculate_rms(clean)
-    noise_rms = calculate_rms(noise)
+    """GPU-accelerated mixing with SNR control and normalization"""
+    # Ensure noise matches clean length
+    if noise.size(1) < clean.size(1):
+        noise = noise.repeat(1, (clean.size(1) // noise.size(1)) + 1)
+    noise = noise[:, :clean.size(1)]
 
+    # Normalize clean and noise individually (optional but recommended)
+    clean = normalize(clean)
+    noise = normalize(noise)
+
+    # Calculate scaling factor for desired SNR
+    clean_rms = torch.sqrt(torch.mean(clean ** 2))
+    noise_rms = torch.sqrt(torch.mean(noise ** 2))
     snr_linear = 10 ** (snr_db / 20)
-    desired_noise_rms = clean_rms / snr_linear
+    scale = (clean_rms / (noise_rms * snr_linear + 1e-7))
 
-    # Adjust noise to match desired RMS
-    noise = noise * (desired_noise_rms / (noise_rms + 1e-7))
-
-    # Mix signals
-    mixed = clean + noise
-
-    # Normalize to prevent clipping
-    mixed = normalize_waveform(mixed)
-    return mixed
+    # Mix and renormalize
+    noisy = clean + scale * noise
+    return normalize(noisy)
 
 
 def process_file(clean_path):
-    filename = Path(clean_path).name
+    filename = os.path.basename(clean_path)
     noisy_path = os.path.join(NOISY_DIR, filename)
 
     if os.path.exists(noisy_path):
-        return
+        return  # Skip existing files
 
     try:
-        # Load clean audio
-        clean, sr = torchaudio.load(clean_path)
-        if sr != SAMPLE_RATE:
-            clean = torchaudio.functional.resample(clean, sr, SAMPLE_RATE)
-        clean = clean.mean(dim=0, keepdim=True)  # to mono
+        # Load and preprocess clean audio (full length)
+        clean = load_and_resample(clean_path)
+        clean = clean.mean(dim=0, keepdim=True)  # Force mono
 
-        # Trim/pad to consistent length
-        if clean.shape[1] > MAX_LENGTH:
-            clean = clean[:, :MAX_LENGTH]
-        else:
-            pad_len = MAX_LENGTH - clean.shape[1]
-            clean = torch.nn.functional.pad(clean, (0, pad_len))
-
-        # Select and prepare noise
-        noise = random.choice(ESC_NOISE_FILES)
-        if noise.shape[1] < MAX_LENGTH:
-            noise = noise.repeat(1, (MAX_LENGTH // noise.shape[1]) + 1)
-        noise = noise[:, :MAX_LENGTH]
+        # Load random noise (full length)
+        noise_path = random.choice(ESC_NOISE_PATHS)
+        noise = load_and_resample(noise_path)
+        noise = noise.mean(dim=0, keepdim=True)  # Force mono
 
         # Mix at random SNR
         snr_db = random.uniform(*SNR_RANGE)
         noisy = mix_at_snr(clean, noise, snr_db)
 
-        # Save
+        # Save (move to CPU first)
         torchaudio.save(noisy_path, noisy.cpu(), SAMPLE_RATE)
-        print(f"Processed {filename} at SNR: {snr_db:.1f}dB")
+        print(f"Processed {filename} (SNR: {snr_db:.1f} dB)")
     except Exception as e:
         print(f"Error processing {filename}: {str(e)}")
 
 
 def main():
     os.makedirs(NOISY_DIR, exist_ok=True)
-    clean_files = [os.path.join(CLEAN_DIR, f) for f in os.listdir(CLEAN_DIR) if f.endswith('.wav')]
+    clean_files = glob.glob(os.path.join(CLEAN_DIR, "*.wav"))
 
-    print(f"Processing {len(clean_files)} files with {cpu_count()} workers...")
-    with Pool(cpu_count()) as pool:
+    # Use fewer workers to avoid GPU memory issues
+    num_workers = min(32, cpu_count())
+    with Pool(num_workers) as pool:
         pool.map(process_file, clean_files)
 
 
 if __name__ == "__main__":
-    torchaudio.set_audio_backend("sox_io")
+    multiprocessing.set_start_method("spawn")  # Required for CUDA + multiprocessing
     main()
