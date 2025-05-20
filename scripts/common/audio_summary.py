@@ -98,4 +98,4 @@ def getSummary(source):
     print(df.describe(include='all'))
 
 if __name__ == "__main__":
-    getSummary("ls")  # Change to 'cv', 'esc50', or 'ls' as needed
+    getSummary("cv")  # Change to 'cv', 'esc50', or 'ls' as needed
