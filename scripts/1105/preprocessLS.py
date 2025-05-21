@@ -15,14 +15,14 @@ CHUNK_SEC = 3
 CHUNK_SAMPLES = CHUNK_SEC * SAMPLE_RATE
 SNR_RANGE = (5, 15)
 BATCH_SIZE = 256
-TEST_SAMPLE = 5
+#TEST_SAMPLE = 5
 MIN_FILE_SIZE = 10 * 1024  # 10KB
 ENERGY_THRESHOLD = 1e-4  # Filter out silent chunks
 
 # Paths
 MP3_DIR = "/home/users0/haquefa/data/LibriSpeech/mp3"
 ESC50_DIR = "/home/users0/haquefa/data/ESC-50-master/audio"
-OUTPUT_DIR = "/home/users0/haquefa/data/LibriSpeech/test"
+OUTPUT_DIR = "/home/users0/haquefa/data/LibriSpeech"
 
 # Initialize logging
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
@@ -195,7 +195,7 @@ if __name__ == "__main__":
     mp3_files = glob.glob(os.path.join(MP3_DIR, "**/*.mp3"), recursive=True)
     logging.info(f"Found {len(mp3_files)} MP3 files")
 
-    mp3_files = mp3_files[:TEST_SAMPLE]  # Testing with a subset
+    #mp3_files = mp3_files[:TEST_SAMPLE]  # Testing with a subset
 
     world_size = torch.cuda.device_count()
     if world_size > 1:
