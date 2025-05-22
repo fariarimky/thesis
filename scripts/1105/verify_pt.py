@@ -7,7 +7,8 @@ import matplotlib.pyplot as plt
 import json
 
 # ==== CONFIG ====
-PT_PATH = Path("/home/users0/haquefa/data/LibriSpeech/test/mel/combined/135216.pt")
+#PT_PATH = Path("/home/users0/haquefa/data/LibriSpeech/test/mel/combined/135216.pt")
+PT_PATH = Path("/home/users0/haquefa/data/cv/mel/combined/common_voice_en_219504.pt")
 HIFIGAN_CKPT = "/home/users0/haquefa/thesis/hifi_gan/g_02500000"
 HIFIGAN_CONFIG = "/home/users0/haquefa/thesis/hifi_gan/config.json"
 OUTPUT_WAV = "/home/users0/haquefa/data/LibriSpeech/test/mel/combined/reconstructed.wav"
