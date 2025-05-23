@@ -61,8 +61,8 @@ class Generator(nn.Module):
         # Bottleneck attention
         self.attn = SelfAttention2d(base_channels*16)
         # Decoder (upsampling path)
-        self.up4 = nn.ConvTranspose2d(base_channels*16, base_channels*8, kernel_size=4, stride=2, padding=1)
-        self.up3 = nn.ConvTranspose2d(base_channels*8, base_channels*4, kernel_size=4, stride=2, padding=1)
+        self.up4 = nn.ConvTranspose2d(base_channels*16, base_channels*8, kernel_size=4, stride=2, padding=1, output_padding=(0, 1))
+        self.up3 = nn.ConvTranspose2d(base_channels*8, base_channels*4, kernel_size=4, stride=2, padding=1, output_padding=(0, 1))
         self.up2 = nn.ConvTranspose2d(base_channels*4, base_channels*2, kernel_size=4, stride=2, padding=1)
         self.up1 = nn.ConvTranspose2d(base_channels*2, base_channels, kernel_size=4, stride=2, padding=1)
         # Convolutions after skip concatenations to refine features

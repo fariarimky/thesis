@@ -11,13 +11,13 @@ from dataset import CombinedMelDataset, create_splits
 from model import Generator, Discriminator
 
 # ======== CONFIG ========
-COMBINED_DIR = "/home/users0/haquefa/data/cv/mel/combined"
-BATCH_SIZE = 64
+COMBINED_DIR = "/home/users0/haquefa/data/LibriSpeech/mel/combined"
+BATCH_SIZE = 256
 FIXED_LENGTH = 188  # 3s chunks: (16000 * 3) / 256 = 187.5 → 188 frames
 EPOCHS = 100
 PATIENCE = 10
 BASE_LR = 2e-4
-SAVE_DIR = "/home/users0/haquefa/data/cv/checkpoints"
+SAVE_DIR = "/home/users0/haquefa/data/LibriSpeech/checkpoints"
 LAMBDA_L1 = 100  # Weight for L1 loss
 LAMBDA_ADV = 1  # Weight for adversarial loss
 
@@ -60,7 +60,7 @@ class Trainer:
             Subset(full_dataset, self.train_indices),
             batch_size=BATCH_SIZE,
             sampler=DistributedSampler(Subset(full_dataset, self.train_indices)),
-            num_workers=8,
+            num_workers=32,
             pin_memory=True,
             persistent_workers=True
         )
@@ -68,7 +68,7 @@ class Trainer:
             Subset(full_dataset, self.val_indices),
             batch_size=BATCH_SIZE,
             shuffle=False,
-            num_workers=4,
+            num_workers=16,
             pin_memory=True
         )
 
