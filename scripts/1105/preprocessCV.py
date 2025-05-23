@@ -19,9 +19,10 @@ MIN_FILE_SIZE = 10 * 1024  # 10KB
 ENERGY_THRESHOLD = 1e-4  # Filter out silent chunks
 
 # Paths
-MP3_DIR = "/home/users0/haquefa/data/cv/en/clips"
+MP3_DIR = "/home/users0/haquefa/data/test/cv/en/clips"
 ESC50_DIR = "/home/users0/haquefa/data/ESC-50-master/audio"
-OUTPUT_DIR = "/home/users0/haquefa/data/cv"
+OUTPUT_DIR = "/home/users0/haquefa/data/test/cv"
+WAV_OUTPUT_DIR = "/home/users0/haquefa/data/test/cv/wav"
 TSV_PATH = "/home/users0/haquefa/data/cv/en/validated.tsv"
 
 # Initialize logging
@@ -42,6 +43,9 @@ class AudioProcessor:
         self.esc_noises = []
         self._load_noises()
         self.batch_size = BATCH_SIZE
+
+        os.makedirs(f"{WAV_OUTPUT_DIR}/clean", exist_ok=True)
+        os.makedirs(f"{WAV_OUTPUT_DIR}/noisy", exist_ok=True)
 
     def _load_noises(self):
         """Pre-load ESC-50 noises"""
@@ -95,7 +99,8 @@ class AudioProcessor:
                 all_clean_audio = []
                 all_noisy_audio = []
 
-                # Process in batches
+                base = os.path.splitext(os.path.basename(path))[0]
+
                 for i in range(0, num_chunks, self.batch_size):
                     batch = chunks[i:i + self.batch_size].clone()
                     energy = batch.abs().mean(dim=1)
@@ -114,7 +119,14 @@ class AudioProcessor:
                         clean_mel = torch.log10(self.mel_fn(batch) + 1e-7).half() * 10
                         noisy_mel = torch.log10(self.mel_fn(noisy_batch) + 1e-7).half() * 10
 
-                    # Accumulate
+                    for j in range(batch.size(0)):
+                        clean_chunk = batch[j].cpu()
+                        noisy_chunk = noisy_batch[j].cpu()
+                        clean_path = f"{WAV_OUTPUT_DIR}/clean/{base}_chunk{j}.wav"
+                        noisy_path = f"{WAV_OUTPUT_DIR}/noisy/{base}_chunk{j}.wav"
+                        torchaudio.save(clean_path, clean_chunk.unsqueeze(0), SAMPLE_RATE)
+                        torchaudio.save(noisy_path, noisy_chunk.unsqueeze(0), SAMPLE_RATE)
+
                     all_clean_mel.append(clean_mel.cpu())
                     all_noisy_mel.append(noisy_mel.cpu())
                     all_clean_audio.append(batch.cpu())
@@ -216,7 +228,8 @@ if __name__ == "__main__":
     else:
         logging.info(f"failed to create {OUTPUT_DIR}/mel/combined")
     # Get MP3 files
-    mp3_files = get_mp3_files_from_validated(TSV_PATH, MP3_DIR)
+    #mp3_files = get_mp3_files_from_validated(TSV_PATH, MP3_DIR)
+    mp3_files = glob.glob(os.path.join(MP3_DIR, "**/*.mp3"), recursive=True)
     logging.info(f"Found {len(mp3_files)} MP3 files")
 
     # Launch distributed workers
