@@ -3,9 +3,14 @@ import torch
 from torch.utils.data import Dataset
 from sklearn.model_selection import train_test_split
 
+DEBUG = True
+def debug_print(*args):
+    if DEBUG:
+        print(*args)
 
 class CombinedMelDataset(Dataset):
     def __init__(self, combined_dir, fixed_length=188):
+        debug_print(f"[Dataset] Initializing from directory: {combined_dir}")
         self.combined_dir = combined_dir
         self.fixed_length = fixed_length
         self.file_chunks = []
@@ -15,11 +20,15 @@ class CombinedMelDataset(Dataset):
         for fname in sorted(os.listdir(combined_dir)):
             if fname.endswith('.pt'):
                 file_path = os.path.join(combined_dir, fname)
-                data = torch.load(file_path)
-                num_chunks = data["clean_mel"].shape[0]
-                self.file_chunks.append((fname, num_chunks))
-                for c_idx in range(num_chunks):
-                    self.index_map.append((fname, c_idx))
+                try:
+                    data = torch.load(file_path)
+                    num_chunks = data["clean_mel"].shape[0]
+                    self.file_chunks.append((fname, num_chunks))
+                    for c_idx in range(num_chunks):
+                        self.index_map.append((fname, c_idx))
+                    debug_print(f"[Dataset] Loaded {fname} with {num_chunks} chunks")
+                except Exception as e:
+                    debug_print(f"[Dataset] Failed to load {file_path}: {e}")
 
     def __len__(self):
         return len(self.index_map)
@@ -55,6 +64,7 @@ class CombinedMelDataset(Dataset):
 
 def create_splits(combined_dir, test_size=0.2, val_size=0.1):
     """Split at file level while preserving chunk relationships"""
+    debug_print(f"[Dataset] Creating train/val/test splits from: {combined_dir}")
     all_files = sorted([f for f in os.listdir(combined_dir) if f.endswith('.pt')])
     train_files, test_val_files = train_test_split(
         all_files,
@@ -66,4 +76,5 @@ def create_splits(combined_dir, test_size=0.2, val_size=0.1):
         test_size=val_size / (test_size + val_size),
         random_state=42
     )
+    debug_print(f"[Dataset] Split into {len(train_files)} train, {len(val_files)} val, {len(test_files)} test")
     return train_files, val_files, test_files

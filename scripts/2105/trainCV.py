@@ -20,17 +20,23 @@ BASE_LR = 2e-4
 SAVE_DIR = "/home/users0/haquefa/data/cv/checkpoints"
 LAMBDA_L1 = 100  # Weight for L1 loss
 LAMBDA_ADV = 1  # Weight for adversarial loss
+DEBUG = True
 
 
+def debug_print(*args):
+    if DEBUG:
+        print(*args)
 # ======== INITIALIZATION ========
 def setup(rank, world_size):
     os.environ['MASTER_ADDR'] = 'localhost'
     os.environ['MASTER_PORT'] = '12355'
+    debug_print(f"[Rank {rank}] Initializing process group")
     dist.init_process_group("nccl", rank=rank, world_size=world_size)
     torch.cuda.set_device(rank)
 
 
 def cleanup():
+    debug_print(f"Cleaning up process group")
     dist.destroy_process_group()
 
 
@@ -42,10 +48,12 @@ class Trainer:
         self.device = torch.device(f"cuda:{rank}")
 
         # Initialize dataset and splits
+        debug_print(f"[Rank {self.rank}] Initialize dataset and splits")
         full_dataset = CombinedMelDataset(COMBINED_DIR)
         train_files, val_files, _ = create_splits(COMBINED_DIR)
 
         # Create index-based subsets
+        debug_print(f"[Rank {self.rank}] Create index-based subsets")
         self.train_indices = [
             idx for idx, (fname, _) in enumerate(full_dataset.index_map)
             if fname in train_files
@@ -56,33 +64,38 @@ class Trainer:
         ]
 
         # Data loaders
+        debug_print(f"[Rank {self.rank}] create DataLoaders")
         self.train_loader = DataLoader(
             Subset(full_dataset, self.train_indices),
             batch_size=BATCH_SIZE,
             sampler=DistributedSampler(Subset(full_dataset, self.train_indices)),
-            num_workers=8,
+            num_workers=2,  # reduce from 8 to 2 for stability
             pin_memory=True,
             persistent_workers=True
         )
+        debug_print(f"[Rank {self.rank}] train_loader created")
         self.val_loader = DataLoader(
             Subset(full_dataset, self.val_indices),
             batch_size=BATCH_SIZE,
             shuffle=False,
-            num_workers=4,
+            num_workers=2,
             pin_memory=True
         )
+        debug_print(f"[Rank {self.rank}] val_loader created")
 
         # Models
         self.G = Generator().to(self.device)
         self.D = Discriminator().to(self.device)
         self.G = DDP(self.G, device_ids=[rank])
         self.D = DDP(self.D, device_ids=[rank])
+        debug_print(f"[Rank {self.rank}] Models created")
 
         # Optimization
         self.opt_G = torch.optim.Adam(self.G.parameters(), lr=BASE_LR, betas=(0.5, 0.999))
         self.opt_D = torch.optim.Adam(self.D.parameters(), lr=BASE_LR, betas=(0.5, 0.999))
         self.criterion_L1 = nn.L1Loss()
         self.criterion_adv = nn.BCEWithLogitsLoss()
+        debug_print(f"[Rank {self.rank}] Optimization done")
 
         # Logging
         if rank == 0:
@@ -165,6 +178,7 @@ class Trainer:
         no_improve = 0
 
         for epoch in range(1, EPOCHS + 1):
+            debug_print(f"[Rank {self.rank}] Starting epoch {epoch}")
             self.train_loader.sampler.set_epoch(epoch)
             self.G.train()
             self.D.train()
@@ -172,6 +186,7 @@ class Trainer:
             total_D, total_G, total_L1 = 0.0, 0.0, 0.0
 
             for batch_idx, (noisy, clean) in enumerate(self.train_loader):
+                debug_print(f"[Rank {self.rank}] Processing batch {batch_idx}")
                 noisy = noisy.to(self.device, non_blocking=True)
                 clean = clean.to(self.device, non_blocking=True)
 
