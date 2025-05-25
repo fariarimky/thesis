@@ -10,9 +10,35 @@ from torch.utils.data import DataLoader, Subset, DistributedSampler
 from dataset import CombinedMelDataset, create_splits
 from model import Generator, Discriminator
 
+# ========== ENVIRONMENT FIXES ==========
+# Reduce GPU fragmentation and prevent silent OOM
+os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "max_split_size_mb:32"
+
+# Optional: further restrict initial allocation size
+# os.environ["TORCH_CUDA_ALLOC_RETRY"] = "0"
+
+# For NCCL stability in NFS or slow interconnect environments
+os.environ["NCCL_IB_DISABLE"] = "1"                      # Disable InfiniBand
+os.environ["NCCL_P2P_DISABLE"] = "1"                     # Disable point-to-point
+os.environ["NCCL_ASYNC_ERROR_HANDLING"] = "1"           # Enable async error handling
+os.environ["NCCL_DEBUG"] = "INFO"
+
+# Optional: Increase NCCL timeout (seconds)
+os.environ["NCCL_TIMEOUT"] = "1200"  # 20 minutes
+
+# Avoid running NCCL watchdog on slow disks
+os.environ["NCCL_NET_GDR_LEVEL"] = "0"
+
+# Enable cudnn autotuner for optimized kernels
+torch.backends.cudnn.benchmark = True
+
+# Enable TF32 for better performance if model supports it
+torch.backends.cuda.matmul.allow_tf32 = True
+torch.backends.cudnn.allow_tf32 = True
+
 # ======== CONFIG ========
 COMBINED_DIR = "/home/users0/haquefa/data/LibriSpeech/mel/combined"
-BATCH_SIZE = 256
+BATCH_SIZE = 32
 FIXED_LENGTH = 188  # 3s chunks: (16000 * 3) / 256 = 187.5 → 188 frames
 EPOCHS = 100
 PATIENCE = 10
@@ -20,18 +46,28 @@ BASE_LR = 2e-4
 SAVE_DIR = "/home/users0/haquefa/data/LibriSpeech/checkpoints"
 LAMBDA_L1 = 100  # Weight for L1 loss
 LAMBDA_ADV = 1  # Weight for adversarial loss
+DEBUG = True
 
 
+def debug_print(*args):
+    if DEBUG:
+        print(*args)
 # ======== INITIALIZATION ========
 def setup(rank, world_size):
     os.environ['MASTER_ADDR'] = 'localhost'
     os.environ['MASTER_PORT'] = '12355'
+    debug_print(f"[Rank {rank}] Initializing process group")
     dist.init_process_group("nccl", rank=rank, world_size=world_size)
     torch.cuda.set_device(rank)
 
-
 def cleanup():
-    dist.destroy_process_group()
+    if dist.is_initialized():
+        try:
+            debug_print(f"Cleaning up process group")
+            torch.cuda.empty_cache()
+            dist.destroy_process_group()
+        except Exception as e:
+            print(f"Cleanup failed: {e}")
 
 
 # ======== TRAINING WORKER ========
@@ -42,10 +78,12 @@ class Trainer:
         self.device = torch.device(f"cuda:{rank}")
 
         # Initialize dataset and splits
+        debug_print(f"[Rank {self.rank}] Initialize dataset and splits")
         full_dataset = CombinedMelDataset(COMBINED_DIR)
         train_files, val_files, _ = create_splits(COMBINED_DIR)
 
         # Create index-based subsets
+        debug_print(f"[Rank {self.rank}] Create index-based subsets")
         self.train_indices = [
             idx for idx, (fname, _) in enumerate(full_dataset.index_map)
             if fname in train_files
@@ -56,33 +94,38 @@ class Trainer:
         ]
 
         # Data loaders
+        debug_print(f"[Rank {self.rank}] create DataLoaders")
         self.train_loader = DataLoader(
             Subset(full_dataset, self.train_indices),
             batch_size=BATCH_SIZE,
             sampler=DistributedSampler(Subset(full_dataset, self.train_indices)),
-            num_workers=32,
+            num_workers=2,
             pin_memory=True,
             persistent_workers=True
         )
+        debug_print(f"[Rank {self.rank}] train_loader created")
         self.val_loader = DataLoader(
             Subset(full_dataset, self.val_indices),
             batch_size=BATCH_SIZE,
             shuffle=False,
-            num_workers=16,
+            num_workers=2,
             pin_memory=True
         )
+        debug_print(f"[Rank {self.rank}] val_loader created")
 
         # Models
         self.G = Generator().to(self.device)
         self.D = Discriminator().to(self.device)
         self.G = DDP(self.G, device_ids=[rank])
         self.D = DDP(self.D, device_ids=[rank])
+        debug_print(f"[Rank {self.rank}] Models created")
 
         # Optimization
         self.opt_G = torch.optim.Adam(self.G.parameters(), lr=BASE_LR, betas=(0.5, 0.999))
         self.opt_D = torch.optim.Adam(self.D.parameters(), lr=BASE_LR, betas=(0.5, 0.999))
         self.criterion_L1 = nn.L1Loss()
         self.criterion_adv = nn.BCEWithLogitsLoss()
+        debug_print(f"[Rank {self.rank}] Optimization done")
 
         # Logging
         if rank == 0:
@@ -119,6 +162,7 @@ class Trainer:
 
     def _train_step(self, noisy, clean):
         # Discriminator step
+        debug_print(f"[Rank {self.rank}] Discriminator step")
         self.opt_D.zero_grad()
         with torch.enable_grad():
             fake = self.G(noisy)
@@ -132,6 +176,7 @@ class Trainer:
         self.opt_D.step()
 
         # Generator step
+        debug_print(f"[Rank {self.rank}] Generator step")
         self.opt_G.zero_grad()
         with torch.enable_grad():
             fake = self.G(noisy)
@@ -146,6 +191,7 @@ class Trainer:
         return loss_D.item(), loss_G.item(), loss_G_L1.item()
 
     def _validate(self):
+        debug_print(f"[Rank {self.rank}] _validate")
         self.G.eval()
         total_loss = 0.0
         with torch.no_grad():
@@ -165,6 +211,7 @@ class Trainer:
         no_improve = 0
 
         for epoch in range(1, EPOCHS + 1):
+            debug_print(f"[Rank {self.rank}] Starting epoch {epoch}")
             self.train_loader.sampler.set_epoch(epoch)
             self.G.train()
             self.D.train()
@@ -172,6 +219,7 @@ class Trainer:
             total_D, total_G, total_L1 = 0.0, 0.0, 0.0
 
             for batch_idx, (noisy, clean) in enumerate(self.train_loader):
+                debug_print(f"[Rank {self.rank}] Processing batch {batch_idx}")
                 noisy = noisy.to(self.device, non_blocking=True)
                 clean = clean.to(self.device, non_blocking=True)
 
@@ -210,7 +258,7 @@ class Trainer:
                     if no_improve >= PATIENCE:
                         logging.info("Early stopping triggered")
                         return
-
+            cleanup()
 
 def main(rank, world_size):
     setup(rank, world_size)
@@ -226,3 +274,6 @@ def main(rank, world_size):
 if __name__ == "__main__":
     world_size = torch.cuda.device_count()
     mp.spawn(main, args=(world_size,), nprocs=world_size, join=True)
+    # ========== OPTIONAL DEBUGGING ==========
+    # Log memory
+    debug_print(torch.cuda.memory_summary())
