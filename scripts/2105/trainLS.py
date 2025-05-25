@@ -10,9 +10,35 @@ from torch.utils.data import DataLoader, Subset, DistributedSampler
 from dataset import CombinedMelDataset, create_splits
 from model import Generator, Discriminator
 
+# ========== ENVIRONMENT FIXES ==========
+# Reduce GPU fragmentation and prevent silent OOM
+os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "max_split_size_mb:32"
+
+# Optional: further restrict initial allocation size
+# os.environ["TORCH_CUDA_ALLOC_RETRY"] = "0"
+
+# For NCCL stability in NFS or slow interconnect environments
+os.environ["NCCL_IB_DISABLE"] = "1"                      # Disable InfiniBand
+os.environ["NCCL_P2P_DISABLE"] = "1"                     # Disable point-to-point
+os.environ["NCCL_ASYNC_ERROR_HANDLING"] = "1"           # Enable async error handling
+os.environ["NCCL_DEBUG"] = "INFO"
+
+# Optional: Increase NCCL timeout (seconds)
+os.environ["NCCL_TIMEOUT"] = "1200"  # 20 minutes
+
+# Avoid running NCCL watchdog on slow disks
+os.environ["NCCL_NET_GDR_LEVEL"] = "0"
+
+# Enable cudnn autotuner for optimized kernels
+torch.backends.cudnn.benchmark = True
+
+# Enable TF32 for better performance if model supports it
+torch.backends.cuda.matmul.allow_tf32 = True
+torch.backends.cudnn.allow_tf32 = True
+
 # ======== CONFIG ========
 COMBINED_DIR = "/home/users0/haquefa/data/LibriSpeech/mel/combined"
-BATCH_SIZE = 256
+BATCH_SIZE = 32
 FIXED_LENGTH = 188  # 3s chunks: (16000 * 3) / 256 = 187.5 → 188 frames
 EPOCHS = 100
 PATIENCE = 10
@@ -34,10 +60,14 @@ def setup(rank, world_size):
     dist.init_process_group("nccl", rank=rank, world_size=world_size)
     torch.cuda.set_device(rank)
 
-
 def cleanup():
-    debug_print(f"Cleaning up process group")
-    dist.destroy_process_group()
+    if dist.is_initialized():
+        try:
+            debug_print(f"Cleaning up process group")
+            torch.cuda.empty_cache()
+            dist.destroy_process_group()
+        except Exception as e:
+            print(f"Cleanup failed: {e}")
 
 
 # ======== TRAINING WORKER ========
@@ -228,7 +258,7 @@ class Trainer:
                     if no_improve >= PATIENCE:
                         logging.info("Early stopping triggered")
                         return
-
+            cleanup()
 
 def main(rank, world_size):
     setup(rank, world_size)
@@ -244,3 +274,6 @@ def main(rank, world_size):
 if __name__ == "__main__":
     world_size = torch.cuda.device_count()
     mp.spawn(main, args=(world_size,), nprocs=world_size, join=True)
+    # ========== OPTIONAL DEBUGGING ==========
+    # Log memory
+    debug_print(torch.cuda.memory_summary())
