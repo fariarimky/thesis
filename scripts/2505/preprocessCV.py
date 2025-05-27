@@ -69,12 +69,6 @@ class AudioProcessor:
         scales = (torch.norm(clean_batch, dim=1) / (10 ** (snrs / 20))) / (torch.norm(noise_batch, dim=1) + 1e-7)
         return torch.clamp(clean_batch + scales.view(-1, 1) * noise_batch, -1.0, 1.0)
 
-    def _save_wav(self, audio_tensor, output_path):
-        """Save audio tensor as WAV file"""
-        if audio_tensor.dim() == 1:
-            audio_tensor = audio_tensor.unsqueeze(0)
-        torchaudio.save(output_path, audio_tensor, SAMPLE_RATE)
-
     def _save_mel_pair(self, clean_mel, noisy_mel, output_path):
         """Save clean and noisy mel pair together"""
         torch.save({
@@ -85,10 +79,18 @@ class AudioProcessor:
     def process(self, mp3_paths):
         """Process files in batches and save once per file"""
         results = []
+        skipped = 0
+        processed = 0
 
         for path in mp3_paths:
             try:
-                # Load and split into chunks
+                base_name = os.path.splitext(os.path.basename(path))[0]
+                test_mel_path = f"{OUTPUT_DIR}/mel_pairs/{base_name}_0.pt"
+                if os.path.exists(test_mel_path):
+                    logging.info(f"⏩ Skipping {base_name}, already processed")
+                    skipped += 1
+                    continue
+
                 wav, sr = torchaudio.load(path)
                 wav = torchaudio.functional.resample(wav.mean(dim=0), orig_freq=sr, new_freq=SAMPLE_RATE)
 
@@ -99,10 +101,6 @@ class AudioProcessor:
                 chunks = wav.unfold(0, CHUNK_SAMPLES, CHUNK_SAMPLES).clone().to(self.device)
                 num_chunks = chunks.size(0)
 
-                # Create output directories
-                base_name = os.path.splitext(os.path.basename(path))[0]
-                os.makedirs(f"{OUTPUT_DIR}/clean_voice", exist_ok=True)
-                os.makedirs(f"{OUTPUT_DIR}/noisy_voice", exist_ok=True)
                 os.makedirs(f"{OUTPUT_DIR}/mel_pairs", exist_ok=True)
 
                 # Process in batches
@@ -126,15 +124,11 @@ class AudioProcessor:
                     # Save each chunk individually
                     for j in range(batch.size(0)):
                         chunk_idx = i + j
-
-                        # Save audio as WAV
-                        clean_path = f"{OUTPUT_DIR}/clean_voice/{base_name}_{chunk_idx}.wav"
-                        noisy_path = f"{OUTPUT_DIR}/noisy_voice/{base_name}_{chunk_idx}.wav"
-                        self._save_wav(batch[j].cpu(), clean_path)
-                        self._save_wav(noisy_batch[j].cpu(), noisy_path)
-
-                        # Save mel pair as PT
                         mel_path = f"{OUTPUT_DIR}/mel_pairs/{base_name}_{chunk_idx}.pt"
+
+                        if os.path.exists(mel_path):
+                            continue
+
                         self._save_mel_pair(
                             clean_mel[j].cpu(),
                             noisy_mel[j].cpu(),
@@ -145,6 +139,7 @@ class AudioProcessor:
                     del batch, noisy_batch, clean_mel, noisy_mel
                     torch.cuda.empty_cache()
 
+                processed += 1
                 results.append(f"\u2705 {os.path.basename(path)}: {num_chunks} chunks processed")
 
             except Exception as e:
@@ -194,17 +189,12 @@ def get_mp3_files_from_validated(tsv_path, mp3_dir):
 if __name__ == "__main__":
     logging.info(f"Start")
 
-    # Create all necessary output directories
-    os.makedirs(f"{OUTPUT_DIR}/clean_voice", exist_ok=True)
-    os.makedirs(f"{OUTPUT_DIR}/noisy_voice", exist_ok=True)
     os.makedirs(f"{OUTPUT_DIR}/mel_pairs", exist_ok=True)
 
-    # Verify directory creation
-    for dir_type in ["clean_voice", "noisy_voice", "mel_pairs"]:
-        if os.path.exists(f"{OUTPUT_DIR}/{dir_type}"):
-            logging.info(f"Created directory: {OUTPUT_DIR}/{dir_type}")
-        else:
-            logging.error(f"Failed to create directory: {OUTPUT_DIR}/{dir_type}")
+    if os.path.exists(f"{OUTPUT_DIR}/mel_pairs"):
+        logging.info(f"Created directory: {OUTPUT_DIR}/mel_pairs")
+    else:
+        logging.error(f"Failed to create directory: {OUTPUT_DIR}/mel_pairs")
 
     # Get MP3 files
     mp3_files = get_mp3_files_from_validated(TSV_PATH, MP3_DIR)
