@@ -39,7 +39,7 @@ def clean_invalid_pt_files(folder):
 
 if __name__ == "__main__":
     folders = [
-        "/home/users0/haquefa/data/cv/mel/combined"
+        "/home/users0/haquefa/data/cv/split/train/mel"
     ]
 
     for folder in folders:
