@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import datetime
 import os
 import logging
 import torch
@@ -28,7 +29,10 @@ os.environ["NCCL_TIMEOUT"] = "1200"  # 20 minutes
 
 # Avoid running NCCL watchdog on slow disks
 os.environ["NCCL_NET_GDR_LEVEL"] = "0"
-
+os.environ["NCCL_IB_HCA"] = "mlx5"  # For Mellanox devices
+os.environ["NCCL_SOCKET_NTHREADS"] = "4"
+os.environ["NCCL_NSOCKS_PERTHREAD"] = "4"
+os.environ["NCCL_BUFFSIZE"] = "524288"     # Larger buffer size
 # Enable cudnn autotuner for optimized kernels
 torch.backends.cudnn.benchmark = True
 
@@ -57,7 +61,17 @@ def setup(rank, world_size):
     os.environ['MASTER_ADDR'] = 'localhost'
     os.environ['MASTER_PORT'] = '12355'
     debug_print(f"[Rank {rank}] Initializing process group")
-    dist.init_process_group("nccl", rank=rank, world_size=world_size)
+    # Add these timeout settings
+    os.environ["NCCL_BLOCKING_WAIT"] = "1"
+    os.environ["NCCL_ASYNC_ERROR_HANDLING"] = "1"
+
+    # Initialize with timeout
+    torch.distributed.init_process_group(
+        "nccl",
+        rank=rank,
+        world_size=world_size,
+        timeout=datetime.timedelta(seconds=60)
+    )
     torch.cuda.set_device(rank)
 
 def cleanup():

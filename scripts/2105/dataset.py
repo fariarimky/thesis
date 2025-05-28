@@ -1,4 +1,6 @@
 import os
+import time
+
 import torch
 from torch.utils.data import Dataset
 from sklearn.model_selection import train_test_split
@@ -7,12 +9,21 @@ import random
 DEBUG = True
 SAFE_LOAD = True  # enable try/except around torch.load
 USE_SAMPLE = True  # use only 1% of files for faster debug
-
+TIMEOUT = 10
 MAX_CHUNKS_PER_FILE = 100  # Optional: limit how many chunks we index per file
 
 def debug_print(*args):
     if DEBUG:
         print(*args)
+def load_with_retry(file_path, max_retries=3):
+    for attempt in range(max_retries):
+        try:
+            with open(file_path, 'rb') as f:
+                return torch.load(f, map_location='cpu')
+        except Exception as e:
+            if attempt == max_retries - 1:
+                raise
+            time.sleep(2 ** attempt)  # Exponential backoff
 
 class CombinedMelDataset(Dataset):
     def __init__(self, combined_dir, fixed_length=188):
@@ -31,7 +42,7 @@ class CombinedMelDataset(Dataset):
         for fname in all_files:
             file_path = os.path.join(combined_dir, fname)
             try:
-                data = torch.load(file_path, map_location='cpu')
+                data = load_with_retry(file_path)
                 num_chunks = min(data["clean_mel"].shape[0], MAX_CHUNKS_PER_FILE)
                 self.file_chunks.append((fname, num_chunks))
                 for c_idx in range(num_chunks):
@@ -52,7 +63,7 @@ class CombinedMelDataset(Dataset):
         fname, c_idx = self.index_map[idx]
         file_path = os.path.join(self.combined_dir, fname)
         try:
-            data = torch.load(file_path, map_location='cpu')
+            data = load_with_retry(file_path)
             clean_mel = data["clean_mel"][c_idx].float().unsqueeze(0)
             noisy_mel = data["noisy_mel"][c_idx].float().unsqueeze(0)
 
