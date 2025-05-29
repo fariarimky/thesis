@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 import os
 import logging
+import random
+
 import torch
 import torch.nn as nn
 import torch.distributed as dist
@@ -15,7 +17,7 @@ sys.stdout.reconfigure(line_buffering=True)
 
 # ======== CONFIG ========
 COMBINED_DIR = "/home/users0/haquefa/data/cv/split/train/mel"
-BATCH_SIZE = 64
+BATCH_SIZE = 512
 FIXED_LENGTH = 188  # 3s chunks: (16000 * 3) / 256 = 187.5 → 188 frames
 EPOCHS = 100
 PATIENCE = 10
@@ -53,33 +55,39 @@ class Trainer:
         # Initialize dataset and splits
         debug_print(f"[Rank {self.rank}] Initialize dataset and splits")
         full_dataset = CombinedMelDataset(COMBINED_DIR)
-        train_files, val_files = create_splits(COMBINED_DIR)
+        total_size = len(full_dataset)
 
-        # Instead of chunk-level filtering
-        self.train_indices = [
-            idx for idx, f in enumerate(full_dataset.files) if f in train_files
-        ]
-        self.val_indices = [
-            idx for idx, f in enumerate(full_dataset.files) if f in val_files
-        ]
+        # Dataset splitting
+        indices = list(range(total_size))
+        random.shuffle(indices)
+        val_split = int(0.1 * total_size)
+        self.train_indices = indices[val_split:]
+        self.val_indices = indices[:val_split]
+
+        train_dataset = Subset(full_dataset, self.train_indices)
+        val_dataset = Subset(full_dataset, self.val_indices)
+
+        train_sampler = DistributedSampler(train_dataset, num_replicas=world_size, rank=rank, shuffle=True)
+        val_sampler = DistributedSampler(val_dataset, num_replicas=world_size, rank=rank, shuffle=False)
 
         # Data loaders
         debug_print(f"[Rank {self.rank}] create DataLoaders")
         self.train_loader = DataLoader(
-            Subset(full_dataset, self.train_indices),
+            train_dataset,
             batch_size=BATCH_SIZE,
-            sampler=DistributedSampler(Subset(full_dataset, self.train_indices)),
+            sampler=train_sampler,
             num_workers=16,  # reduce from 8 to 2 for stability
             pin_memory=True,
             persistent_workers=True
         )
         debug_print(f"[Rank {self.rank}] train_loader created")
         self.val_loader = DataLoader(
-            Subset(full_dataset, self.val_indices),
+            val_dataset,
             batch_size=BATCH_SIZE,
-            shuffle=False,
+            sampler=val_sampler,
             num_workers=8,
-            pin_memory=True
+            pin_memory=True,
+            persistent_workers=True
         )
         debug_print(f"[Rank {self.rank}] val_loader created")
 
