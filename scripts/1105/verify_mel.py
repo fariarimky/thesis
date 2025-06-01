@@ -2,7 +2,7 @@ import torch
 import os
 import matplotlib.pyplot as plt
 
-clean_dir = "/home/users0/haquefa/data/LibriSpeech/test/mel/clean"  # Replace with your actual path
+clean_dir = "/home/users0/haquefa/data/test/cv/mel/clean"  # Replace with your actual path
 clean_files = [os.path.join(clean_dir, f) for f in os.listdir(clean_dir) if f.endswith(".pt")]
 
 if clean_files:
