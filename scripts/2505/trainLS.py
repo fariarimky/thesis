@@ -16,13 +16,13 @@ import sys
 sys.stdout.reconfigure(line_buffering=True)
 
 # ======== CONFIG ========
-COMBINED_DIR = "/home/users0/haquefa/data/cv/split/train/mel"
+COMBINED_DIR = "/home/users0/haquefa/data/LibriSpeech/split/train/mel"
 BATCH_SIZE = 512
 FIXED_LENGTH = 188  # 3s chunks: (16000 * 3) / 256 = 187.5 → 188 frames
 EPOCHS = 100
 PATIENCE = 10
 BASE_LR = 2e-4
-SAVE_DIR = "/home/users0/haquefa/data/cv/checkpoints"
+SAVE_DIR = "/home/users0/haquefa/data/LibriSpeech/checkpoints"
 LAMBDA_L1 = 100  # Weight for L1 loss
 LAMBDA_ADV = 1  # Weight for adversarial loss
 DEBUG = True
