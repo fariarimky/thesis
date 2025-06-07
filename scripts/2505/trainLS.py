@@ -23,8 +23,8 @@ EPOCHS = 100
 PATIENCE = 10
 BASE_LR = 2e-4
 SAVE_DIR = "/home/users0/haquefa/data/LibriSpeech/checkpoints"
-LAMBDA_L1 = 100  # Weight for L1 loss
-LAMBDA_ADV = 1  # Weight for adversarial loss
+LAMBDA_L1 = 50  # Weight for L1 loss
+LAMBDA_ADV = 2  # Weight for adversarial loss
 DEBUG = True
 
 
@@ -180,7 +180,7 @@ class Trainer:
         loss_G.backward()
         self.opt_G.step()
 
-        return loss_D.item(), loss_G.item(), loss_G_L1.item()
+        return loss_D.item(), loss_G.item(), loss_G_L1.item(), loss_G_adv.item()
 
     def _validate(self):
         self.G.eval()
@@ -203,21 +203,23 @@ class Trainer:
             self.G.train()
             self.D.train()
 
-            total_D, total_G, total_L1 = 0.0, 0.0, 0.0
+            total_D, total_G, total_L1, total_G_adv = 0.0, 0.0, 0.0, 0.0
 
             progress = tqdm(self.train_loader, desc=f"[Rank {self.rank}] Epoch {epoch}", disable=(self.rank != 0))
             for noisy, clean in progress:
                 noisy = noisy.to(self.device, non_blocking=True)
                 clean = clean.to(self.device, non_blocking=True)
-                loss_D, loss_G, loss_L1 = self._train_step(noisy, clean)
+                loss_D, loss_G, loss_L1, loss_G_adv = self._train_step(noisy, clean)
                 total_D += loss_D
                 total_G += loss_G
                 total_L1 += loss_L1
+                total_G_adv += loss_G_adv
 
                 progress.set_postfix({
                     "D": f"{loss_D:.4f}",
                     "G": f"{loss_G:.4f}",
-                    "L1": f"{loss_L1:.4f}"
+                    "L1": f"{loss_L1:.4f}",
+                    "Gadv": f"{loss_G_adv:.4f}"
                 })
 
             # Validation and checkpointing
@@ -226,12 +228,14 @@ class Trainer:
                 avg_D = total_D / len(self.train_loader)
                 avg_G = total_G / len(self.train_loader)
                 avg_L1 = total_L1 / len(self.train_loader)
+                avg_G_adv = total_G_adv / len(self.train_loader)
 
                 logging.info(
                     f"\nEpoch {epoch} Summary:\n"
                     f"  Train Loss D: {avg_D:.4f}\n"
                     f"  Train Loss G: {avg_G:.4f}\n"
                     f"  Train L1: {avg_L1:.4f}\n"
+                    f"  Train G_adv: {avg_G_adv:.4f}\n"
                     f"  Val Loss: {val_loss:.4f}"
                 )
 
