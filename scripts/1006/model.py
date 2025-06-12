@@ -4,6 +4,10 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torch.nn.utils import spectral_norm
 
+def center_crop(source, target):
+    _, _, h, w = target.shape
+    return source[:, :, :h, :w]
+
 class ResidualBlock(nn.Module):
     def __init__(self, channels):
         super(ResidualBlock, self).__init__()
@@ -89,15 +93,19 @@ class Generator(nn.Module):
         b = self.attn(d4)
         # Decoder forward with skip connections
         u4 = self.relu(self.up4(b))            # [B, base*8, 10, T/8]
+        u4 = center_crop(u4, d3)
         u4 = torch.cat((u4, d3), dim=1)        # concat skip from d3
         u4 = self.relu(self.conv4(u4))         # [B, base*8, 10, T/8]
         u3 = self.relu(self.up3(u4))           # [B, base*4, 20, T/4]
+        u3 = center_crop(u3, d2)
         u3 = torch.cat((u3, d2), dim=1)
         u3 = self.relu(self.conv3(u3))         # [B, base*4, 20, T/4]
         u2 = self.relu(self.up2(u3))           # [B, base*2, 40, T/2]
+        u2 = center_crop(u2, d1)
         u2 = torch.cat((u2, d1), dim=1)
         u2 = self.relu(self.conv2(u2))         # [B, base*2, 40, T/2]
         u1 = self.relu(self.up1(u2))           # [B, base, 80, T]
+        u1 = center_crop(u1, x0)
         u1 = torch.cat((u1, x0), dim=1)
         u1 = self.relu(self.conv1(u1))         # [B, base, 80, T]
         out = self.conv_out(u1)                # [B, 1, 80, T]
