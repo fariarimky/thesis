@@ -18,51 +18,62 @@ def createBase64():
     print("enhanced: " + base64.b64encode(snippet).decode('utf-8'))
 
 def compare_audio_spectrograms(clean_wav, noisy_wav, enhanced_wav, save_path):
-    """
-    Loads and displays the spectrograms of clean, noisy, and enhanced audio
-    files side by side.
+    import librosa
+    import librosa.display
+    import matplotlib.pyplot as plt
+    import numpy as np
 
-    Args:
-        clean_wav (str): Path to the clean WAV file.
-        noisy_wav (str): Path to the noisy WAV file.
-        enhanced_wav (str): Path to the enhanced WAV file.
-    """
-    audio_files = {
-        "Clean Audio": clean_wav,
-        "Noisy Audio": noisy_wav,
-        "Enhanced Audio": enhanced_wav,
+    def load_and_match_length(path1, path2):
+        y1, sr1 = librosa.load(path1, sr=None)
+        y2, sr2 = librosa.load(path2, sr=None)
+        assert sr1 == sr2, "Sample rates do not match"
+        min_len = min(len(y1), len(y2))
+        return y1[:min_len], y2[:min_len], sr1
+
+    clean_y, enhanced_y, sr = load_and_match_length(clean_wav, enhanced_wav)
+    noisy_y, sr_noisy = librosa.load(noisy_wav, sr=sr)
+
+
+    # Ensure noisy matches the same length
+    noisy_y = noisy_y[:len(clean_y)]
+
+    audios = {
+        "Clean Audio": clean_y,
+        "Noisy Audio": noisy_y,
+        "Enhanced Audio": enhanced_y,
     }
 
-    plt.figure(figsize=(15, 5))  # Adjust figure size as needed
+    plt.figure(figsize=(20, 5))
+    spectrograms = []
 
-    for i, (title, filepath) in enumerate(audio_files.items()):
-        try:
-            y, sr = librosa.load(filepath)
-            stft_result = librosa.stft(y)
-            spectrogram_db = librosa.amplitude_to_db(np.abs(stft_result), ref=np.max)
+    for i, (title, signal) in enumerate(audios.items()):
+        stft = librosa.stft(signal)
+        db = librosa.amplitude_to_db(np.abs(stft), ref=np.max)
+        spectrograms.append(db)
 
-            plt.subplot(1, 3, i + 1)  # 1 row, 3 columns, current subplot index
-            librosa.display.specshow(spectrogram_db, sr=sr, x_axis='time', y_axis='hz')
-            plt.colorbar(format='%+2.0f dB')
-            plt.title(title)
-            plt.xlabel('Time (s)')
-            plt.ylabel('Frequency (Hz)')
+        plt.subplot(1, 4, i + 1)
+        librosa.display.specshow(db, sr=sr, x_axis="time", y_axis="hz")
+        plt.title(title)
+        plt.colorbar(format="%+2.0f dB")
 
-        except FileNotFoundError:
-            plt.subplot(1, 3, i + 1)
-            plt.title(f"File Not Found: {filepath}")
-            plt.axis('off')
-        except Exception as e:
-            plt.subplot(1, 3, i + 1)
-            plt.title(f"Error loading {title}: {e}")
-            plt.axis('off')
+    # Difference plot: Clean - Enhanced
+    plt.subplot(1, 4, 4)
+    # Ensure same shape
+    min_shape = np.minimum(spectrograms[0].shape, spectrograms[2].shape)
+    clean_db = spectrograms[0][:min_shape[0], :min_shape[1]]
+    enhanced_db = spectrograms[2][:min_shape[0], :min_shape[1]]
+    diff = np.abs(clean_db - enhanced_db)
+    librosa.display.specshow(diff, sr=sr, x_axis="time", y_axis="hz")
+    plt.title("Difference (Clean - Enhanced)")
+    plt.colorbar(format="%+2.0f dB")
 
     plt.tight_layout()
     if save_path:
         plt.savefig(save_path)
-        print(f"Spectrogram comparison saved to: {save_path}")
+        print(f"Saved to: {save_path}")
     else:
         plt.show()
+
 
 if __name__ == "__main__":
     filename = "common_voice_en_100005_0"
