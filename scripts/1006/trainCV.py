@@ -14,23 +14,30 @@ from model import Generator, Discriminator
 from tqdm import tqdm
 import sys
 sys.stdout.reconfigure(line_buffering=True)
-
+os.environ["CUDA_VISIBLE_DEVICES"] = "0,1,2,3"
 # ======== CONFIG ========
-COMBINED_DIR = "/home/users0/haquefa/data/cv/split/train/mel"
-BATCH_SIZE = 512
-FIXED_LENGTH = 188  # 3s chunks: (16000 * 3) / 256 = 187.5 → 188 frames
+COMBINED_DIR = "/home/users0/haquefa/data/cv/5sec/train/mel_pairs"
+BATCH_SIZE = 128
+FIXED_LENGTH = 304
 EPOCHS = 100
 PATIENCE = 10
 BASE_LR = 2e-4
-SAVE_DIR = "/home/users0/haquefa/data/cv/checkpoints"
+SAVE_DIR = "/home/users0/haquefa/data/cv/5sec/checkpoints"
 LAMBDA_L1 = 100  # Weight for L1 loss
 LAMBDA_ADV = 1  # Weight for adversarial loss
 DEBUG = True
 
+# Initialize logging
+logging.basicConfig(
+                filename=os.path.join(SAVE_DIR, "training.log"),
+                level=logging.INFO,
+                format='%(asctime)s - %(levelname)s - %(message)s'
+            )
 
 def debug_print(*args):
     if DEBUG:
-        print(*args)
+        logging.info(*args)
+
 # ======== INITIALIZATION ========
 def setup(rank, world_size):
     os.environ['MASTER_ADDR'] = 'localhost'
@@ -258,6 +265,7 @@ def main(rank, world_size):
 
 
 if __name__ == "__main__":
-    #world_size = torch.cuda.device_count()
-    #mp.spawn(main, args=(world_size,), nprocs=world_size, join=True)
-    main(rank=0, world_size=1)
+    logging.info(f"Start")
+    world_size = torch.cuda.device_count()
+    mp.spawn(main, args=(world_size,), nprocs=world_size, join=True)
+    #main(rank=0, world_size=1)
