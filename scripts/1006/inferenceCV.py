@@ -7,9 +7,9 @@ from model import Generator
 from tqdm import tqdm
 
 # ====== CONFIG ======
-TEST_MEL_DIR = "/home/users0/haquefa/data/cv/split/test/mel"
-CHECKPOINT_PATH = "/home/users0/haquefa/data/cv/checkpoints/denoiser_epoch47.pt"
-OUTPUT_DIR = "/home/users0/haquefa/data/cv/split/test/enhanced_mel"
+TEST_MEL_DIR = "/home/users0/haquefa/data/cv/5sec/test/mel_pairs"
+CHECKPOINT_PATH = "/home/users0/haquefa/data/cv/5sec/checkpoints/denoiser_epoch75.pt"
+OUTPUT_DIR = "/home/users0/haquefa/data/cv/5sec/test/enhanced_mel"
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -54,6 +54,7 @@ def main():
         try:
             data = torch.load(in_path, map_location="cpu")
             noisy_mel = data["noisy_mel"].unsqueeze(0).unsqueeze(0).to(DEVICE)  # [1, 1, 80, T]
+            noisy_mel = noisy_mel[:, :, :, :304]
 
             # Normalize input
             noisy_mel = ((noisy_mel + 80.0) / 105.0).float()
