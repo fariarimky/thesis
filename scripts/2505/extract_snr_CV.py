@@ -7,11 +7,11 @@ from scipy.spatial.distance import cosine
 
 # === Paths ===
 BASE_DIR = "/home/users0/haquefa"
-CLEAN_DIR = os.path.join(BASE_DIR, "data/LibriSpeech/split/test/clean")
-NOISY_DIR = os.path.join(BASE_DIR, "data/LibriSpeech/split/test/noisy")
+CLEAN_DIR = os.path.join(BASE_DIR, "data/cv/split/test/clean")
+NOISY_DIR = os.path.join(BASE_DIR, "data/cv/split/test/noisy")
 ESC50_DIR = os.path.join(BASE_DIR, "data/ESC-50-master/audio")
 ESC50_META = os.path.join(BASE_DIR, "data/ESC-50-master/meta/esc50.csv")
-OUTPUT_CSV = os.path.join(BASE_DIR, "data/LibriSpeech/split/test/noisy_metadata_estimated.csv")
+OUTPUT_CSV = os.path.join(BASE_DIR, "data/cv/split/test/noisy_metadata_estimated.csv")
 
 SAMPLE_RATE = 16000
 CHUNK_SAMPLES = SAMPLE_RATE * 3
@@ -73,7 +73,7 @@ for fname in tqdm(os.listdir(NOISY_DIR), desc="Analyzing"):
 
         category = esc_meta.get(best_match, "unknown")
         results.append({
-            "dataset": "LS",
+            "dataset": "CV",
             "noisy_file": fname,
             "esc50_file": best_match,
             "esc50_category": category,
