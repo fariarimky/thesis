@@ -21,10 +21,12 @@ BATCH_SIZE = 128
 FIXED_LENGTH = 304
 EPOCHS = 100
 PATIENCE = 10
-BASE_LR = 2e-4
+BASE_LR_G = 1e-4
+BASE_LR_D = 4e-4
 SAVE_DIR = "/home/users0/haquefa/data/LibriSpeech/5sec/checkpoints"
-LAMBDA_L1 = 50  # Weight for L1 loss
-LAMBDA_ADV = 2  # Weight for adversarial loss
+LAMBDA_L1 = 10  # Weight for L1 loss
+LAMBDA_ADV = 5  # Weight for adversarial loss
+R1_GAMMA = 10.0  # Coefficient for R1 gradient penalty
 DEBUG = True
 
 # Initialize logging
@@ -106,8 +108,8 @@ class Trainer:
         debug_print(f"[Rank {self.rank}] Models created")
 
         # Optimization
-        self.opt_G = torch.optim.Adam(self.G.parameters(), lr=BASE_LR, betas=(0.5, 0.999))
-        self.opt_D = torch.optim.Adam(self.D.parameters(), lr=BASE_LR, betas=(0.5, 0.999))
+        self.opt_G = torch.optim.Adam(self.G.parameters(), lr=BASE_LR_G, betas=(0.5, 0.999))
+        self.opt_D = torch.optim.Adam(self.D.parameters(), lr=BASE_LR_D, betas=(0.5, 0.999))
         self.criterion_L1 = nn.L1Loss()
         self.criterion_adv = nn.BCEWithLogitsLoss()
         debug_print(f"[Rank {self.rank}] Optimization done")
@@ -163,24 +165,50 @@ class Trainer:
             torch.save(state, os.path.join(SAVE_DIR, f"denoiser_epoch{epoch}.pt"))
             logging.info(f"Saved checkpoint for epoch {epoch}")
 
-    def _train_step(self, noisy, clean):
+    def _train_step(self, noisy, clean, epoch):
+
+        noise_level = 0.1 * max(0, 1 - epoch / 10)  # Linearly decay from 0.1 to 0
+        apply_instance_noise = noise_level > 0
+        warmup = epoch <= 3
         # Discriminator step
         self.opt_D.zero_grad()
         fake = self.G(noisy)
-        pred_real = self.D(clean)
-        pred_fake = self.D(fake.detach())
+        real_input = clean.detach().requires_grad_(not warmup)
+        fake_input = fake.detach()
 
-        loss_D = 0.5 * (
-            self.criterion_adv(pred_real, torch.ones_like(pred_real)) +
-            self.criterion_adv(pred_fake, torch.zeros_like(pred_fake))
-        )
-        loss_D.backward()
-        self.opt_D.step()
+        # === Instance Noise (optional stabilization) ===
+        if apply_instance_noise:
+            real_input = real_input + noise_level * torch.randn_like(real_input)
+            fake_input = fake_input + noise_level * torch.randn_like(fake_input)
+
+        pred_real = self.D(real_input)
+        pred_fake = self.D(fake_input)
+
+        if warmup:
+            loss_D = torch.tensor(0.0, device=self.device)
+        else:
+            adv_loss = 0.5 * (
+                    self.criterion_adv(pred_real, torch.ones_like(pred_real)) +
+                    self.criterion_adv(pred_fake, torch.zeros_like(pred_fake))
+            )
+
+            # === R1 Gradient Penalty ===
+            grad_real = torch.autograd.grad(
+                outputs=pred_real.sum(), inputs=real_input,
+                create_graph=True, retain_graph=True, only_inputs=True
+            )[0]
+            r1_penalty = grad_real.pow(2).view(grad_real.size(0), -1).sum(1).mean()
+            r1_loss = (R1_GAMMA / 2) * r1_penalty
+
+            loss_D = adv_loss + r1_loss
+            loss_D.backward()
+            self.opt_D.step()
 
         # Generator step
         self.opt_G.zero_grad()
         fake = self.G(noisy)
         pred = self.D(fake)
+
         loss_G_adv = self.criterion_adv(pred, torch.ones_like(pred))
         loss_G_L1 = self.criterion_L1(fake, clean) * LAMBDA_L1
         loss_G = loss_G_adv * LAMBDA_ADV + loss_G_L1
@@ -216,7 +244,7 @@ class Trainer:
             for noisy, clean in progress:
                 noisy = noisy.to(self.device, non_blocking=True)
                 clean = clean.to(self.device, non_blocking=True)
-                loss_D, loss_G, loss_L1, loss_G_adv = self._train_step(noisy, clean)
+                loss_D, loss_G, loss_L1, loss_G_adv = self._train_step(noisy, clean, epoch)
                 total_D += loss_D
                 total_G += loss_G
                 total_L1 += loss_L1
