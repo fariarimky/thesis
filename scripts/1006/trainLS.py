@@ -14,10 +14,10 @@ from model import Generator, Discriminator
 from tqdm import tqdm
 import sys
 sys.stdout.reconfigure(line_buffering=True)
-os.environ["CUDA_VISIBLE_DEVICES"] = "0,1,2,3"
+os.environ["CUDA_VISIBLE_DEVICES"] = "2"
 # ======== CONFIG ========
 COMBINED_DIR = "/home/users0/haquefa/data/LibriSpeech/5sec/train/mel_pairs"
-BATCH_SIZE = 128
+BATCH_SIZE = 512
 FIXED_LENGTH = 304
 EPOCHS = 100
 PATIENCE = 10
@@ -298,6 +298,6 @@ def main(rank, world_size):
 
 if __name__ == "__main__":
     logging.info(f"Start")
-    world_size = torch.cuda.device_count()
-    mp.spawn(main, args=(world_size,), nprocs=world_size, join=True)
-    #main(rank=0, world_size=1)
+    #world_size = torch.cuda.device_count()
+    #mp.spawn(main, args=(world_size,), nprocs=world_size, join=True)
+    main(rank=0, world_size=1)
