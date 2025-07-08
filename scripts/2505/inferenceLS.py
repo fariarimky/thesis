@@ -13,7 +13,7 @@ OUTPUT_DIR = "/home/users0/haquefa/data/LibriSpeech/split/test/enhanced_mel"
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-TESTMODE = True
+TESTMODE = False
 
 
 # ====== Run Inference ======
