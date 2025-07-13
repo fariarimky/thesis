@@ -12,7 +12,7 @@ from torch.utils.data import DataLoader, DistributedSampler
 
 # ======= CONFIG =======
 SAMPLE_RATE = 16000
-CHUNK_SEC = 4.864  # Changed from 3 to 5 seconds
+CHUNK_SEC = 5  # Changed from 3 to 5 seconds
 CHUNK_SAMPLES = CHUNK_SEC * SAMPLE_RATE
 SNR_RANGE = (-5, 20)
 BATCH_SIZE = 256
@@ -21,10 +21,15 @@ ENERGY_THRESHOLD = 1e-4  # Filter out silent chunks
 TRAIN_RATIO = 0.9  # 90% train, 10% test
 
 # Paths
-MP3_DIR = "/home/users0/haquefa/data/cv-corpus-22.0-2025-06-20/bn/clips"
+#MP3_DIR = "/home/users0/haquefa/data/cv-corpus-22.0-2025-06-20/bn/clips"
+#ESC50_DIR = "/home/users0/haquefa/data/ESC-50-master/audio"
+#OUTPUT_DIR = "/home/users0/haquefa/data/cv-corpus-22.0-2025-06-20/bn/5sec"
+#TSV_PATH = "/home/users0/haquefa/data/cv-corpus-22.0-2025-06-20/bn/validated.tsv"
+
+MP3_DIR = "/home/users0/haquefa/data/cv-corpus-22.0-2025-06-20/de/clips"
 ESC50_DIR = "/home/users0/haquefa/data/ESC-50-master/audio"
-OUTPUT_DIR = "/home/users0/haquefa/data/cv-corpus-22.0-2025-06-20/bn/5sec"
-TSV_PATH = "/home/users0/haquefa/data/cv-corpus-22.0-2025-06-20/bn/validated.tsv"
+OUTPUT_DIR = "/home/users0/haquefa/data/cv-corpus-22.0-2025-06-20/de/5sec"
+TSV_PATH = "/home/users0/haquefa/data/cv-corpus-22.0-2025-06-20/de/validated.tsv"
 
 os.makedirs(f"{OUTPUT_DIR}", exist_ok=True)
 # Initialize logging
