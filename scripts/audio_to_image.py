@@ -114,12 +114,20 @@ def create_spectograms_ls_5sec(filename):
     save_path = f"/home/users0/haquefa/strauss/thesis/image/LibriSpeech/5sec/{filename}_x.png"
     compare_audio_spectrograms(clean_audio_file, noisy_audio_file, enhanced_audio_file, save_path)
 
+def create_spectograms_ls_5sec_hifi(filename):
+    clean_audio_file = f'/home/users0/haquefa/data/LibriSpeech/5sec/test/clean_voice/{filename}.wav'
+    noisy_audio_file = f'/home/users0/haquefa/data/LibriSpeech/5sec/test/noisy_voice/{filename}.wav'
+    enhanced_audio_file = f'/home/users0/haquefa/data/LibriSpeech/5sec/test/enhanced_wav_hifigan/{filename}.wav'
+    os.makedirs(f"/home/users0/haquefa/strauss/thesis/image/LibriSpeech/5sec", exist_ok=True)
+    save_path = f"/home/users0/haquefa/strauss/thesis/image/LibriSpeech/5sec/{filename}_x.png"
+    compare_audio_spectrograms(clean_audio_file, noisy_audio_file, enhanced_audio_file, save_path)
+
 if __name__ == "__main__":
     #filename = "common_voice_en_100005_0"
     #filename = "122443_181"
     #filename = "66412_22"
     #create_spectograms_cv_5sec("common_voice_en_29618984_0")
     #create_spectograms_cv_3sec("common_voice_en_44478_1")
-    create_spectograms_ls_3sec("166572_9")
+    create_spectograms_ls_5sec("100453_0")
 
 
