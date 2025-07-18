@@ -28,5 +28,5 @@ def inspect_pt_file(file_path):
 
 if __name__ == "__main__":
     # Replace 'pt' with the actual path to your file if it's not in the same directory
-    file_to_read = '/home/users0/haquefa/data/cv/5sec/test/mel_pairs/common_voice_en_178_0.pt'
+    file_to_read = '/home/users0/haquefa/data/cv/3sec/test/mel_pairs/common_voice_en_178_0.pt'
     inspect_pt_file(file_to_read)

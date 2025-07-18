@@ -10,7 +10,7 @@ from speechbrain.pretrained import HIFIGAN # This is the key change
 
 # ====== CONFIG for Loading Enhanced Mels (from your inferenceLS.py output) ======
 # Directory where your inferenceLS.py saved the enhanced mel-spectrograms
-ENHANCED_MEL_DIR = "/home/users0/haquefa/data/LibriSpeech/5sec/test/enhanced_mel"
+ENHANCED_MEL_DIR = "/home/users0/haquefa/data/LibriSpeech/3sec/test/enhanced_mel"
 
 # ====== CONFIG for HiFi-GAN Vocoder (16kHz compatible) ======
 # This model from SpeechBrain is trained on LibriSpeech at 16kHz
@@ -18,7 +18,7 @@ HIFIGAN_SAMPLE_RATE = 16000 # This matches your preprocessing!
 HIFIGAN_N_MELS = 80         # This also matches your preprocessing!
 
 # Directory to save the final generated WAV files
-FINAL_WAV_OUTPUT_DIR = "/home/users0/haquefa/data/LibriSpeech/5sec/test/enhanced_audio_hifigan_16k"
+FINAL_WAV_OUTPUT_DIR = "/home/users0/haquefa/data/LibriSpeech/3sec/test/enhanced_audio_hifigan_16k"
 os.makedirs(FINAL_WAV_OUTPUT_DIR, exist_ok=True)
 
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")

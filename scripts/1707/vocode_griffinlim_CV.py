@@ -4,10 +4,10 @@ import torchaudio
 from tqdm import tqdm
 
 # ====== CONFIG ======
-ENHANCED_MEL_DIR = "/home/users0/haquefa/data/cv/5sec/test/enhanced_mel"
-OUTPUT_WAV_DIR = "/home/users0/haquefa/data/cv/5sec/test/enhanced_wav"
-#ENHANCED_MEL_DIR = "/home/users0/haquefa/data/LibriSpeech/5sec/test/enhanced_mel"
-#OUTPUT_WAV_DIR = "/home/users0/haquefa/data/LibriSpeech/5sec/test/enhanced_wav"
+ENHANCED_MEL_DIR = "/home/users0/haquefa/data/cv/3sec/test/enhanced_mel"
+OUTPUT_WAV_DIR = "/home/users0/haquefa/data/cv/3sec/test/enhanced_wav"
+#ENHANCED_MEL_DIR = "/home/users0/haquefa/data/LibriSpeech/3sec/test/enhanced_mel"
+#OUTPUT_WAV_DIR = "/home/users0/haquefa/data/LibriSpeech/3sec/test/enhanced_wav"
 SAMPLE_RATE = 16000
 os.makedirs(OUTPUT_WAV_DIR, exist_ok=True)
 

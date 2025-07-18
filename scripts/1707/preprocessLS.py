@@ -12,7 +12,7 @@ from torch.utils.data import DataLoader, DistributedSampler
 
 # ======= CONFIG =======
 SAMPLE_RATE = 16000
-CHUNK_SEC = 5  # Changed from 3 to 5 seconds
+CHUNK_SEC = 3  # Changed from 3 to 5 seconds
 CHUNK_SAMPLES = CHUNK_SEC * SAMPLE_RATE
 SNR_RANGE = (-5, 20)
 BATCH_SIZE = 256
@@ -24,11 +24,11 @@ TRAIN_RATIO = 0.9  # 90% train, 10% test
 # Paths
 MP3_DIR = "/home/users0/haquefa/data/LibriSpeech/mp3"
 ESC50_DIR = "/home/users0/haquefa/data/ESC-50-master/audio"
-OUTPUT_DIR = "/home/users0/haquefa/data/LibriSpeech/5sec"
+OUTPUT_DIR = "/home/users0/haquefa/data/LibriSpeech/3sec"
 
 # Initialize logging
 logging.basicConfig(
-                filename=os.path.join(OUTPUT_DIR, "training.log"),
+                filename=os.path.join(OUTPUT_DIR, "preprocessing.log"),
                 level=logging.INFO,
                 format='%(asctime)s - %(levelname)s - %(message)s'
             )

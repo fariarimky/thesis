@@ -9,8 +9,8 @@ from torch.nn import functional as F
 from scipy.signal import get_window
 
 # ===== CONFIG =====
-ENHANCED_MEL_DIR = "/home/users0/haquefa/data/LibriSpeech/5sec/test/enhanced_mel"
-OUTPUT_WAV_DIR = "/home/users0/haquefa/data/LibriSpeech/5sec/test/enhanced_wav_hifigan"
+ENHANCED_MEL_DIR = "/home/users0/haquefa/data/LibriSpeech/3sec/test/enhanced_mel"
+OUTPUT_WAV_DIR = "/home/users0/haquefa/data/LibriSpeech/3sec/test/enhanced_wav_hifigan"
 CHECKPOINT_PATH = "/mount/studenten5/projects/haquefa/faria/strauss/thesis/hifi_gan/g_02500000"  # Update this path
 CONFIG_PATH = "/mount/studenten5/projects/haquefa/faria/strauss/thesis/hifi_gan/config.json"  # Update this path
 TARGET_SAMPLE_RATE = 16000  # Your target sample rate

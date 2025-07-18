@@ -26,7 +26,7 @@ def load_with_retry(file_path, max_retries=3):
             time.sleep(2 ** attempt)  # Exponential backoff
 
 class CombinedMelDataset(Dataset):
-    def __init__(self, combined_dir, fixed_length=304):
+    def __init__(self, combined_dir, fixed_length=176):
         debug_print(f"[Dataset] Initializing from directory: {combined_dir}")
         self.combined_dir = combined_dir
         self.fixed_length = fixed_length

@@ -16,19 +16,19 @@ import sys
 sys.stdout.reconfigure(line_buffering=True)
 os.environ["CUDA_VISIBLE_DEVICES"] = "2"
 # ======== CONFIG ========
-COMBINED_DIR = "/home/users0/haquefa/data/LibriSpeech/5sec/train/mel_pairs"
+COMBINED_DIR = "/home/users0/haquefa/data/LibriSpeech/3sec/train/mel_pairs"
 BATCH_SIZE = 512
-FIXED_LENGTH = 304
+FIXED_LENGTH = 176
 EPOCHS = 100
 PATIENCE = 10
 BASE_LR_G = 1e-4
 BASE_LR_D = 4e-4
-SAVE_DIR = "/home/users0/haquefa/data/LibriSpeech/5sec/checkpoints"
+SAVE_DIR = "/home/users0/haquefa/data/LibriSpeech/3sec/checkpoints"
 LAMBDA_L1 = 10  # Weight for L1 loss
 LAMBDA_ADV = 5  # Weight for adversarial loss
 R1_GAMMA = 10.0  # Coefficient for R1 gradient penalty
 DEBUG = True
-
+os.makedirs(f"{SAVE_DIR}", exist_ok=True)
 # Initialize logging
 logging.basicConfig(
                 filename=os.path.join(SAVE_DIR, "training.log"),
@@ -169,7 +169,7 @@ class Trainer:
 
         noise_level = 0.1 * max(0, 1 - epoch / 10)  # Linearly decay from 0.1 to 0
         apply_instance_noise = noise_level > 0
-        warmup = epoch <= 3
+        warmup = epoch <= 0
         # Discriminator step
         self.opt_D.zero_grad()
         fake = self.G(noisy)

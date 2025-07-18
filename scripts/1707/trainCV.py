@@ -16,13 +16,13 @@ import sys
 sys.stdout.reconfigure(line_buffering=True)
 os.environ["CUDA_VISIBLE_DEVICES"] = "0,1,2,3"
 # ======== CONFIG ========
-COMBINED_DIR = "/home/users0/haquefa/data/cv/5sec/train/mel_pairs"
+COMBINED_DIR = "/home/users0/haquefa/data/cv/3sec/train/mel_pairs"
 BATCH_SIZE = 128
-FIXED_LENGTH = 304
+FIXED_LENGTH = 176
 EPOCHS = 100
 PATIENCE = 10
 BASE_LR = 2e-4
-SAVE_DIR = "/home/users0/haquefa/data/cv/5sec/checkpoints"
+SAVE_DIR = "/home/users0/haquefa/data/cv/3sec/checkpoints"
 LAMBDA_L1 = 100  # Weight for L1 loss
 LAMBDA_ADV = 1  # Weight for adversarial loss
 DEBUG = True
