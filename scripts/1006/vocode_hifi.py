@@ -34,7 +34,7 @@ print("HiFi-GAN model loaded.")
 
 # ======== MEL-TO-WAV LOOP ========
 mel_files = sorted(glob(os.path.join(input_dir, "*.pt")))
-
+mel_files = mel_files[:10]
 for mel_path in tqdm(mel_files, desc="Vocoding"):
     mel = torch.load(mel_path)  # shape: [80, T] or [1, 80, T]
 
