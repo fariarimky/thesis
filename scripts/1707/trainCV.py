@@ -14,19 +14,20 @@ from model import Generator, Discriminator
 from tqdm import tqdm
 import sys
 sys.stdout.reconfigure(line_buffering=True)
-os.environ["CUDA_VISIBLE_DEVICES"] = "0,1,2,3"
+os.environ["CUDA_VISIBLE_DEVICES"] = "0"
 # ======== CONFIG ========
 COMBINED_DIR = "/home/users0/haquefa/data/cv/3sec/train/mel_pairs"
-BATCH_SIZE = 128
+BATCH_SIZE = 512
 FIXED_LENGTH = 176
 EPOCHS = 100
 PATIENCE = 10
-BASE_LR = 2e-4
-SAVE_DIR = "/home/users0/haquefa/data/cv/3sec/checkpoints"
-LAMBDA_L1 = 100  # Weight for L1 loss
-LAMBDA_ADV = 1  # Weight for adversarial loss
+BASE_LR_G = 1e-4
+BASE_LR_D = 4e-4
+SAVE_DIR = "/home/users0/haquefa/data/cv/3sec/checkpoints_2"
+LAMBDA_L1 = 10  # Weight for L1 loss
+LAMBDA_ADV = 5  # Weight for adversarial loss
 DEBUG = True
-
+os.makedirs(f"{SAVE_DIR}", exist_ok=True)
 # Initialize logging
 logging.basicConfig(
                 filename=os.path.join(SAVE_DIR, "training.log"),
@@ -106,8 +107,8 @@ class Trainer:
         debug_print(f"[Rank {self.rank}] Models created")
 
         # Optimization
-        self.opt_G = torch.optim.Adam(self.G.parameters(), lr=BASE_LR, betas=(0.5, 0.999))
-        self.opt_D = torch.optim.Adam(self.D.parameters(), lr=BASE_LR, betas=(0.5, 0.999))
+        self.opt_G = torch.optim.Adam(self.G.parameters(), lr=BASE_LR_G, betas=(0.5, 0.999))
+        self.opt_D = torch.optim.Adam(self.D.parameters(), lr=BASE_LR_D, betas=(0.5, 0.999))
         self.criterion_L1 = nn.L1Loss()
         self.criterion_adv = nn.BCEWithLogitsLoss()
         debug_print(f"[Rank {self.rank}] Optimization done")
