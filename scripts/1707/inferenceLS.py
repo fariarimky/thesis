@@ -8,7 +8,7 @@ from tqdm import tqdm
 
 # ====== CONFIG ======
 TEST_MEL_DIR = "/home/users0/haquefa/data/LibriSpeech/3sec/test/mel_pairs"
-CHECKPOINT_PATH = "/home/users0/haquefa/data/LibriSpeech/3sec/checkpoints/denoiser_epoch22.pt"
+CHECKPOINT_PATH = "/home/users0/haquefa/data/LibriSpeech/3sec/checkpoints/denoiser_epoch98.pt"
 OUTPUT_DIR = "/home/users0/haquefa/data/LibriSpeech/3sec/test/enhanced_mel"
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 

@@ -1,13 +1,9 @@
-import os
-import torch
-import torchaudio
-import torchaudio.transforms as T
-import numpy as np
-from pydub import AudioSegment
-from tqdm import tqdm
-from concurrent.futures import ProcessPoolExecutor
 import multiprocessing
+import os
+from concurrent.futures import ProcessPoolExecutor
+
 import pandas as pd
+from tqdm import tqdm
 
 # === CONFIG ===
 SAMPLE_RATE = 16000
@@ -34,16 +30,6 @@ os.makedirs(OUTPUT_MEL_DIR, exist_ok=True)
 df_validated = pd.read_csv(CV_VALIDATED_TSV, sep="\t")
 valid_cv_files = set(df_validated["path"].tolist())
 
-# === Mel transform (initialized globally for subprocesses)
-mel_transform = T.MelSpectrogram(
-    sample_rate=SAMPLE_RATE,
-    n_fft=N_FFT,
-    win_length=WIN_LENGTH,
-    hop_length=HOP_LENGTH,
-    n_mels=N_MELS,
-    power=1.0,
-)
-
 # === Collect MP3 paths (recursively)
 def find_mp3_files(base_dir, prefix, filter_set=None):
     files = []
@@ -59,9 +45,30 @@ def find_mp3_files(base_dir, prefix, filter_set=None):
 
 # === Processing one MP3 to WAV + mel
 def convert_one(mp3_path_and_base):
+    import torch
+    import torchaudio
+    import torchaudio.transforms as T
+    from pydub import AudioSegment
+
     mp3_path, out_base_name = mp3_path_and_base
     try:
-        # Convert MP3 to WAV (16kHz mono 16-bit)
+        SAMPLE_RATE = 16000
+        N_FFT = 1024
+        HOP_LENGTH = 256
+        WIN_LENGTH = 1024
+        N_MELS = 80
+        LOG_OFFSET = 1e-7
+
+        mel_transform = T.MelSpectrogram(
+            sample_rate=SAMPLE_RATE,
+            n_fft=N_FFT,
+            win_length=WIN_LENGTH,
+            hop_length=HOP_LENGTH,
+            n_mels=N_MELS,
+            power=1.0,
+        )
+
+        # Convert MP3 to WAV
         audio = AudioSegment.from_file(mp3_path)
         audio = audio.set_frame_rate(SAMPLE_RATE).set_channels(1).set_sample_width(2)
         wav_path = os.path.join(OUTPUT_WAV_DIR, f"{out_base_name}.wav")
@@ -74,14 +81,15 @@ def convert_one(mp3_path_and_base):
 
         # Compute mel
         mel = mel_transform(waveform)
-        mel = torch.log(mel + LOG_OFFSET)
-        mel_path = os.path.join(OUTPUT_MEL_DIR, f"{out_base_name}.npy")
-        np.save(mel_path, mel.squeeze(0).numpy())
+        mel = torch.log(mel + LOG_OFFSET).squeeze(0)  # shape: [80, T]
+        mel_path = os.path.join(OUTPUT_MEL_DIR, f"{out_base_name}.pt")
+        torch.save(mel, mel_path)
 
         return f"{wav_path}|{mel_path}"
 
     except Exception as e:
         return f"# ERROR: {mp3_path} → {e}"
+
 
 # === Main logic
 if __name__ == "__main__":

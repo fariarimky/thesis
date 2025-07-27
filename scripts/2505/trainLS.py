@@ -22,7 +22,7 @@ FIXED_LENGTH = 188  # 3s chunks: (16000 * 3) / 256 = 187.5 → 188 frames
 EPOCHS = 100
 PATIENCE = 10
 BASE_LR = 2e-4
-SAVE_DIR = "/home/users0/haquefa/data/LibriSpeech/checkpoints"
+SAVE_DIR = "/home/users0/haquefa/data/LibriSpeech/split/checkpoints"
 LAMBDA_L1 = 50  # Weight for L1 loss
 LAMBDA_ADV = 2  # Weight for adversarial loss
 DEBUG = True
