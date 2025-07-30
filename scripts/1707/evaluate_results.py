@@ -10,8 +10,8 @@ import torchaudio
 import logging
 
 def setup_logging_and_csv(base_path):
-    log_file = os.path.join(base_path, "evaluation.log")
-    csv_file = os.path.join(base_path, "evaluation_results.csv")
+    log_file = os.path.join(base_path, "evaluation_1.log")
+    csv_file = os.path.join(base_path, "evaluation_results_1.csv")
 
     logging.basicConfig(
         filename=log_file,
@@ -95,10 +95,8 @@ def main():
     csv_file = setup_logging_and_csv(base)
 
     paths = {
-        "CV_3sec": ("cv/split/test/clean", "cv/split/test/enhanced_wav", "cv/split/test/noisy"),
-        "CV_5sec": ("cv/5sec/test/clean_voice", "cv/5sec/test/enhanced_wav", "cv/5sec/test/noisy_voice"),
-        "LS_3sec": ("LibriSpeech/split/test/clean", "LibriSpeech/split/test/enhanced_wav", "LibriSpeech/split/test/noisy"),
-        "LS_5sec": ("LibriSpeech/5sec/test/clean_voice", "LibriSpeech/5sec/test/enhanced_wav", "LibriSpeech/5sec/test/noisy_voice")
+        "CV_3sec": ("cv/3sec/test/clean_voice", "cv/3sec/test/enhanced_wav", "cv/3sec/test/noisy_voice"),
+        "LS_3sec": ("LibriSpeech/3sec/test/clean_voice", "LibriSpeech/3sec/test/enhanced_wav", "LibriSpeech/3sec/test/noisy_voice")
     }
 
     for name, (clean_rel, enh_rel, noisy_rel) in paths.items():
