@@ -4,40 +4,39 @@ import matplotlib.pyplot as plt
 import os
 
 # === CONFIG ===
-CSV_PATH = "/home/users0/haquefa/data/evaluation_results_extended.csv"  # change if needed
-SAVE_DIR = "/home/users0/haquefa/strauss/thesis/image/snr_group_plots"
+CSV_PATH = "/home/users0/haquefa/data/evaluation_results_merged.csv"
+SAVE_DIR = "/home/users0/haquefa/nandu/thesis/image/0208/snr_group_plots_all_sets"
 os.makedirs(SAVE_DIR, exist_ok=True)
 
 # === Load CSV ===
 df = pd.read_csv(CSV_PATH)
 
-# === Filter 3sec sets to [5,15) SNR only ===
-df_filtered = df.copy()
-df_filtered["set_type"] = df_filtered["Set"].apply(lambda x: "3sec" if "3sec" in x else "5sec")
-df_filtered = df_filtered[~((df_filtered["set_type"] == "3sec") &
-                            ((df_filtered["original_snr"] < 5) | (df_filtered["original_snr"] >= 15)))]
-
-# === Define 1 dB SNR bins
-snr_min = int(np.floor(df_filtered["original_snr"].min()))
-snr_max = int(np.ceil(df_filtered["original_snr"].max()))
+# === Define SNR bins ===
+snr_min = int(np.floor(df["original_snr"].min()))
+snr_max = int(np.ceil(df["original_snr"].max()))
 snr_bins = list(range(snr_min, snr_max + 1))
 snr_labels = [f"[{i},{i+1})" for i in snr_bins[:-1]]
-df_filtered["snr_group"] = pd.cut(df_filtered["original_snr"], bins=snr_bins, labels=snr_labels, right=False)
+df["snr_group"] = pd.cut(df["original_snr"], bins=snr_bins, labels=snr_labels, right=False)
 
-# === Metrics and sets
-metrics = ["Delta_PESQ", "Delta_STOI"]
-sets = df_filtered["Set"].unique()
+# === Process per set ===
+sets = df["Set"].unique()
+for s in sets:
+    subset = df[df["Set"] == s].copy()
 
-# === Generate plots
-for metric in metrics:
-    for s in sets:
-        subset = df_filtered[df_filtered["Set"] == s]
-        group_stats = subset.groupby("snr_group")[metric].agg(["mean", "std"]).reindex(snr_labels)
+    # Apply filter only to split sets
+    if "split" in s.lower():
+        subset = subset[(subset["original_snr"] >= 5) & (subset["original_snr"] < 15)]
 
-        # Plot
+    # Skip if too few data
+    if subset.empty:
+        continue
+
+    # === Plot Δ PESQ and Δ STOI ===
+    for metric in ["Delta_PESQ", "Delta_STOI"]:
+        stats = subset.groupby("snr_group")[metric].agg(["mean", "std"]).reindex(snr_labels)
+
         plt.figure(figsize=(12, 5))
-        plt.bar(group_stats.index, group_stats["mean"],
-                yerr=group_stats["std"], capsize=3,
+        plt.bar(stats.index, stats["mean"], yerr=stats["std"], capsize=4,
                 color="skyblue" if metric == "Delta_PESQ" else "orange", alpha=0.85)
         plt.title(f"{metric} per 1 dB SNR Interval ({s})")
         plt.ylabel(f"{metric} (Enhanced - Noisy)")
@@ -45,10 +44,29 @@ for metric in metrics:
         plt.xticks(rotation=45)
         plt.grid(axis='y', linestyle='--', alpha=0.5)
         plt.tight_layout()
-
-        # Save
-        fname = f"{metric.lower()}_{s.lower()}_1db_filtered.png".replace(" ", "_")
+        fname = f"{metric.lower()}_{s.lower()}_delta_1db.png".replace(" ", "_")
         plt.savefig(os.path.join(SAVE_DIR, fname), dpi=300)
         plt.close()
 
-print(f"✅ 8 plots saved in: {SAVE_DIR}/")
+    # === Plot Noisy vs Enhanced PESQ / STOI ===
+    for metric in ["PESQ", "STOI"]:
+        grouped = subset.groupby("snr_group")[[f"{metric}_Noisy", f"{metric}_Enhanced"]].mean().reindex(snr_labels)
+        x = np.arange(len(snr_labels))
+        width = 0.35
+
+        plt.figure(figsize=(12, 5))
+        plt.bar(x - width/2, grouped[f"{metric}_Noisy"], width, label="Noisy", alpha=0.7)
+        plt.bar(x + width/2, grouped[f"{metric}_Enhanced"], width, label="Enhanced", alpha=0.85)
+
+        plt.xticks(x, snr_labels, rotation=45)
+        plt.xlabel("SNR Group (dB)")
+        plt.ylabel(metric)
+        plt.title(f"{metric}: Noisy vs. Enhanced per 1 dB SNR Interval ({s})")
+        plt.grid(axis='y', linestyle='--', alpha=0.5)
+        plt.legend()
+        plt.tight_layout()
+        fname = f"{metric.lower()}_{s.lower()}_grouped_1db.png".replace(" ", "_")
+        plt.savefig(os.path.join(SAVE_DIR, fname), dpi=300)
+        plt.close()
+
+print(f"✅ Plots saved in: {SAVE_DIR}")
