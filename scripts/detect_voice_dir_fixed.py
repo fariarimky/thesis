@@ -9,22 +9,12 @@ from functools import partial
 
 # ===== CONFIG =====
 AUDIO_DIRS = [
-    "/home/users0/haquefa/data/cv/split/test/clean",
-    "/home/users0/haquefa/data/cv/3sec/test/clean_voice",
-    "/home/users0/haquefa/data/cv/5sec/test/clean_voice",
-    "/home/users0/haquefa/data/LibriSpeech/split/test/clean",
-    "/home/users0/haquefa/data/LibriSpeech/3sec/test/clean_voice",
-    "/home/users0/haquefa/data/LibriSpeech/5sec/test/clean_voice"
+    "/home/users0/haquefa/data/cv/split/test/clean"
 ]
 DIR_TO_SET = {
-    "/home/users0/haquefa/data/cv/split/test/clean": "CV_split",
-    "/home/users0/haquefa/data/cv/3sec/test/clean_voice": "CV_3sec",
-    "/home/users0/haquefa/data/cv/5sec/test/clean_voice": "CV_5sec",
-    "/home/users0/haquefa/data/LibriSpeech/split/test/clean": "LS_split",
-    "/home/users0/haquefa/data/LibriSpeech/3sec/test/clean_voice": "LS_3sec",
-    "/home/users0/haquefa/data/LibriSpeech/5sec/test/clean_voice": "LS_5sec"
+    "/home/users0/haquefa/data/cv/split/test/clean": "CV_split"
 }
-CSV_PATH = "/home/users0/haquefa/data/silence_report_revised_parallel.csv"
+CSV_PATH = "/home/users0/haquefa/data/silence_report_revised_split.csv"
 VAD_THRESHOLD = 0.5
 FRAME_MS = 30
 ENERGY_VAR_THRESH = 1e-6
