@@ -16,8 +16,6 @@ NOISY_DIRS = [
     "/home/users0/haquefa/data/mix/3sec_noisy",
     "/home/users0/haquefa/data/mix/5sec_noisy"
 ]
-os.makedirs(NOISY_DIRS[0], exist_ok=True)
-os.makedirs(NOISY_DIRS[1], exist_ok=True)
 ESC50_DIR = "/home/users0/haquefa/data/ESC-50-master/audio"
 CSV_PATH = "/home/users0/haquefa/data/mix/noisy_mixing_metadata.csv"
 SNR_DB = -5
