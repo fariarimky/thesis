@@ -8,7 +8,7 @@ from pesq import pesq
 from pystoi import stoi
 import csv
 
-from model import Generator  # your uploaded model
+from model import Generator  # the uploaded model
 
 # ===== CONFIG =====
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"

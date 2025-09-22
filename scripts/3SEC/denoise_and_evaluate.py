@@ -8,7 +8,7 @@ from tqdm import tqdm
 from pesq import pesq
 from pystoi import stoi
 
-from model import Generator  # uses your existing model.py
+from model import Generator  # uses the existing model.py
 
 # ====== CONFIG ======
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"

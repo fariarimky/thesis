@@ -2,7 +2,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 # === CONFIG ===
-CSV_PATH = "/home/users0/haquefa/data/evaluation_results_extended.csv"  # path to your file
+CSV_PATH = "/home/users0/haquefa/data/evaluation_results_extended.csv"  # path to the file
 SAVE_DIR = "/home/users0/haquefa/strauss/thesis/image/"  # output directory for plots
 
 # === LOAD DATA ===

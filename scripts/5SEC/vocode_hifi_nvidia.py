@@ -8,14 +8,14 @@ from matplotlib import pyplot as plt # For optional visualization
 # Import SpeechBrain's HiFi-GAN model
 from speechbrain.pretrained import HIFIGAN # This is the key change
 
-# ====== CONFIG for Loading Enhanced Mels (from your inferenceLS.py output) ======
-# Directory where your inferenceLS.py saved the enhanced mel-spectrograms
+# ====== CONFIG for Loading Enhanced Mels (from the inferenceLS.py output) ======
+# Directory where the inferenceLS.py saved the enhanced mel-spectrograms
 ENHANCED_MEL_DIR = "/home/users0/haquefa/data/LibriSpeech/5sec/test/enhanced_mel"
 
 # ====== CONFIG for HiFi-GAN Vocoder (16kHz compatible) ======
 # This model from SpeechBrain is trained on LibriSpeech at 16kHz
-HIFIGAN_SAMPLE_RATE = 16000 # This matches your preprocessing!
-HIFIGAN_N_MELS = 80         # This also matches your preprocessing!
+HIFIGAN_SAMPLE_RATE = 16000 # This matches the preprocessing!
+HIFIGAN_N_MELS = 80         # This also matches the preprocessing!
 
 # Directory to save the final generated WAV files
 FINAL_WAV_OUTPUT_DIR = "/home/users0/haquefa/data/LibriSpeech/5sec/test/enhanced_audio_hifigan_16k"
@@ -52,7 +52,7 @@ def main():
         hifigan_vocoder.eval().to(DEVICE)
         print("HiFi-GAN vocoder loaded from SpeechBrain.")
     except Exception as e:
-        print(f"ERROR: Could not load HiFi-GAN from SpeechBrain. Please check your internet connection and SpeechBrain installation.")
+        print(f"ERROR: Could not load HiFi-GAN from SpeechBrain. Please check the internet connection and SpeechBrain installation.")
         print(f"Details: {e}")
         return # Exit if vocoder cannot be loaded
 
@@ -69,7 +69,7 @@ def main():
 
         try:
             # 1. Load the enhanced mel-spectrogram
-            # Your inferenceLS.py saves the denormalized mel [80, T]
+            # the inferenceLS.py saves the denormalized mel [80, T]
             enhanced_mel_denormalized = torch.load(in_path, map_location="cpu")
 
             # 2. Ensure mel shape is [1, n_mels, n_frames] for HiFi-GAN
@@ -86,7 +86,7 @@ def main():
             if enhanced_mel_for_hifigan.shape[1] != HIFIGAN_N_MELS:
                 print(f"WARNING: Mismatch in n_mels for {fname}. Expected {HIFIGAN_N_MELS}, got {enhanced_mel_for_hifigan.shape[1]}. Audio quality may be poor.")
                 # You might need to interpolate if n_mels don't match, but ideally they should.
-                # If your mels are consistently 80, this warning won't trigger.
+                # If the mels are consistently 80, this warning won't trigger.
 
 
             # 3. Convert enhanced mel-spectrogram to waveform using HiFi-GAN

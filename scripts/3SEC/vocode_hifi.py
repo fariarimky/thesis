@@ -16,7 +16,7 @@ checkpoint_path = "/mount/studenten5/projects/haquefa/faria/strauss/thesis/hifi_
 config_path = "/mount/studenten5/projects/haquefa/faria/strauss/thesis/hifi_gan/config.json"
 input_dir = "/home/users0/haquefa/data/cv/split/test/enhanced_mel"
 output_dir = "/home/users0/haquefa/data/cv/split/test/enhanced_wav_hifi"
-sample_rate = 16000  # make sure this matches your training
+sample_rate = 16000  # make sure this matches the training
 
 os.makedirs(output_dir, exist_ok=True)
 
@@ -42,7 +42,7 @@ for mel_path in tqdm(mel_files, desc="Vocoding"):
     if mel.ndim == 2:
         mel = mel.unsqueeze(0)
 
-    # (Optional) If your mels are log-scaled, uncomment this line:
+    # (Optional) If the mels are log-scaled, uncomment this line:
     # mel = torch.exp(mel) - 1e-7
 
     with torch.no_grad():

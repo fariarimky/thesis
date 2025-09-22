@@ -13,7 +13,7 @@ ENHANCED_MEL_DIR = "/home/users0/haquefa/data/LibriSpeech/5sec/test/enhanced_mel
 OUTPUT_WAV_DIR = "/home/users0/haquefa/data/LibriSpeech/5sec/test/enhanced_wav_hifigan"
 CHECKPOINT_PATH = "/mount/studenten5/projects/haquefa/faria/strauss/thesis/hifi_gan/g_02500000"  # Update this path
 CONFIG_PATH = "/mount/studenten5/projects/haquefa/faria/strauss/thesis/hifi_gan/config.json"  # Update this path
-TARGET_SAMPLE_RATE = 16000  # Your target sample rate
+TARGET_SAMPLE_RATE = 16000  # the target sample rate
 os.makedirs(OUTPUT_WAV_DIR, exist_ok=True)
 
 

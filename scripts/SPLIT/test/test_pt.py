@@ -27,6 +27,6 @@ def inspect_pt_file(file_path):
         print(f"Error loading {file_path}: {e}")
 
 if __name__ == "__main__":
-    # Replace 'pt' with the actual path to your file if it's not in the same directory
+    # Replace 'pt' with the actual path to file if it's not in the same directory
     file_to_read = '/home/users0/haquefa/data/cv/split/test/mel/common_voice_en_100005_0.pt'
     inspect_pt_file(file_to_read)

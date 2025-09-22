@@ -11,7 +11,7 @@ NOISY_DIR = "/home/users0/haquefa/data/LibriSpeech/noisy_voice"
 MEL_DIR = "/home/users0/haquefa/data/LibriSpeech/mel_pairs"
 OUTPUT_ROOT = "/home/users0/haquefa/data/LibriSpeech/split"
 TRAIN_RATIO = 0.9
-MAX_WORKERS = 32  # Adjust based on your CPU
+MAX_WORKERS = 32  # Adjust based on the CPU
 
 DEST = {
     "train": {
